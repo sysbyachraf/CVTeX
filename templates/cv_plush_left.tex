@@ -1,0 +1,244 @@
+% !TEX program = xelatex
+\RequirePackage{expl3}
+\ExplSyntaxOn
+\cs_if_exist:NF \prop_gput_if_not_in:Nnn {
+  \cs_gset_eq:NN \prop_gput_if_not_in:Nnn \prop_gput_if_new:Nnn
+}
+\ExplSyntaxOff
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PlushCV - Left Sidebar Variant
+% LaTeX Template
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[]{plushcv}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\pagestyle{fancy}
+\fancyhf{}
+\hyphenpenalty=10000
+
+% Spacing des sections aéré et équilibré
+\titlespacing{\section}{0pt}{6pt}{3.5pt}
+
+% Redéfinition du titre du header pour un ajustement parfait
+\renewcommand{\namesection}[4]{
+\RaggedRight{
+\color{title}
+\fontsize{42pt}{48pt}
+\fontspec[Path = \pathtitlefont]{\firstnamefont}\selectfont #1 
+\fontspec[Path = \pathtitlefont]{\secondnamefont}\selectfont #2
+} \\[3pt]
+
+\noindent\makebox[\linewidth]{\color{title}\rule{\paperwidth}{0pt}}
+\vspace{-16pt}
+
+\RaggedRight{\fontspec[Path = \pathmonofont]{\monofont}\fontsize{12.5pt}{13.5pt}\selectfont #3}
+
+\noindent\makebox[\linewidth]{\color{title}\rule{\paperwidth}{0pt}}
+\vspace{-16pt}
+
+\RaggedRight{\fontspec[Path = \pathmonofont]{\monofont}\fontsize{9pt}{11pt}\selectfont #4}
+
+\noindent\makebox[\linewidth]{\color{title}\rule{\paperwidth}{0pt}}
+\vspace{-15pt}
+}
+
+% Ajustement fin de la ligne de contact
+\renewcommand{\contactline}[3]{\begingroup
+\setbox0=\hbox{
+\includegraphics[scale=0.20,trim={0cm 1.25cm -0.4cm 0cm}]{icons/main/linkedin.png}{#1}\hspace{0.25cm}
+\includegraphics[scale=0.20,trim={0cm 1.25cm -0.4cm 0cm}]{icons/main/mail.png}{#2}\hspace{0.25cm}
+\includegraphics[scale=0.20,trim={0cm 1.25cm -0.4cm 0cm}]{icons/main/phone.png}{#3}
+}\parbox{\wd0}{\box0}\endgroup}
+
+% Environnement de liste compact et parfaitement espacé
+\renewenvironment{tightemize}{
+\begin{itemize}[label=\raisebox{-0.1ex}{\ding{212}},leftmargin=1.15em,topsep=1.5pt,partopsep=0pt,itemsep=1.5pt,parsep=0pt]}
+{\end{itemize}}
+
+% Espacement uniforme entre deux entrées d'une même section
+\newcommand{\entrysep}{\vspace{5pt}}
+
+\begin{document}
+\enlargethispage{1.5cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     HEADER
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace*{-5mm}
+\noindent\begin{minipage}[t]{0.24\textwidth}
+  \vspace{0pt}
+  \centering
+  \begin{tikzpicture}
+    \clip (0,0) circle (1.35cm);
+    \node at (0,-0.15) {\includegraphics[width=2.9cm]{assets/imageee.png}};
+  \end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.73\textwidth}
+  \vspace{0pt}
+  \namesection{Izelmadene}{Achraf}
+  {\normalsize Futur Ingénieur en Génie Électrique et Systèmes Intelligents}
+  {\contactline{\href{https://www.linkedin.com/in/achraf-izelmadene/}{ACHRAF IZELMADENE}}
+  {\href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}}
+  {\href{tel:+212699098736}{+212699098736}}}
+\end{minipage}
+
+\vspace{0.15em}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     COLUMN ONE (LEFT SIDEBAR - 24%)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent\begin{minipage}[t]{0.24\textwidth}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     SKILLS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Compétences}
+\vspace{1pt}
+
+\subsection{Logiciels}
+AutoCAD \textbullet{} Caneco BT \\
+PVsyst \textbullet{} Dialux EVO \\
+MATLAB \textbullet{} TIA Portal \\
+SolidWorks \textbullet{} TinkerCAD \\
+Pack Office (Excel, Word)
+\sectionsep
+
+\subsection{Outils \& Systèmes}
+Git \textbullet{} Docker \textbullet{} PyBullet \\
+Arduino \textbullet{} Supabase \\
+3DEXPERIENCE
+\sectionsep
+
+\subsection{Programmation}
+C/C++ \textbullet{} Python \textbullet{}\\ JavaScript \textbullet{} HTML/CSS
+\sectionsep
+
+\subsection{Transversales}
+Travail d'équipe \textbullet{} Assiduité \\
+Rigueur \textbullet{} Autonomie
+\sectionsep
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     CERTIFICATIONS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{1pt}
+\section{Certifications}
+\vspace{1pt}
+
+\subsection{3DEXPERIENCE Collaborative Industry Innovator}
+\descript{Dassault Systèmes}
+\vspace*{1pt}
+
+\subsection{Sensors and Sensor Circuit Design}
+\descript{Univ. du Colorado Boulder | Coursera}
+\vspace*{1pt}
+
+\subsection{Machine Learning in Production}
+\descript{DeepLearning.AI | Coursera}
+\vspace*{1pt}
+
+\subsection{Foundations of IoT Systems}
+\descript{LearnQuest | Coursera}
+\sectionsep
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     DISTINCTIONS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Prix}
+\vspace{1pt}
+\begin{tabular}{@{}l@{\hspace{4pt}}p{3.85cm}@{}}
+\textbf{\large 1er} & \textbf{Hack The Intelligence} \\
+ & {\footnotesize Sommet Int'l AISEC \textbf{2026}} \\[2pt]
+\textbf{\large 2e} & \textbf{Vision AI Competition} \\
+ & {\footnotesize EMSI Marrakech \textbf{2026}} \\
+\end{tabular}
+\vspace{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     LANGUES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Langues}
+\vspace{1pt}
+Arabe (maternelle) \textbullet{} Français (DELF B2) \textbullet{} Anglais (EFSET B2)
+
+\end{minipage}%
+\hfill
+{\color{title!45}\vrule width 0.8pt}%
+\hfill
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     COLUMN TWO (MAIN CONTENT - 73%)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}[t]{0.725\textwidth}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     À PROPOS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{À propos}
+Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI), spécialisé en efficacité énergétique et digitalisation industrielle. Fort d'une expérience terrain en milieu industriel et d'une expertise en Data Science (Python, Machine Learning), je recherche un PFE de Responsable Projet Énergie. Je souhaite mettre à profit mes compétences en création de tableaux de bord, analyse de données et systèmes énergétiques pour optimiser la performance et réduire les émissions CO2 de vos clients.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     FORMATION
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Formation}
+\runsubsection{Diplôme d'Ingénieur en Génie Électrique}
+\descript{École Marocaine des Sciences de l'Ingénieur \textbf{(EMSI)}}\hfill\location{2025 -- Présent}\\[1pt]
+{\color{headings}\fontsize{8pt}{10pt}\selectfont \textbf{Modules clés :} \textit{Automatique \& Régulation \textbullet{} Systèmes Embarqués \textbullet{} Capteurs \& Actionneurs \textbullet{} Maintenance Industrielle \textbullet{} Robotique \textbullet{} Réseaux \& Sécurité Électrique \textbullet{} Gestion de Projet}}
+\entrysep
+
+\runsubsection{Licence en Sciences de la Matière Physique}
+\descript{Faculté des Sciences Semlalia Marrakech \textbf{(FSSM)} -- Option Automatique}\hfill\location{2020 -- 2024}\\[1pt]
+{\color{headings}\fontsize{8pt}{10pt}\selectfont \textbf{Modules clés :} \textit{Électricité \& Électronique \textbullet{} Automatisme \& Asservissements \textbullet{} Thermodynamique \textbullet{} Mécanique Générale \textbullet{} Informatique C++}}
+\entrysep
+
+\runsubsection{Baccalauréat Sciences Physiques (PC)}
+\descript{Lycée Al Maghrib Al Arabi Marrakech}\hfill\location{2020}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     EXPÉRIENCE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Expérience}
+\runsubsection{Stagiaire en Unité de Production}
+\descript{MÉNARA PRÉFA}\hfill\location{Juil. 2024}
+\begin{tightemize}
+\item Migration d'un automate vers un Siemens S7 ; suivi des opérations et mise à jour de documents techniques.
+\item Sensibilisation aux procédures de maintenance préventive et corrective sur lignes de production.
+\end{tightemize}
+\entrysep
+
+\runsubsection{Stagiaire en Bureau d'Études}
+\descript{CORE ENGINEERING SOLUTIONS}\hfill\location{Juil. -- Août 2026}
+\begin{tightemize}
+\item Dimensionnement d'un poste de livraison HTA/BT et étude d'intégration solaire en autoconsommation pour une zone industrielle (AutoCAD, Caneco BT, PVsyst).
+\item Réalisation de schémas unifilaires, bilans de puissance et notes de calculs détaillées.
+\end{tightemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     PROJETS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Projets}
+
+\runsubsection{Écosystème IoT Smart Agriculture}
+\descript{LoRa, ESP32, Logique Floue \& TFLite | \textbf{1er Prix Sommet AISEC}}\hfill\location{2025 -- 2026}
+\begin{tightemize}
+\item Collection de données IoT via réseau de capteurs (Arduino, ESP32, LoRa) et création de tableaux de bord interactifs pour le suivi en temps réel et la prise de décision.
+\end{tightemize}
+\entrysep
+
+\runsubsection{Analyse Énergétique Smartgrid}
+\descript{Machine Learning, Clustering (K-Means, DBSCAN, GMM) \& Visualisation}\hfill\location{2025 -- 2026}
+\begin{tightemize}
+\item Détection d'anomalies sur données de consommation électrique ; élaboration de tableaux de bord pour analyser les dérives énergétiques.
+\end{tightemize}
+\entrysep
+
+\runsubsection{Maintenance Prédictive Industrielle 4.0}
+\descript{AutoML (TPOT, Auto-WEKA), Données Vibratoires IoT \& Analyse d'Huile}\hfill\location{2024 -- 2025}
+\begin{tightemize}
+\item Benchmark de modèles ML automatisés pour anticiper les défaillances critiques sur flux multi-capteurs industriels fortement déséquilibrés.
+\end{tightemize}
+
+\end{minipage}
+\end{document}
