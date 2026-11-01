@@ -1,0 +1,95 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.5cm,right=1.5cm,top=2.0cm,bottom=1.8cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Couleurs identiques au CV ────────────────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{5pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{7pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI)}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212699098736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Maroc (Mobilité)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Permis B%
+}
+
+\makecvheader
+
+% ── Destinataire ─────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{À l'attention du Responsable du Laboratoire Électronique de Puissance}} \\[2pt]
+  \textbf{Commissariat à l'Énergie Atomique et aux Énergies Alternatives (CEA)} \\[6pt]
+  Fait à Marrakech, le 27 octobre 2026
+\end{flushright}
+\vspace{4pt}
+
+% ── Objet ────────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Objet :}} Candidature au stage de fin d'études : Pilotage et asservissement de convertisseur AC/DC
+
+\vspace{7pt}
+
+% ── Corps de la lettre ───────────────────────────────────────────────────────
+\noindent Madame, Monsieur,
+
+\vspace{5pt}
+
+Actuellement en 5e et dernière année du cycle ingénieur en Génie Électrique et Systèmes Intelligents à l'EMSI, et titulaire d'une Licence en Automatique, je vous adresse ma candidature pour le stage de fin d'études (PFE) de 6 mois dès février 2027 au sein de votre Laboratoire Électronique de Puissance. Passionné par la recherche technologique et la commande des systèmes d'énergie, je souhaite mettre ma double compétence en électronique de puissance et en automatique au service de vos développements de chaînes de conversion innovantes.
+
+\vspace{5pt}
+
+Mon cursus universitaire et mes projets pratiques m'ont permis d'acquérir une assise solide en modélisation et asservissement de convertisseurs statiques. Dans le cadre de mon projet de commande de gradateur, j'ai conçu et validé sous MATLAB/Simulink une régulation de puissance en boucle fermée pilotée en temps réel via une carte électronique (Hardware-in-the-Loop), garantissant la stabilité dynamique par le contrôle de l'angle d'amorçage. Cette approche m'a habitué aux contraintes de précision et de temps de réponse indispensables au pilotage d'étages de conversion AC/DC. En parallèle, ma formation approfondie en régulation industrielle, représentation d'état et synthèse de correcteurs me confère les bases mathématiques et physiques nécessaires pour appréhender l'asservissement de convertisseurs de forte puissance.
+
+\vspace{5pt}
+
+Sur le plan logiciel et expérimental, je pratique activement la programmation en C pour les cibles embarquées et en Python pour le traitement de données et le développement d'interfaces de supervision. Rompu aux environnements de modélisation dynamique et à l'interfaçage matériel-logiciel, je suis particulièrement motivé par la réalisation de l'interface PC permettant la reconfiguration du convertisseur et la remontée des mesures bas niveau. Mon sens pratique des bancs de test en laboratoire, acquis lors de mes travaux sur circuits analogiques, capteurs et puissance, me permettra de participer activement aux phases d'intégration et d'essais fonctionnels.
+
+\vspace{5pt}
+
+Rejoindre un organisme de référence mondiale comme le CEA représente une opportunité majeure de contribuer à une R\&D de pointe aux côtés de chercheurs et d'ingénieurs experts. Rigoureux, curieux et habitué au travail en équipe pluridisciplinaire, je dispose en outre d'un anglais technique opérationnel pour rédiger les documentations de conception et rapports d'essais. Je serais honoré d'échanger avec vous sur ma motivation et mes compétences lors d'un entretien.
+
+\vspace{5pt}
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+\vspace{12pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}

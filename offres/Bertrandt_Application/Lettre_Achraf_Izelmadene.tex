@@ -1,0 +1,95 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.5cm,right=1.5cm,top=2.0cm,bottom=1.8cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{5pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{7pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Electrical \& Smart Systems Engineering Student}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212699098736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Morocco (Open to Relocation)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Driver's License%
+}
+
+\makecvheader
+
+% ── Recipient ────────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{To the Attention of the Engineering Recruitment Team}} \\[2pt]
+  \textbf{Bertrandt Group} \\
+  Systems Engineering \& Digitalization \\[6pt]
+  Marrakech, Morocco, October 27, 2026
+\end{flushright}
+\vspace{4pt}
+
+% ── Subject ──────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Subject:}} Application: Systems Engineering and Industrialisation
+
+\vspace{7pt}
+
+% ── Letter Body ──────────────────────────────────────────────────────────────
+\noindent Dear Hiring Team,
+
+\vspace{5pt}
+
+Currently in the 5th and final year of my engineering degree in Electrical Engineering and Smart Systems at EMSI, with a prior Bachelor of Science in Automation, I am writing to apply for a 6-month graduation internship (PFE) starting in February 2027. Combining model-based systems engineering with hands-on industrial automation, I am eager to contribute to Bertrandt's engineering projects supporting digitalization and autonomous systems.
+
+\vspace{5pt}
+
+My academic projects and industrial internships have allowed me to build solid capabilities in systems engineering, requirements management, and technical coordination. During the \textit{FindSpot} system architecture project, I performed requirements capture and traceability using SysML modeling (Use Case, BDD, IBD, Sequence diagrams) within a V-Model lifecycle, defining functional and physical interfaces between sensors, computing units, and software modules. Complementing this architectural foundation, my internship at \textit{Menara Prefa} gave me direct exposure to manufacturing lines, where I participated in a PLC migration to Siemens S7 under TIA Portal and equipment troubleshooting, while my work at \textit{Core Engineering Solutions} strengthened my skills in electrical sizing and technical reporting.
+
+\vspace{5pt}
+
+On the software and tooling side, I work with \textbf{Python} for algorithmic modeling, data processing, and scripting. As a certified \textit{3DEXPERIENCE Collaborative Industry Innovator} by Dassault Systèmes, I am proficient in collaborative engineering platforms, product lifecycle management (PLM), and version control with Git. In addition, my background in MATLAB/Simulink and Hardware-in-the-Loop (HIL) testing allows me to bridge high-level system requirements with rigorous physical and automated verification.
+
+\vspace{5pt}
+
+Joining Bertrandt represents an ideal opportunity to bring my dual systems-and-automation skillset to an independent, global engineering service provider. Fluent in technical English in both written and spoken contexts, I am ready to integrate smoothly into your international teams. I would welcome the opportunity to discuss my qualifications and motivation in an interview.
+
+\vspace{5pt}
+
+Thank you for your time and consideration.
+
+\vspace{12pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}

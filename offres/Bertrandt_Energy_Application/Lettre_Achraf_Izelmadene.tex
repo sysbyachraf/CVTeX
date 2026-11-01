@@ -1,0 +1,96 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.5cm,right=1.5cm,top=2.0cm,bottom=1.8cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{5pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{7pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Electrical \& Smart Systems Engineering Student}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212699098736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Morocco (Open to Relocation)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Driver's License%
+}
+
+\makecvheader
+
+% ── Recipient ────────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{To the Attention of the Energy and E-Mobility Recruitment Team}} \\[2pt]
+  \textbf{Bertrandt Group} \\
+  Energy, Battery and Electrification Division \\
+  Rabat, Morocco \\[6pt]
+  Marrakech, Morocco, October 27, 2026
+\end{flushright}
+\vspace{4pt}
+
+% ── Subject ──────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Subject:}} Application: Energy, Battery and Electrification
+
+\vspace{7pt}
+
+% ── Letter Body ──────────────────────────────────────────────────────────────
+\noindent Dear Hiring Team,
+
+\vspace{5pt}
+
+Currently in the 5th and final year of my engineering degree in Electrical Engineering and Smart Systems at EMSI, backed by a Bachelor of Science in Automation, I am writing to apply for a 6-month graduation internship (PFE) starting in February 2027 within your Energy, Battery and Electrification division in Rabat. With a solid background in electrical power systems, energy storage, and dynamic simulation, I am eager to contribute to Bertrandt's engineering solutions in e-mobility and the energy transition.
+
+\vspace{5pt}
+
+Throughout my academic training and professional internships, I have focused extensively on electrical systems, power conversion, and renewable energy integration. During my internship at \textit{Core Engineering Solutions}, I took charge of the electrical sizing of an MV/LV substation and performed an integration study for a solar photovoltaic self-consumption system, establishing load flows, power balances, and single-line diagrams. In parallel, my academic coursework has provided me with strong competencies in renewable energy storage (BESS), battery integration principles, and static power converters, reinforced by my SmartStruct kinetic energy harvesting and conditioning project presented at the COCIA'26 international conference.
+
+\vspace{5pt}
+
+On the modeling and analytical side, I work proficiently with \textbf{MATLAB/Simulink} and \textbf{Python}. In my power electronics and control project, I modeled an AC controller in Simulink and implemented real-time Hardware-in-the-Loop (HIL) testing to regulate power conversion dynamically. Furthermore, my project on Smartgrid networks involved applying clustering algorithms in Python (KMeans, DBSCAN, GMM) to detect anomalies in power transit and analyze electrical load profiles. This dual expertise in system simulation and data analytics allows me to support battery modeling, energy management strategies, and electrification studies effectively.
+
+\vspace{5pt}
+
+Joining Bertrandt in Rabat offers an ideal environment to apply my electrical engineering and simulation skills to challenging automotive, e-mobility, and energy projects alongside seasoned experts. Fully proficient in technical English, both written and spoken, I am autonomous, mobile, and ready to integrate seamlessly into your engineering team. I would welcome the opportunity to discuss my qualifications and motivation in an interview.
+
+\vspace{5pt}
+
+Thank you for your time and consideration.
+
+\vspace{12pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}

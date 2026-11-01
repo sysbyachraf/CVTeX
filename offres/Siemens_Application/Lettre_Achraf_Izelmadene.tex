@@ -1,0 +1,96 @@
+﻿% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.5cm,right=1.5cm,top=2.0cm,bottom=1.8cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Couleurs identiques au CV ────────────────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{5pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{7pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI)}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212699098736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Maroc (Mobilité)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Permis B%
+}
+
+\makecvheader
+
+% ── Destinataire ─────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{À l'attention de l'équipe Product Management Simcenter Amesim}} \\[2pt]
+  \textbf{Siemens Digital Industries Software} \\
+  Strategic Student Program (SSP) \\
+  Villeurbanne (Lyon), France \\[6pt]
+  Fait à Marrakech, le \today
+\end{flushright}
+\vspace{4pt}
+
+% ── Objet ────────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Objet :}} Candidature stage Simulation de réseaux et micro-réseaux électriques
+
+\vspace{7pt}
+
+% ── Corps de la lettre ───────────────────────────────────────────────────────
+\noindent Madame, Monsieur,
+
+\vspace{5pt}
+
+Étudiant en 5\textsuperscript{ème} année du cycle ingénieur Génie Électrique et Systèmes Intelligents à l'EMSI, je souhaite rejoindre le Strategic Student Program de Siemens Digital Industries Software pour le stage de 6 mois dès janvier 2027. Le sujet porte sur des démonstrateurs de distribution d'énergie pour les BESS, les microréseaux et les datacenters. Il croise l'électronique de puissance, les réseaux électriques et la simulation système, qui sont les domaines où je veux me spécialiser.
+
+\vspace{5pt}
+
+Mon cursus m'a donné de solides bases en convertisseurs de puissance, entraînements à vitesse variable, conception d'installations électriques et réseaux électriques et sécurité. J'ai appliqué ces bases dans un projet de commande de gradateur : le modèle \textbf{Simulink} est piloté en temps réel par une carte Arduino (Hardware-in-the-Loop) pour réguler l'angle d'amorçage. Lors de mon stage au bureau d'études \textit{Core Engineering Solutions}, j'ai dimensionné un poste de livraison HTA/BT et étudié l'intégration d'une installation photovoltaïque en autoconsommation, avec bilan de puissance et schémas unifilaires. J'ai aussi travaillé sur la détection d'anomalies de réseaux Smartgrid et sur un système de récupération d'énergie piézoélectrique, présenté au congrès COCIA'26.
+
+\vspace{5pt}
+
+Grâce à MATLAB/Simulink, je suis à l'aise avec la modélisation et la simulation de systèmes dynamiques. Je souhaite prolonger ce travail avec Simcenter PSIM et Amesim, et apprendre la méthodologie de réduction de modèle, du modèle détaillé vers le niveau système. J'aime travailler en autonomie, avec rigueur et un souci de documentation technique claire. Je suis aussi à l'aise pour communiquer en français et en anglais au sein d'une équipe internationale.
+
+\vspace{5pt}
+
+Motivé par ce sujet, je serais heureux de vous exposer ma candidature lors d'un entretien.
+
+\vspace{5pt}
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+\vspace{12pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+\end{document}

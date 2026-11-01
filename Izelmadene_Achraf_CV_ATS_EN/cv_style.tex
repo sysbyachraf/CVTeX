@@ -1,0 +1,129 @@
+% =====================================================================
+% cv_style.tex — SHARED STYLE FOR ALL ENGLISH PROFILES (ATS VERSION)
+% All layout adjustments are centralized here.
+% Usage in each profile:  \input{../cv_style.tex}
+% =====================================================================
+
+% Balanced margins for strictly 1 full page (ATS full width, no photo)
+\geometry{left=1.2cm,right=1.2cm,top=0.8cm,bottom=0.6cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\DisableLigatures{encoding=*, family=*} % ATS-fix: disable fi/fl/ffi ligatures
+
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Achraf Izelmadene}}
+
+% ATS Version: no photo (full width centered header)
+% \photo{2.2cm}{../../assets/imageee.png}
+
+% ── Compact Sections ─────────────────────────────────────────────────
+\renewcommand{\cvsection}[2][]{%
+  \vspace{3pt}%
+  {\color{heading}\Large\bfseries #2 \hspace{0.2em}\leaders\vrule height 3pt depth -1.5pt\hfill\mbox{}}\par\vspace{2.5pt}
+}
+
+\renewcommand{\cvevent}[4]{%
+  {\normalsize\bfseries\color{accent}#1\par}\vspace{1pt}
+  \ifstrequal{#2}{}{}{%
+    {\small\itshape\color{emphasis}#2\ifstrequal{#4}{}{}{ - #4}}%
+  }%
+  ~\hfill
+  \ifstrequal{#3}{}{}{{\small\color{emphasis}#3}}%
+  \par\vspace{2pt}
+}
+
+% Compact bullet list
+\newenvironment{cvitems}{\begin{itemize}[leftmargin=*, label=\textbullet, nosep, itemsep=1.5pt]}{\end{itemize}}
+
+% Project title
+\newcommand{\cvprojet}[1]{{\normalsize\bfseries\color{accent} #1}\par\vspace{1.5pt}}
+
+% ── ATS Header: Centered Identity + Dedicated PROFILE SUMMARY Section 
+\makeatletter
+\newcommand{\target}[1]{\def\@target{#1}}
+\newcommand{\apropos}[1]{\def\@apropos{#1}}
+
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \centering\color{emphasis}%
+    {\LARGE\bfseries\@name\par}\vspace{2.5pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{3.5pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\par\vspace{2pt}
+  \ifboolexpr{test {\ifdef{\@target}} or test {\ifdef{\@apropos}}}{%
+    \cvsection{PROFILE SUMMARY}
+    \ifdef{\@target}{{\small\textbf{\@target}\par}\vspace{2pt}}{}%
+    \ifdef{\@apropos}{{\small\color{emphasis}\@apropos\par}}{}%
+  }{}%
+  \vspace{1pt}
+}
+\makeatother
+
+% ── Common Blocks (Shared across all profiles) ───────────────────────
+\newcommand{\cvidentite}{%
+  \name{Izelmadene Achraf}%
+  \personalinfo{%
+    \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+    \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+    +212699098736%
+    \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+    Marrakech, Morocco (Open to Relocation)%
+    \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+    Driver's License%
+  }%
+}
+
+% Education: #1 = EMSI coursework, #2 = Bachelor coursework
+\newcommand{\cvformation}[2]{%
+  \cvsection{EDUCATION}
+  \cvevent{Engineering Degree (M.Sc. eq.) in Electrical Engineering \& Smart Systems}{Moroccan School of Engineering Sciences (EMSI) -- Marrakech}{2025 -- Present}{}
+  {\footnotesize\color{emphasis}#1}\par\vspace{2.5pt}
+  \cvevent{Bachelor of Science in Physics, Automation Track}{Semlalia Faculty of Sciences (FSSM) -- Marrakech}{2020 -- 2024}{}
+  {\footnotesize\color{emphasis}#2}\par
+}
+
+% Experience (source: kb/experience.md)
+\newcommand{\expcore}[2]{%
+  \cvevent{Electrical Engineering Intern}{Core Engineering Solutions}{Jul. -- Aug. 2026}{Berrechid, Casablanca}
+  \begin{cvitems}
+    \item #1
+    \item #2
+  \end{cvitems}
+}
+\newcommand{\expmenara}[2]{%
+  \cvevent{Industrial Automation Intern}{Menara Prefa}{Jul. 2024}{Marrakech}
+  \begin{cvitems}
+    \item #1
+    \item #2
+  \end{cvitems}
+}
+
+% Honors & Activities (source: kb/awards.md)
+\newcommand{\cvactivites}{%
+  \cvsection{HONORS \& ACTIVITIES}
+  \begin{cvitems}
+    \item \textbf{Hack The Intelligence (AISEC 2026) -- 1\textsuperscript{st} Prize:} Development of a Smart Agriculture IoT prototype.
+    \item \textbf{Vision AI Competition (EMSI 2026) -- 2\textsuperscript{nd} Prize:} Real-time American Sign Language (ASL) translation system.
+    \item \textbf{COCIA'26 International Conference -- Scientific Presentation:} SmartStruct piezoelectric energy harvesting prototype.
+    \item \textbf{Community Engagement \& Volunteering (2025):} Academic tutoring and educational mentoring for orphaned children.
+  \end{cvitems}
+}
+
+\newcommand{\cvlangues}{%
+  \cvsection{LANGUAGES}
+  \textbf{Arabic:} Native~\hfill \textbf{French:} Professional (DELF B2)~\hfill \textbf{English:} Professional Working Proficiency
+}
