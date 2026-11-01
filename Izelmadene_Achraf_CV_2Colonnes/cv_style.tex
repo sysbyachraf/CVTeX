@@ -1,0 +1,145 @@
+% =====================================================================
+% cv_style.tex — STYLE COMMUN AUX 12 PROFILS (FORMAT 2 COLONNES)
+% Centralise la mise en page, l'en-tête, la photo, les icônes,
+% la formation, les expériences types, les prix et les langues.
+% =====================================================================
+
+\RequirePackage{expl3}
+\ExplSyntaxOn
+\cs_if_exist:NF \prop_gput_if_not_in:Nnn {
+  \cs_gset_eq:NN \prop_gput_if_not_in:Nnn \prop_gput_if_new:Nnn
+}
+\ExplSyntaxOff
+
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\pagestyle{fancy}
+\fancyhf{}
+\hyphenpenalty=10000
+
+% Spacing des sections aéré et équilibré
+\titlespacing{\section}{0pt}{6pt}{3.5pt}
+
+% Base path pour les assets et icônes
+\ifdefined\assetsbase\else\def\assetsbase{../../}\fi
+
+% Définition du titre du header
+\providecommand{\namesection}[4]{
+\RaggedRight{
+\color{title}
+\fontsize{42pt}{48pt}
+\fontspec[Path = \pathtitlefont]{\firstnamefont}\selectfont #1 
+\fontspec[Path = \pathtitlefont]{\secondnamefont}\selectfont #2
+} \\[3pt]
+
+\noindent\makebox[\linewidth]{\color{title}\rule{\paperwidth}{0pt}}
+\vspace{-16pt}
+
+\RaggedRight{\fontspec[Path = \pathmonofont]{\monofont}\fontsize{12.5pt}{13.5pt}\selectfont #3}
+
+\noindent\makebox[\linewidth]{\color{title}\rule{\paperwidth}{0pt}}
+\vspace{-16pt}
+
+\RaggedRight{\fontspec[Path = \pathmonofont]{\monofont}\fontsize{9pt}{11pt}\selectfont #4}
+
+\noindent\makebox[\linewidth]{\color{title}\rule{\paperwidth}{0pt}}
+\vspace{-15pt}
+}
+
+% Ajustement fin de la ligne de contact
+\providecommand{\contactline}[3]{\begingroup
+\setbox0=\hbox{
+\includegraphics[scale=0.20,trim={0cm 1.25cm -0.4cm 0cm}]{\assetsbase icons/main/linkedin.png}{#1}\hspace{0.25cm}
+\includegraphics[scale=0.20,trim={0cm 1.25cm -0.4cm 0cm}]{\assetsbase icons/main/mail.png}{#2}\hspace{0.25cm}
+\includegraphics[scale=0.20,trim={0cm 1.25cm -0.4cm 0cm}]{\assetsbase icons/main/phone.png}{#3}
+}\parbox{\wd0}{\box0}\endgroup}
+
+% Macro d'en-tête standardisé
+\newcommand{\cvheader}[1]{%
+\vspace*{-5mm}%
+\noindent\begin{minipage}[t]{0.24\textwidth}
+  \vspace{0pt}
+  \centering
+  \begin{tikzpicture}
+    \clip (0,0) circle (1.35cm);
+    \node at (0,-0.15) {\includegraphics[width=2.9cm]{\assetsbase assets/imageee.png}};
+  \end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.73\textwidth}
+  \vspace{0pt}
+  \namesection{Izelmadene}{Achraf}
+  {\normalsize #1}
+  {\contactline{\href{https://www.linkedin.com/in/achraf-izelmadene/}{ACHRAF IZELMADENE}}
+  {\href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}}
+  {\href{tel:+212699098736}{+212699098736}}}
+\end{minipage}
+\vspace{0.15em}
+}
+
+% Filet de séparation vertical
+\newcommand{\cvdivider}{\hfill{\color{title!45}\vrule width 0.8pt}\hfill}
+
+% Environnement de liste compact et parfaitement espacé
+\newenvironment{tightemize}{
+\begin{itemize}[label=\raisebox{-0.1ex}{\ding{212}},leftmargin=1.15em,topsep=1.5pt,partopsep=0pt,itemsep=1.5pt,parsep=0pt]}
+{\end{itemize}}
+
+% Espacement uniforme entre deux entrées d'une même section
+\newcommand{\entrysep}{\vspace{5pt}}
+
+% Macro Section Prix
+\newcommand{\cvprix}{%
+\section{Prix}
+\vspace{1pt}
+\begin{tabular}{@{}l@{\hspace{4pt}}p{3.85cm}@{}}
+\textbf{\large 1er} & \textbf{Hack The Intelligence} \\
+ & {\footnotesize Sommet Int'l AISEC \textbf{2026}} \\[2pt]
+\textbf{\large 2e} & \textbf{Vision AI Competition} \\
+ & {\footnotesize EMSI Marrakech \textbf{2026}} \\
+\end{tabular}
+\vspace{1pt}
+}
+
+% Macro Section Langues
+\newcommand{\cvlangues}{%
+\section{Langues}
+\vspace{1pt}
+Arabe (maternelle) \textbullet{} Français (DELF B2) \textbullet{} Anglais (EFSET B2)
+}
+
+% Expériences types paramétrables
+\newcommand{\expmenara}[2]{%
+\runsubsection{Stagiaire en Unité de Production}
+\descript{MÉNARA PRÉFA}\hfill\location{Juil. 2024}
+\begin{tightemize}
+\item #1
+\item #2
+\end{tightemize}
+}
+
+\newcommand{\expcore}[2]{%
+\runsubsection{Stagiaire en Bureau d'Études}
+\descript{CORE ENGINEERING SOLUTIONS}\hfill\location{Juil. -- Août 2026}
+\begin{tightemize}
+\item #1
+\item #2
+\end{tightemize}
+}
+
+% Formation standardisée
+\newcommand{\cvformation}[2]{%
+\section{Formation}
+\runsubsection{Diplôme d'Ingénieur en Génie Électrique}
+\descript{École Marocaine des Sciences de l'Ingénieur \textbf{(EMSI)}}\hfill\location{2025 -- Présent}\\[1pt]
+{\color{headings}\fontsize{8pt}{10pt}\selectfont \textbf{Modules clés :} \textit{#1}}
+\entrysep
+
+\runsubsection{Licence en Sciences de la Matière Physique}
+\descript{Faculté des Sciences Semlalia Marrakech \textbf{(FSSM)} -- Option Automatique}\hfill\location{2020 -- 2024}\\[1pt]
+{\color{headings}\fontsize{8pt}{10pt}\selectfont \textbf{Modules clés :} \textit{#2}}
+\entrysep
+
+\runsubsection{Baccalauréat Sciences Physiques (PC)}
+\descript{Lycée Al Maghrib Al Arabi Marrakech}\hfill\location{2020}
+}
