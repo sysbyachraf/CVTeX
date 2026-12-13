@@ -1,0 +1,100 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.6cm,right=1.6cm,top=2.0cm,bottom=1.8cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Couleurs sobres et professionnelles ──────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{4pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{8pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI)}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212 699 098 736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Maroc (Mobilité internationale)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Permis B%
+}
+
+\makecvheader
+
+% ── Destinataire ─────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{À l'attention du Responsable Maintenance}} \\[2pt]
+  \textbf{\& de l'Équipe Recrutement Technique} \\[2pt]
+  \textbf{Coca-Cola Europacific Partners (CCEP) -- Usine de Dunkerque} \\[6pt]
+  Fait à Marrakech, le 21 novembre 2026
+\end{flushright}
+\vspace{6pt}
+
+% ── Objet ────────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Objet :}} Candidature au Stage Ingénieur Automaticien (6 mois -- Mars 2027) -- Usine de Dunkerque
+
+\vspace{8pt}
+
+% ── Corps de la lettre ───────────────────────────────────────────────────────
+\noindent Madame, Monsieur,
+
+\vspace{6pt}
+
+Actuellement en dernière année de cycle d'ingénieur en Génie Électrique et Systèmes Intelligents à l'École Marocaine des Sciences de l'Ingénieur (EMSI), consolidé par une Licence en Automatique à la Faculté des Sciences Semlalia, je vous adresse ma candidature pour le stage de 6 mois d'Ingénieur Automaticien au sein du site de Dunkerque de Coca-Cola Europacific Partners (CCEP), à compter de mars 2027. L'engagement de votre usine dans l'excellence industrielle et la digitalisation des procédés résonne particulièrement avec mon aspiration à accompagner la transformation 4.0 d'installations à haute cadence.
+
+\vspace{6pt}
+
+Rattaché au Responsable Maintenance et au cœur de l'équipe automaticiens, les missions de suivi de projets de migration de vos systèmes de supervision font écho direct à mes expériences pratiques. En milieu industriel chez \textit{Menara Prefa}, j'ai participé activement à la migration d'un automate vers Siemens S7 sous TIA Portal, au développement de logiques de contrôle-commande en Ladder et Grafcet, au diagnostic capteurs/actionneurs et à l'assistance aux interventions de maintenance sur ligne automatisée. En bureau d'études chez \textit{Core Engineering Solutions}, j'ai développé une méthode rigoureuse pour l'analyse fonctionnelle, les bilans de puissance et la formalisation de dossiers techniques fiables.
+
+\vspace{6pt}
+
+Passionné par la convergence entre automatisme, réseaux industriels et nouvelles technologies, je maîtrise les protocoles de communication de terrain (Modbus RTU, LoRa) ainsi que les architectures de supervision et de suivi de données en temps réel. Par ailleurs, ma certification \textit{Certified 3DEXPERIENCE Collaborative Industry Innovator} (Dassault Systèmes) témoigne de ma capacité à structurer la gestion de projet, à coordonner les différentes parties prenantes (production, maintenance, intégrateurs) et à assurer le déploiement méthodique de solutions technologiques qui soutiennent l'efficacité de l'usine.
+
+\vspace{6pt}
+
+Doté d'une forte curiosité technique et d'un goût prononcé pour le terrain, j'aime analyser les dysfonctionnements et construire des solutions pérennes au contact des équipements. Rejoindre l'usine CCEP de Dunkerque représente pour moi l'opportunité de mettre mon énergie, ma rigueur et ma polyvalence au service de la fiabilité opérationnelle et de la transition digitale de vos lignes d'embouteillage.
+
+\vspace{6pt}
+
+Disponible dès mars 2027 pour une période de 6 mois, je serais honoré d'échanger avec vous lors d'un entretien pour vous présenter de vive voix ma motivation et l'adéquation de mes compétences avec vos projets.
+
+\vspace{6pt}
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations les plus distinguées.
+
+\vspace{14pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}

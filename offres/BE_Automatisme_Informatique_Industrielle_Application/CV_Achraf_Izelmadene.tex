@@ -1,0 +1,66 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+\input{../../Izelmadene_Achraf_CV_ATS/cv_style.tex}
+\hypersetup{pdftitle={CV -- Achraf Izelmadene -- Automatisme \& Informatique Industrielle},
+  pdfkeywords={automatisme, informatique industrielle, contrôle-commande, Siemens S7, TIA Portal, Grafcet, Ladder, SCADA, supervision, stage PFE}}
+
+\begin{document}
+\cvidentite
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents}
+\target{À la recherche d’un stage de fin d’études (PFE) de 6 mois dès février 2027 en automatisme et informatique industrielle.}
+\apropos{Élève ingénieur en Génie Électrique et Systèmes Intelligents (GESI), diplômé d'une Licence en Automatique. Je souhaite mettre mes compétences en développement et programmation au service de systèmes de contrôle-commande fiables et performants.}
+\makecvheader
+
+\cvformation
+{Automatique \& Régulation industrielle, Représentation d’état, Réseaux locaux industriels, Supervision industrielle \& Digital Twin, Robotique industrielle, Smart capteurs \& actionneurs, Systèmes embarqués, Entraînement électrique à vitesse variable, Simulation des flux industriels, Industrie du futur, Lean Management, Gestion de projet...}
+{Asservissements linéaires, Automatismes et capteurs, Synthèse des correcteurs (régulation \& logique floue), Traitement du signal...}
+
+\cvsection{EXPÉRIENCE}
+\expcore
+{Dimensionnement complet d’un poste de livraison HTA/BT de \textbf{1600 kVA} ($2 \times 800\text{ kVA}$) et bilan de puissance de \textbf{1139 kVA} (Caneco BT, AutoCAD).}
+{Étude de faisabilité et dimensionnement d’une centrale solaire PV de \textbf{531 kWc} en autoconsommation totale avec production de \textbf{980 MWh/an} (PVsyst).}
+\vspace{2pt}
+\expmenara
+{Participation à la migration d’un automate industriel vers Siemens S7 (TIA Portal), développement Ladder/Grafcet et suivi de production.}
+{Maintenance préventive et corrective sur lignes automatisées de production, diagnostic et fiabilisation des signaux capteurs/actionneurs.}
+
+\cvsection{PROJETS}
+\cvprojet{Commande d’un Gradateur via Arduino et Simulink (Hardware-in-the-Loop)}
+\begin{cvitems}
+  \item Modélisation sous Simulink d’une régulation temps réel pilotée par signaux acquis sur carte Arduino.
+  \item Interfaçage HIL Simulink / Arduino et asservissement en boucle fermée pour le pilotage d’organes de puissance.
+\end{cvitems}
+\vspace{2pt}
+\cvprojet{Contrôle Qualité par Vision Industrielle (Caméras GigE \& YOLOv8)}
+\begin{cvitems}
+  \item Modélisation d’une architecture d’inspection optique automatisée de défauts sur ligne industrielle (caméras GigE, YOLOv8).
+  \item Rédaction du cahier des charges fonctionnel, analyse des risques, cadences de production et rentabilité (ROI).
+\end{cvitems}
+\vspace{2pt}
+\cvprojet{Precision Agriculture IoT Ecosystem (Contrôle-commande distribué)}
+\begin{cvitems}
+  \item Nœuds capteurs (Arduino Nano + LoRa) et unité centrale de décision (ESP32) commandant l’irrigation par logique floue.
+  \item Dashboard de monitoring temps réel ; projet lauréat du premier prix Hack The Intelligence (AISEC 2026).
+\end{cvitems}
+
+\cvsection{COMPÉTENCES}
+{\small
+\begin{tabular}{@{}ll@{}}
+\textbf{Automatisme \& Supervision :} & TIA Portal, Automates Schneider, Ladder, Grafcet, SCADA / HMI, Digital Twin \\[1.5pt]
+\textbf{Contrôle-commande :} & MATLAB / Simulink (HIL), Asservissements linéaires, Régulation, Variation de vitesse \\[1.5pt]
+\textbf{Réseaux Industriels \& IoT :} & Modbus RTU, LoRa, ESP32, Arduino, Capteurs industriels, C/C++, Python, SQL \\[1.5pt]
+\textbf{Qualités personnelles :} & Rigueur méthodologique, Travail d’équipe, Esprit d’analyse, Gestion de projet
+\end{tabular}
+}
+
+\cvsection{CERTIFICATIONS}
+\begin{cvitems}
+  \item \textbf{Foundations of IoT Systems and Industrial Automation}~\hfill {\color{emphasis}LearnQuest (Coursera)}
+  \item \textbf{MATLAB / Simulink Onramp}~\hfill {\color{emphasis}MathWorks}
+  \item \textbf{Sensors and Sensor Circuit Design}~\hfill {\color{emphasis}University of Colorado Boulder (Coursera)}
+  \item \textbf{Certified 3DEXPERIENCE Collaborative Industry Innovator}~\hfill {\color{emphasis}Dassault Systèmes}
+\end{cvitems}
+
+\cvactivites
+\cvlangues
+\end{document}

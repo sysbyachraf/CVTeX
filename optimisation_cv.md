@@ -26,8 +26,8 @@ Un CV adapté à l'offre d'emploi montre que vous avez porté une attention part
 
 ### Comment procéder ?
 
-1.  **Décrypter l'offre en profondeur** : Ne vous concentrez pas uniquement sur la mission proposée. Prenez en compte l'entreprise, sa zone géographique, et ses problématiques spécifiques.
-2.  **Utiliser le vocabulaire de l'entreprise** : Inspirez-vous directement de l'offre, des fiches de poste ou d'autres annonces du secteur. Les mots les plus fréquemment utilisés par l'entreprise doivent figurer sur votre CV (important pour les filtres de logiciels ATS basés sur des mots-clés).
+1. **Décrypter l'offre en profondeur** : Ne vous concentrez pas uniquement sur la mission proposée. Prenez en compte l'entreprise, sa zone géographique, et ses problématiques spécifiques.
+2. **Utiliser le vocabulaire de l'entreprise** : Inspirez-vous directement de l'offre, des fiches de poste ou d'autres annonces du secteur. Les mots les plus fréquemment utilisés par l'entreprise doivent figurer sur votre CV (important pour les filtres de logiciels ATS basés sur des mots-clés).
 
 ---
 
@@ -67,6 +67,12 @@ La rubrique « À propos de moi » de votre CV peut vous aider à y parvenir.
 
 Il est crucial de hiérarchiser les informations et de mettre en avant les **lignes de force et dominantes de votre activité**.
 
+### Règles strictes de présentation (Ordre & Typographie)
+
+- **Ordre anti-chronologique obligatoire** : Toujours lister les expériences de la plus récente à la plus ancienne (`Core Engineering Solutions` juil. - août 2026 en premier, puis `Menara Prefa` juil. 2024 en second).
+- **Strictement 1 page A4 & Zéro mot orphelin** : Le CV doit impérativement tenir sur **une seule page**. Aucune phrase ou puce ne doit revenir à la ligne pour un seul mot isolé.
+- **Pertinence (ne pas citer juste pour citer)** : Ne pas surcharger les puces ou les listes de compétences avec des termes superflus uniquement pour placer des mots-clés ; garder un style fluide, sobre et percutant.
+
 ### Montrer l'adéquation avec le poste
 
 - Identifiez les points de concordance entre l'offre et votre parcours.
@@ -81,10 +87,10 @@ Il est crucial de hiérarchiser les informations et de mettre en avant les **lig
 
 Une réalisation marquante doit idéalement être structurée en 4 éléments :
 
-1.  **Circonstances** : Le contexte professionnel ou personnel de l'action.
-2.  **Actions accomplies** : La description concrète des actions que vous avez menées.
-3.  **Résultat** : L'impact concret de votre action sur l'environnement professionnel.
-4.  **Compétence révélée** : Le savoir-faire ou la compétence démontrée par cette réussite.
+1. **Circonstances** : Le contexte professionnel ou personnel de l'action.
+2. **Actions accomplies** : La description concrète des actions que vous avez menées.
+3. **Résultat** : L'impact concret de votre action sur l'environnement professionnel.
+4. **Compétence révélée** : Le savoir-faire ou la compétence démontrée par cette réussite.
 
 ---
 

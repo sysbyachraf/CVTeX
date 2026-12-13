@@ -14,12 +14,12 @@
 - Domain: [Vision par ordinateur, Deep Learning, Edge AI]
 - Description: 2ème Prix remporté lors de la "Vision AI Competition" pour la conception du système de traduction en langue des signes (ASL) via l'architecture d'Ensemble Learning.
 
-## Sélection & Présentation Scientifique — COCIA'26
+## Participation au Hackathon — Congrès COCIA'26
 
 - Organizer: EST Casablanca
 - Year: 2026
-- Domain: [Recherche Scientifique, Smart City, Energy Harvesting]
-- Description: Projet SmartStruct (éclairage piézoélectrique) sélectionné et présenté devant un jury de professionnels lors du congrès scientifique COCIA'26.
+- Domain: [Hackathon, Smart City, Energy Harvesting]
+- Description: Présentation du prototype fonctionnel SmartStruct (éclairage piézoélectrique) lors du hackathon organisé dans le cadre du congrès COCIA'26 (sans publication d'article scientifique).
 
 ## Participation — Hackathon RallyIA
 

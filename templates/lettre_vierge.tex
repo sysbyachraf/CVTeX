@@ -1,0 +1,112 @@
+% !TEX TS-program = pdflatex
+% =============================================================================
+% Modèle de Lettre de Motivation Vierge (AltaCV Style) - Achraf Izelmadene
+% Conforme aux standards : Zéro bullet point, structure VOUS / MOI / NOUS, 1 page A4
+% Remplacer simplement les balises [ENTRE CROCHETS] selon l'offre visée.
+% =============================================================================
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.6cm,right=1.6cm,top=2.2cm,bottom=2.0cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Charte Graphique (Identique aux CVs) ──────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+% ── En-tête Moderne ──────────────────────────────────────────────────────────
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{5pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{10pt}
+}
+\makeatother
+
+\begin{document}
+
+% ── Informations Personnelles ────────────────────────────────────────────────
+\name{Izelmadene Achraf}
+
+% [OPTIONNEL : Ajuster la tagline selon le profil visé]
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI)}
+
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212699098736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Maroc (Mobilité internationale)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Permis B%
+}
+
+\makecvheader
+
+% ── Destinataire & Date (Convention française à droite) ───────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{À l'attention de [NOM DU RECRUTEUR OU SERVICE RECRUTEMENT]}} \\[2pt]
+  \textbf{[NOM DE L'ENTREPRISE / BUREAU D'ÉTUDES]} \\[6pt]
+  Fait à Marrakech, le \today % ou indiquer une date fixe ex: 3 novembre 2026
+\end{flushright}
+\vspace{8pt}
+
+% ── Objet de la Candidature ──────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Objet :}} Candidature à un Stage de Fin d'Études (PFE) -- [INTITULÉ DU POSTE OU DOMAINE]
+
+\vspace{10pt}
+
+% ── Salutation ───────────────────────────────────────────────────────────────
+\noindent Madame, Monsieur,
+
+\vspace{7pt}
+
+% ── 1. VOUS / L'ACCROCHE (Pourquoi cette entreprise, pourquoi cette offre) ────
+Actuellement en dernière année du cycle d'ingénieur en Génie Électrique et Systèmes Intelligents à l'EMSI, après l'obtention d'une Licence en Automatique à la FSSM, je vous adresse ma candidature pour un stage de fin d'études de 6 mois à compter de [MOIS DE DÉBUT EX: FÉVRIER 2027]. Vos activités centrées sur [DOMAINES CLÉS DE L'ENTREPRISE : EX. L'OPTIMISATION DES SYSTÈMES INDUSTRIELS, L'ÉLECTROMOBILITÉ, LA PRODUCTION D'ÉNERGIE] et vos projets de [NOMMER UN DÉFI TECHNIQUE OU UNE VALEUR DE L'ENTREPRISE] résonnent directement avec mon parcours axé sur la rigueur technique et l'innovation appliquée.
+
+\vspace{7pt}
+
+% ── 2. MOI / EXPÉRIENCES & PROJETS (1 à 2 paragraphes concrets et quantifiés) ─
+Mes expériences pratiques m'ont permis de développer de solides réflexes d'ingénieur face aux contraintes du terrain. Lors de mon passage chez \textit{[ENTREPRISE DU STAGE : EX. Core Engineering Solutions ou Menara Prefa]}, j'ai pris en charge [MISSION CLÉ ACCOMPLIE : EX. le dimensionnement d'un poste HTA/BT de 1600 kVA ou la migration d'un automate Siemens S7 sous TIA Portal], me confrontant aux exigences strictes de fiabilité et de conformité aux normes. En complément, j'ai développé une grande rigueur dans l'analyse fonctionnelle, le recueil des besoins métiers et la synthèse de dossiers d'ingénierie complets.
+
+\vspace{7pt}
+
+% ── 3. NOUS / VALEUR AJOUTÉE & SYNERGIE TECHNIQUE ─────────────────────────────
+Passionné par la convergence entre génie électrique, programmation et automatisation, j'ai également mené à bien des projets concrets tels que [CITer 1 OU 2 PROJETS PERTINENTS : EX. la commande temps réel d'un actionneur sous MATLAB/Simulink ou le développement d'un modèle prédictif IoT récompensé lors d'un concours technique]. Maîtrisant [COMPÉTENCES TECHNIQUES CLÉS : EX. Python, C/C++, MATLAB, TIA Portal ou AutoCAD] et disposant d'un niveau d'anglais professionnel pour échanger avec vos clients et partenaires, je saurai m'intégrer rapidement au sein de vos équipes pour étudier les besoins, proposer des solutions viables et contribuer activement à vos réalisations.
+
+\vspace{7pt}
+
+% ── 4. ENTRETIEN & DISPONIBILITÉ PROACTIVE ───────────────────────────────────
+Motivé, investi et immédiatement disponible dès [DATE DE DÉBUT], je serais ravi d'échanger avec vous lors d'un entretien pour vous présenter plus en détail mes motivations et l'adéquation de mon profil avec vos ambitions.
+
+\vspace{7pt}
+
+% ── Formule de Politesse ─────────────────────────────────────────────────────
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+\vspace{16pt}
+
+% ── Signature ────────────────────────────────────────────────────────────────
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}
+

@@ -3,6 +3,65 @@
 \documentclass[]{../PlushCV}
 \input{../cv_style.tex}
 
+% ── Configuration typographique : Police LATO (identique au CV ATS) ─────────
+\defaultfontfeatures{Path = ../../fonts/lato/}
+
+\setmainfont[
+  BoldFont = Lato-Bold.ttf,
+  ItalicFont = Lato-Italic.ttf,
+  BoldItalicFont = Lato-BoldItalic.ttf,
+  Color = primary
+]{Lato-Regular.ttf}
+
+\setsansfont[
+  BoldFont = Lato-Bold.ttf,
+  ItalicFont = Lato-Italic.ttf,
+  BoldItalicFont = Lato-BoldItalic.ttf
+]{Lato-Regular.ttf}
+
+\setmonofont[
+  BoldFont = Lato-Bold.ttf,
+  ItalicFont = Lato-Italic.ttf
+]{Lato-Regular.ttf}
+
+\newfontfamily\latobold[BoldFont=Lato-Black.ttf]{Lato-Bold.ttf}
+\newfontfamily\latolight[BoldFont=Lato-Regular.ttf]{Lato-Light.ttf}
+\newfontfamily\latoregular[BoldFont=Lato-Bold.ttf, ItalicFont=Lato-Italic.ttf]{Lato-Regular.ttf}
+
+% Harmonisation complète des sections et titres avec Lato
+\titleformat{\section}{\color{title}\latobold\fontsize{14pt}{18pt}\selectfont\raggedright}{}{0em}{}[\color{title}\titlerule]
+
+\titleformat{\subsection}{\color{subheadings}\latobold\fontsize{10pt}{13pt}\selectfont\uppercase}{}{0em}{}
+
+\renewcommand{\runsubsection}[1]{%
+  {\color{subheadings}\latobold\fontsize{10pt}{13pt}\selectfont\uppercase{#1}}\\[-2pt]\normalfont%
+}
+
+\renewcommand{\descript}[1]{%
+  {\color{subheadings}\raggedright\latoregular\fontsize{9pt}{12pt}\selectfont{#1}}\normalfont%
+}
+
+\renewcommand{\location}[1]{%
+  {\color{headings}\raggedright\latoregular\fontsize{8pt}{10.5pt}\selectfont{#1}}\normalfont%
+}
+
+\renewcommand{\namesection}[4]{%
+  \RaggedRight{%
+    \color{title}%
+    \fontsize{38pt}{42pt}%
+    {\latobold\selectfont #1} %
+    {\latolight\selectfont #2}%
+  } \\[2pt]%
+  \noindent\makebox[\linewidth]{\color{title}\rule{\paperwidth}{0pt}}%
+  \vspace{-15pt}%
+  \RaggedRight{\latoregular\fontsize{10.5pt}{12.5pt}\selectfont #3}%
+  \noindent\makebox[\linewidth]{\color{title}\rule{\paperwidth}{0pt}}%
+  \vspace{-15pt}%
+  \RaggedRight{\latoregular\fontsize{8.5pt}{10.5pt}\selectfont #4}%
+  \noindent\makebox[\linewidth]{\color{title}\rule{\paperwidth}{0pt}}%
+  \vspace{-14pt}%
+}
+
 \begin{document}
 \enlargethispage{1.5cm}
 
@@ -70,36 +129,36 @@ Rigueur \textbullet{} Autonomie
 \begin{minipage}[t]{0.725\textwidth}
 
 \section{À propos}
-Élève-Ingénieur en Génie Électrique et Systèmes Intelligents (GESI), alliant compétences solides en dimensionnement électrique (HTA/BT, PV), automatismes industriels et technologies connectées (IoT, IA). Fort d'expériences pratiques en bureau d'études et en usine de production, je recherche un stage PFE de 6 mois pour concevoir et optimiser des systèmes industriels et énergétiques durables.
+Élève ingénieur en Génie Électrique et Systèmes Intelligents (GESI), doté de bases solides en dimensionnement électrique (HTA/BT, PV), automatismes industriels et systèmes embarqués/IoT. Rigoureux et force de proposition, je recherche un stage PFE de 4 à 6 mois dès février 2027 au sein d'une structure innovante.
 
-\cvformation{Automatique \& Régulation \textbullet{} Systèmes Embarqués \textbullet{} Capteurs \& Actionneurs \textbullet{} Maintenance Industrielle \textbullet{} Robotique \textbullet{} Réseaux \& Sécurité Électrique \textbullet{} Gestion de Projet}{Électricité \& Électronique \textbullet{} Automatisme \& Asservissements \textbullet{} Thermodynamique \textbullet{} Mécanique Générale \textbullet{} Informatique C++}
+\cvformation{Installations HTA/BT \textbullet{} Électronique de Puissance \textbullet{} Smart Grids \textbullet{} Régulation \textbullet{} Systèmes Embarqués \textbullet{} Smart Capteurs \textbullet{} Machine Learning \textbullet{} Supervision \& Digital Twin \textbullet{} Lean Management \textbullet{} HSE \textbullet{} Gestion de Projet}{Asservissements Linéaires \textbullet{} Automatismes \& Capteurs \textbullet{} Traitement du Signal \textbullet{} Électronique Analogique \textbullet{} Informatique C++}
 \entrysep
 
 \section{Expérience}
-\expcore{Dimensionnement d'un poste de livraison HTA/BT et étude d'intégration solaire en autoconsommation pour une zone industrielle (AutoCAD, Caneco BT, PVsyst).}{Réalisation de schémas unifilaires, bilans de puissance et notes de calculs détaillées.}
+\expcore{Dimensionnement complet d'un poste HTA/BT de 1600 kVA (bilan 1139 kVA, Caneco BT) et centrale solaire PV de 531 kWc en autoconsommation totale (980 MWh/an, PVsyst).}{Réalisation des schémas unifilaires, bilans de puissance et notes de calculs détaillées.}
 \entrysep
-\expmenara{Migration d'un automate vers un Siemens S7 ; suivi des opérations et mise à jour de documents techniques.}{Sensibilisation aux procédures de maintenance préventive et corrective sur lignes de production.}
+\expmenara{Participation à la migration d'un automate vers Siemens S7 (TIA Portal), développement Ladder/Grafcet et suivi de production.}{Maintenance préventive et corrective sur lignes automatisées, diagnostic et fiabilisation des signaux capteurs/actionneurs.}
 
 \section{Projets}
 
-\runsubsection{Écosystème IoT Smart Agriculture}
-\descript{LoRa, ESP32, Logique Floue \& TFLite | \textbf{1er Prix Sommet AISEC}}\hfill\location{2025 -- 2026}
-\begin{tightemize}
-\item Collection de données IoT via réseau de capteurs (Arduino, ESP32, LoRa) et création de tableaux de bord interactifs pour le suivi en temps réel et la prise de décision.
-\end{tightemize}
-\entrysep
-
-\runsubsection{Analyse Énergétique Smartgrid}
-\descript{Machine Learning, Clustering (K-Means, DBSCAN, GMM) \& Visualisation}\hfill\location{2025 -- 2026}
-\begin{tightemize}
-\item Détection d'anomalies sur données de consommation électrique ; élaboration de tableaux de bord pour analyser les dérives énergétiques.
-\end{tightemize}
-\entrysep
-
 \runsubsection{Maintenance Prédictive Industrielle 4.0}
-\descript{AutoML (TPOT, Auto-WEKA), Données Vibratoires IoT \& Analyse d'Huile}\hfill\location{2024 -- 2025}
+\descript{AutoML, Séries Temporelles IoT \& CND Huile (ISO 3104)}\hfill\location{2025 -- 2026}
 \begin{tightemize}
-\item Benchmark de modèles ML automatisés pour anticiper les défaillances critiques sur flux multi-capteurs industriels fortement déséquilibrés.
+\item Détection précoce d'anomalies multi-capteurs vibratoires et fusion avec analyse d'huile (CND).
+\end{tightemize}
+\entrysep
+
+\runsubsection{Système IoT d'Irrigation Intelligente}
+\descript{Architecture Embarquée Multi-Noeuds \& IA Edge}\hfill\location{2025 -- 2026}
+\begin{tightemize}
+\item Nœuds capteurs (Arduino Nano + LoRa), unité de contrôle (ESP32) et inférence TensorFlow Lite sur mobile ; \textbf{1\textsuperscript{er} Prix au concours Hack The Intelligence (AISEC 2026)}.
+\end{tightemize}
+\entrysep
+
+\runsubsection{Bras Robotique Joueur d'Échecs}
+\descript{Modélisation Cinématique Inverse \& Simulation 3D}\hfill\location{2025 -- 2026}
+\begin{tightemize}
+\item Simulation physique sous PyBullet d'un bras robotique (URDF) avec calcul de cinématique inverse en Python pour le positionnement autonome sur échiquier.
 \end{tightemize}
 
 \end{minipage}

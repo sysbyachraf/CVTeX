@@ -1,4 +1,4 @@
-# CV Profiles Repository (English) — Achraf Izelmadene
+﻿# CV Profiles Repository (English) — Achraf Izelmadene
 
 This directory gathers 12 targeted engineering CV profiles (Electrical Engineering & Smart Systems - GESI) with photo support. Each subfolder contains a ready-to-use LaTeX document named `Izelmadene_Achraf_CV.tex` and its compiled PDF `Izelmadene_Achraf_CV.pdf` (strictly 1 full A4 page).
 
@@ -7,7 +7,7 @@ This directory gathers 12 targeted engineering CV profiles (Electrical Engineeri
 - **`cv_style.tex`**: Single shared style file centralizing typography, colors, page margins, header, contact info, languages, and honors/activities.
 - **`altacv.cls`**: Shared AltaCV document class.
 
-## The 12 Profiles
+## The 13 Profiles
 
 | No. | Directory | Target Profile | Key Projects & Highlights |
 |---|---|---|---|
@@ -23,3 +23,5 @@ This directory gathers 12 targeted engineering CV profiles (Electrical Engineeri
 | **10** | [`10_Automatique_Systemes_Asservis/`](10_Automatique_Systemes_Asservis/) | **Control Theory & Feedback Systems** | Simulink HIL (3★), Inverse Kinematics Arm (3★), PWM Servo Motor (2★) |
 | **11** | [`11_Ingenierie_Systemes_Electriques/`](11_Ingenierie_Systemes_Electriques/) | **Electrical Systems Engineering & MBSE** | FindSpot SysML (1★), SmartStruct COCIA'26 (2★), Simulink HIL (3★) |
 | **12** | [`12_Embarque_EdgeAI_MachineLearning/`](12_Embarque_EdgeAI_MachineLearning/) | **Embedded Systems, Edge AI & ML** | Agriculture IoT (5★), ASL Translation TFLite (2★), AutoML Predictive (4★) |
+| **13** | [`13_Automobile_Systemes_Embarques/`](13_Automobile_Systemes_Embarques/) | **Automotive & Embedded Systems** | Quality Inspection YOLOv8 (2★), Autonomous Obstacle Avoidance (2★), Simulink HIL (3★) |
+

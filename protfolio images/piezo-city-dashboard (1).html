@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartStruct — Piezoelectric Energy Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --text-xs:   clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --space-12: 3rem;
+  --radius-sm: 0.375rem; --radius-md: 0.6rem; --radius-lg: 0.8rem; --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --transition: 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark mode (default) - High-End Cyberpunk / Glassmorphism */
+[data-theme="dark"] {
+  --color-bg:             #06080c;
+  --color-surface:        rgba(13, 17, 23, 0.7);
+  --color-surface-2:      rgba(20, 26, 35, 0.8);
+  --color-surface-offset: rgba(30, 41, 59, 0.5);
+  --color-divider:        rgba(255, 255, 255, 0.05);
+  --color-border:         rgba(255, 255, 255, 0.1);
+  --color-text:           #f1f5f9;
+  --color-text-muted:     #94a3b8;
+  --color-text-faint:     #475569;
+  --color-primary:        #06b6d4;
+  --color-primary-hover:  #22d3ee;
+  --color-primary-glow:   rgba(6, 182, 212, 0.15);
+  --color-success:        #10b981;
+  --color-success-bg:     rgba(16, 185, 129, 0.1);
+  --color-warning:        #f59e0b;
+  --color-warning-bg:     rgba(245, 158, 11, 0.1);
+  --color-error:          #ef4444;
+  --color-error-bg:       rgba(239, 68, 68, 0.1);
+  --color-purple:         #8b5cf6;
+  --color-orange:         #f97316;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px rgba(6, 182, 212, 0.2);
+  --glass-blur: blur(12px);
+}
+
+[data-theme="light"] {
+  --color-bg:             #f0f4f8;
+  --color-surface:        #ffffff;
+  --color-surface-2:      #f8fafc;
+  --color-surface-offset: #edf2f7;
+  --color-divider:        #e2e8f0;
+  --color-border:         #cbd5e0;
+  --color-text:           #1a202c;
+  --color-text-muted:     #4a5568;
+  --color-text-faint:     #a0aec0;
+  --color-primary:        #0891b2;
+  --color-primary-hover:  #0e7490;
+  --color-primary-glow:   rgba(8,145,178,0.1);
+  --color-success:        #16a34a;
+  --color-success-bg:     rgba(22,163,74,0.08);
+  --color-warning:        #d97706;
+  --color-warning-bg:     rgba(217,119,6,0.08);
+  --color-error:          #dc2626;
+  --color-error-bg:       rgba(220,38,38,0.08);
+  --color-purple:         #7c3aed;
+  --color-orange:         #ea580c;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.15);
+  --shadow-glow: 0 0 20px rgba(8,145,178,0.12);
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; height: 100%; overflow: hidden; }
+body {
+  min-height: 100dvh; height: 100dvh; overflow: hidden;
+  font-family: var(--font-body); font-size: var(--text-sm);
+  color: var(--color-text); background: var(--color-bg);
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+  display: grid;
+  grid-template-rows: 64px 1fr;
+  grid-template-columns: 240px 1fr;
+  grid-template-areas: "header header" "sidebar main";
+  transition: background var(--transition), color var(--transition);
+}
+img { display: block; max-width: 100%; }
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+a, button { transition: color var(--transition), background var(--transition), box-shadow var(--transition); }
+
+/* ===== HEADER ===== */
+.header {
+  grid-area: header;
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--color-border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--space-8);
+  position: relative; z-index: 100;
+}
+.header-left { display: flex; align-items: center; gap: var(--space-4); }
+.logo-svg { width: 36px; height: 36px; transition: transform 0.5s ease; }
+.logo-svg:hover { transform: rotate(180deg); }
+.brand-name {
+  font-size: var(--text-base); font-weight: 800;
+  letter-spacing: -0.04em; color: var(--color-text);
+  text-transform: uppercase;
+}
+.brand-name span { color: var(--color-primary); text-shadow: 0 0 12px var(--color-primary-glow); }
+.header-center {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: var(--space-2);
+  background: var(--color-surface-offset);
+  padding: var(--space-1); border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+}
+.nav-tab {
+  font-size: 0.7rem; font-weight: 600; color: var(--color-text-muted);
+  padding: var(--space-1) var(--space-5); border-radius: var(--radius-full);
+  cursor: pointer; transition: all var(--transition);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.nav-tab.active {
+  color: #fff; background: var(--color-primary);
+  box-shadow: 0 0 15px var(--color-primary-glow);
+}
+.nav-tab:not(.active):hover { color: var(--color-text); background: rgba(255,255,255,0.05); }
+.header-right { display: flex; align-items: center; gap: var(--space-4); }
+.header-badge {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: 0.65rem; font-weight: 800; color: var(--color-success);
+  background: var(--color-success-bg); padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-full); border: 1px solid rgba(16, 185, 129, 0.2);
+  letter-spacing: 0.1em;
+}
+.pulse-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--color-success);
+  box-shadow: 0 0 10px var(--color-success);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.icon-btn {
+  width: 38px; height: 38px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted); border: 1px solid transparent;
+  transition: all var(--transition);
+}
+.icon-btn:hover { 
+  background: var(--color-surface-offset); color: var(--color-text);
+  border-color: var(--color-border); transform: translateY(-1px);
+}
+#time-display { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 600; }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  grid-area: sidebar;
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-6) 0;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: var(--space-1);
+}
+.sidebar-section-label {
+  font-size: 0.65rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--color-text-faint); padding: var(--space-4) var(--space-6) var(--space-1);
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  color: var(--color-text-muted); font-size: 0.8rem; font-weight: 500;
+  cursor: pointer; position: relative;
+  transition: all var(--transition);
+}
+.sidebar-item:hover { color: var(--color-text); background: rgba(255,255,255,0.03); }
+.sidebar-item.active {
+  color: var(--color-primary); background: var(--color-primary-glow);
+}
+.sidebar-item.active::before {
+  content: ''; position: absolute; left: 0; top: 20%; bottom: 20%; width: 3px;
+  background: var(--color-primary); border-radius: 0 4px 4px 0;
+  box-shadow: 0 0 10px var(--color-primary);
+}
+.sidebar-item i { width: 18px; height: 18px; opacity: 0.7; }
+.sidebar-item.active i { opacity: 1; }
+.sidebar-badge {
+  margin-left: auto; font-family: var(--font-mono);
+  font-size: 0.65rem; padding: 2px 6px; border-radius: 4px;
+  background: rgba(255,255,255,0.05); color: var(--color-text-muted);
+}
+.sidebar-badge.green { background: var(--color-success-bg); color: var(--color-success); }
+.sidebar-divider { height: 1px; background: var(--color-divider); margin: var(--space-4) var(--space-6); }
+.sidebar-bottom { margin-top: auto; padding: var(--space-6); border-top: 1px solid var(--color-border); }
+.energy-level-bar { margin-top: var(--space-3); }
+.energy-bar-track {
+  height: 6px; background: var(--color-divider); border-radius: var(--radius-full);
+  overflow: hidden; margin-top: var(--space-1);
+}
+.energy-bar-fill {
+  height: 100%; border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-success));
+  box-shadow: 0 0 10px var(--color-primary-glow);
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== MAIN ===== */
+.main {
+  grid-area: main;
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-4);
+}
+
+/* ===== PAGE TITLE ===== */
+.page-header {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.page-title { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; }
+.page-title span { color: var(--color-primary); }
+.page-subtitle { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+.header-actions { display: flex; align-items: center; gap: var(--space-3); }
+.btn-primary {
+  display: flex; align-items: center; gap: var(--space-2);
+  background: var(--color-primary); color: #0d1117;
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-md);
+  font-size: var(--text-xs); font-weight: 600;
+  transition: all var(--transition);
+  box-shadow: 0 0 12px rgba(34,211,238,0.3);
+}
+.btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); }
+.btn-ghost {
+  display: flex; align-items: center; gap: var(--space-2);
+  border: 1px solid var(--color-border); color: var(--color-text-muted);
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-md);
+  font-size: var(--text-xs); font-weight: 500;
+}
+.btn-ghost:hover { color: var(--color-text); background: var(--color-surface-offset); }
+
+/* ===== KPI GRID ===== */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4);
+}
+.kpi-card {
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6);
+  position: relative; overflow: hidden;
+  transition: all var(--transition);
+  animation: cardEntrance 0.6s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.kpi-card:hover { 
+  border-color: var(--card-color); 
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px -10px var(--card-bg);
+}
+.kpi-card::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 60px; height: 60px;
+  background: radial-gradient(circle at top right, var(--card-bg), transparent 70%);
+  opacity: 0.5;
+}
+.kpi-label {
+  font-size: 0.75rem; color: var(--color-text-muted); font-weight: 600;
+  display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.kpi-icon {
+  width: 32px; height: 32px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--card-bg);
+  color: var(--card-color);
+  flex-shrink: 0;
+}
+.kpi-icon i { width: 16px; height: 16px; }
+.kpi-value {
+  font-size: 2.25rem;
+  font-weight: 800; font-family: var(--font-mono); letter-spacing: -0.04em;
+  color: var(--color-text); line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.kpi-unit { font-size: 0.9rem; color: var(--color-text-muted); font-family: var(--font-body); font-weight: 500; margin-left: 2px; }
+.kpi-delta {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.7rem; font-weight: 700; margin-top: var(--space-2);
+  padding: 2px 8px; border-radius: var(--radius-full);
+}
+.kpi-delta.up { color: var(--color-success); background: var(--color-success-bg); }
+.kpi-delta.down { color: var(--color-error); background: var(--color-error-bg); }
+.kpi-sparkline { margin-top: var(--space-4); height: 40px; filter: drop-shadow(0 0 8px var(--card-bg)); }
+
+/* ===== CHART GRID ===== */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: auto;
+  gap: var(--space-4);
+}
+.chart-card {
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6);
+  transition: all var(--transition);
+  animation: cardEntrance 0.7s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+.chart-card:hover { border-color: rgba(255,255,255,0.2); box-shadow: var(--shadow-lg); }
+.chart-card.span-2 { grid-column: span 2; }
+.chart-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+.chart-title { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.chart-sub { font-size: 0.7rem; color: var(--color-text-muted); margin-top: 2px; }
+.chart-legend {
+  display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
+}
+.legend-item {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: 0.65rem; font-weight: 600; color: var(--color-text-muted);
+}
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+.chart-canvas-wrap { position: relative; }
+
+/* ===== MAP ZONE ===== */
+.map-card {
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+.city-map {
+  width: 100%; height: 180px;
+  background: #000;
+  border-radius: var(--radius-lg);
+  position: relative; overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.map-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.map-scan {
+  position: absolute; top: 0; left: 0; right: 0; height: 40%;
+  background: linear-gradient(to bottom, transparent, rgba(6, 182, 212, 0.1));
+  border-bottom: 1px solid var(--color-primary);
+  opacity: 0.5; animation: scan 4s linear infinite;
+}
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(250%); } }
+.map-zone {
+  position: absolute; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.55rem; font-weight: 800; color: white;
+  cursor: pointer; transition: all 0.3s;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.map-zone:hover { transform: scale(1.02); filter: brightness(1.2); }
+.map-node {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 15px #fff;
+  animation: nodeGlow 2s ease-in-out infinite alternate;
+}
+@keyframes nodeGlow {
+  from { opacity: 0.5; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1.2); }
+}
+.zone-list { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
+.zone-row {
+  display: flex; align-items: center; gap: var(--space-4);
+  font-size: 0.75rem;
+}
+.zone-name { color: var(--color-text-muted); width: 80px; flex-shrink: 0; font-weight: 500; }
+.zone-bar-track {
+  flex: 1; height: 4px; background: rgba(255,255,255,0.05); border-radius: var(--radius-full); overflow: hidden;
+}
+.zone-bar-fill { height: 100%; border-radius: var(--radius-full); transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.zone-watt { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-primary); min-width: 60px; text-align: right; font-weight: 700; }
+
+/* ===== SENSOR TABLE ===== */
+.sensor-table {
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.sensor-table-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  padding: var(--space-3) var(--space-6);
+  font-size: 0.65rem; font-weight: 800; color: var(--color-text-faint);
+  text-align: left; background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap; text-transform: uppercase; letter-spacing: 0.1em;
+}
+tbody td {
+  padding: var(--space-3) var(--space-6);
+  font-size: 0.75rem; vertical-align: middle;
+  font-variant-numeric: tabular-nums lining-nums;
+  border-bottom: 1px solid var(--color-divider);
+}
+tbody tr:last-child td { border: none; }
+tbody tr:hover { background: rgba(255,255,255,0.03); }
+.td-mono { font-family: var(--font-mono); font-weight: 600; }
+.status-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 4px; font-size: 0.6rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.status-online { background: var(--color-success-bg); color: var(--color-success); border: 1px solid rgba(16, 185, 129, 0.2); }
+.status-warning { background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+.status-offline { background: var(--color-error-bg); color: var(--color-error); border: 1px solid rgba(239, 68, 68, 0.2); }
+
+/* ===== BOTTOM ROW ===== */
+.bottom-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* ===== ACTIVITY FEED ===== */
+.activity-feed { display: flex; flex-direction: column; gap: var(--space-2); max-height: 200px; overflow-y: auto; }
+.activity-item {
+  display: flex; align-items: flex-start; gap: var(--space-4);
+  padding: var(--space-3) 0; border-bottom: 1px solid var(--color-divider);
+  animation: fadeIn 0.4s ease-out backwards;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+.activity-item:last-child { border: none; }
+.activity-icon {
+  width: 32px; height: 32px; border-radius: 6px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+}
+.activity-icon i { width: 14px; height: 14px; }
+.activity-msg { font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.5; }
+.activity-msg strong { color: var(--color-text); font-weight: 600; }
+.activity-time { font-size: 0.6rem; color: var(--color-text-faint); margin-top: 4px; font-family: var(--font-mono); }
+
+/* ===== VOLTAGE GAUGE ===== */
+.gauge-wrap {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: var(--space-6);
+}
+.gauge-svg { width: 160px; height: 90px; filter: drop-shadow(0 0 10px var(--color-primary-glow)); }
+.gauge-value-text {
+  font-family: var(--font-mono); font-size: 2.5rem; font-weight: 800;
+  color: var(--color-text); text-align: center; line-height: 1;
+  letter-spacing: -0.05em;
+}
+.gauge-label { font-size: 0.7rem; color: var(--color-text-muted); text-align: center; margin-top: 8px; text-transform: uppercase; font-weight: 700; }
+.mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-5); width: 100%; }
+.mini-stat {
+  background: rgba(255,255,255,0.02); border-radius: var(--radius-md); padding: var(--space-3);
+  text-align: center; border: 1px solid var(--color-border);
+}
+.mini-stat-val { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 800; color: var(--color-primary); }
+.mini-stat-label { font-size: 0.55rem; color: var(--color-text-faint); margin-top: 2px; text-transform: uppercase; font-weight: 700; }
+
+/* ===== ALERTS ===== */
+.alert-list { display: flex; flex-direction: column; gap: var(--space-3); }
+.alert-item {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md); font-size: 0.75rem;
+  border: 1px solid transparent;
+}
+.alert-item.warn { background: var(--color-warning-bg); border-color: rgba(245, 158, 11, 0.2); color: var(--color-warning); }
+.alert-item.info { background: var(--color-primary-glow); border-color: rgba(6, 182, 212, 0.2); color: var(--color-primary); }
+.alert-item.ok   { background: var(--color-success-bg); border-color: rgba(16, 185, 129, 0.2); color: var(--color-success); }
+.alert-icon { flex-shrink: 0; }
+.alert-icon i { width: 16px; height: 16px; }
+.alert-text { flex: 1; }
+.alert-text strong { display: block; font-weight: 700; font-size: 0.8rem; }
+.alert-text span { opacity: 0.8; font-size: 0.7rem; }
+.alert-ts { font-family: var(--font-mono); font-size: 0.6rem; opacity: 0.6; font-weight: 600; }
+
+/* ===== VIEW SYSTEM ===== */
+.view-container {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: viewEntrance 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+.view-container.active { display: flex; }
+
+@keyframes viewEntrance {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* ===== SENSORS VIEW ===== */
+.sensor-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3);
+}
+.node-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  padding: var(--space-4); border-radius: var(--radius-lg);
+  display: flex; flex-direction: column; gap: var(--space-2);
+  transition: all var(--transition);
+}
+.node-card:hover { transform: translateY(-3px); border-color: var(--color-primary); box-shadow: var(--shadow-glow); }
+.node-card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.node-id { font-family: var(--font-mono); font-weight: 800; color: var(--color-primary); font-size: 0.8rem; }
+.node-health { width: 8px; height: 8px; border-radius: 50%; }
+.node-health.good { background: var(--color-success); box-shadow: 0 0 8px var(--color-success); }
+.node-health.warn { background: var(--color-warning); box-shadow: 0 0 8px var(--color-warning); }
+.node-stat-row { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--color-text-muted); }
+.node-stat-val { color: var(--color-text); font-family: var(--font-mono); font-weight: 600; }
+
+/* ===== SETTINGS VIEW ===== */
+.settings-group {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-6);
+  max-width: 600px;
+}
+.settings-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-4) 0; border-bottom: 1px solid var(--color-divider);
+}
+.settings-row:last-child { border: none; }
+.settings-info { display: flex; flex-direction: column; gap: 2px; }
+.settings-label { font-weight: 600; font-size: 0.9rem; }
+.settings-desc { font-size: 0.75rem; color: var(--color-text-muted); }
+
+/* Custom Toggle */
+.toggle {
+  position: relative; display: inline-block; width: 40px; height: 20px;
+}
+.toggle input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--color-surface-offset); transition: .4s; border-radius: 20px;
+  border: 1px solid var(--color-border);
+}
+.slider:before {
+  position: absolute; content: ""; height: 14px; width: 14px; left: 2px; bottom: 2px;
+  background-color: var(--color-text-muted); transition: .4s; border-radius: 50%;
+}
+input:checked + .slider { background-color: var(--color-primary-glow); border-color: var(--color-primary); }
+input:checked + .slider:before { transform: translateX(20px); background-color: var(--color-primary); }
+
+/* ===== SCROLLBAR ===== */
+.main::-webkit-scrollbar { width: 4px; }
+.main::-webkit-scrollbar-track { background: transparent; }
+.main::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+  /* Sync Progress Bar */
+  .sync-bar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: transparent;
+    z-index: 1000;
+    pointer-events: none;
+  }
+  .sync-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--color-primary);
+    box-shadow: 0 0 10px var(--color-primary);
+    transition: width 0.1s linear;
+  }
+  .sync-flash {
+    animation: sync-flash-anim 0.8s ease-out;
+  }
+  @keyframes sync-flash-anim {
+    0% { background-color: rgba(34, 211, 238, 0.2); }
+    100% { background-color: transparent; }
+  }
+</style>
+</head>
+<body>
+  <div class="sync-bar-container"><div id="sync-bar" class="sync-bar"></div></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <!-- SVG Logo -->
+    <svg class="logo-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SmartStruct Logo">
+      <rect width="32" height="32" rx="8" fill="rgba(34,211,238,0.1)"/>
+      <path d="M16 6 L22 12 L19 12 L19 20 L22 20 L16 26 L10 20 L13 20 L13 12 L10 12 Z" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="16" cy="16" r="3" fill="#22d3ee" opacity="0.9"/>
+      <path d="M8 9 L12 13 M24 9 L20 13 M8 23 L12 19 M24 23 L20 19" stroke="#22d3ee" stroke-width="1" opacity="0.4"/>
+    </svg>
+    <div style="cursor:pointer" onclick="navigateTo('overview')">
+      <div class="brand-name">Smart<span>Struct</span></div>
+    </div>
+  </div>
+  <div class="header-center">
+    <div class="nav-tab active">Overview</div>
+    <div class="nav-tab">Sensors</div>
+    <div class="nav-tab">Analytics</div>
+    <div class="nav-tab">Settings</div>
+  </div>
+  <div class="header-right">
+    <span id="time-display">--:--:--</span>
+    <div class="header-badge"><span class="pulse-dot"></span>LIVE</div>
+    <div id="sync-status" class="status-badge status-online" style="margin-left:8px; padding:2px 8px; font-size:0.6rem; border:1px solid rgba(34,211,238,0.2)">● SYNC OK</div>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Notifications">
+      <i data-lucide="bell" style="width:16px;height:16px;"></i>
+    </button>
+    <button class="icon-btn" aria-label="User settings">
+      <i data-lucide="user" style="width:16px;height:16px;"></i>
+    </button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" aria-label="Navigation">
+  <div class="sidebar-section-label">Monitoring</div>
+  <div class="sidebar-item active">
+    <i data-lucide="layout-dashboard"></i> Dashboard
+  </div>
+  <div class="sidebar-item">
+    <i data-lucide="cpu"></i> Sensors <span class="sidebar-badge green">48</span>
+  </div>
+  <div class="sidebar-item">
+    <i data-lucide="map-pin"></i> City Zones
+  </div>
+  <div class="sidebar-item">
+    <i data-lucide="activity"></i> Real-time Feed
+  </div>
+
+  <div class="sidebar-section-label">Energy</div>
+  <div class="sidebar-item">
+    <i data-lucide="zap"></i> Generation <span class="sidebar-badge">+12%</span>
+  </div>
+  <div class="sidebar-item">
+    <i data-lucide="battery-charging"></i> Storage
+  </div>
+  <div class="sidebar-item">
+    <i data-lucide="grid"></i> Grid Status
+  </div>
+
+  <div class="sidebar-section-label">Reports</div>
+  <div class="sidebar-item">
+    <i data-lucide="bar-chart-2"></i> Analytics
+  </div>
+  <div class="sidebar-item">
+    <i data-lucide="file-text"></i> Export
+  </div>
+  <div class="sidebar-item">
+    <i data-lucide="settings"></i> Configuration
+  </div>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-bottom">
+    <div style="font-size:var(--text-xs); color:var(--color-text-muted); font-weight:600; margin-bottom:var(--space-2);">Daily Harvest</div>
+    <div style="font-size:var(--text-xs); color:var(--color-text-faint);">Target: 500 kWh</div>
+    <div class="energy-level-bar">
+      <div class="energy-bar-track">
+        <div class="energy-bar-fill" id="daily-bar" style="width:74%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px;">
+        <span style="font-family:var(--font-mono);font-size:0.6rem;color:var(--color-primary);">370 kWh</span>
+        <span style="font-size:0.6rem;color:var(--color-text-faint);">74%</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- OVERVIEW VIEW -->
+  <div id="overview-view" class="view-container active">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Smart City <span>Energy</span> Hub</h1>
+      <p class="page-subtitle">SmartStruct · Piezoelectric harvesting network — Marrakesh Pilot Zone · 48 sensors active</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-ghost"><i data-lucide="download" style="width:12px;height:12px;"></i> Export</button>
+      <button class="btn-primary"><i data-lucide="zap" style="width:12px;height:12px;"></i> Live Feed</button>
+    </div>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+    <!-- Total Power -->
+    <div class="kpi-card" style="--card-color: #22d3ee; --card-bg: rgba(34,211,238,0.1);">
+      <div class="kpi-label">
+        <div class="kpi-icon"><i data-lucide="zap"></i></div>
+        Total Power Output
+      </div>
+      <div>
+        <span class="kpi-value" id="kpi-power">3.74</span>
+        <span class="kpi-unit"> kW</span>
+      </div>
+      <div><span class="kpi-delta up" id="kpi-power-delta">▲ +8.2%</span></div>
+      <div class="kpi-sparkline"><canvas id="sparkline1" height="32"></canvas></div>
+    </div>
+    <!-- Sensors Online -->
+    <div class="kpi-card" style="--card-color: #4ade80; --card-bg: rgba(74,222,128,0.1);">
+      <div class="kpi-label">
+        <div class="kpi-icon"><i data-lucide="cpu"></i></div>
+        Sensors Online
+      </div>
+      <div>
+        <span class="kpi-value" id="kpi-sensors">46</span>
+        <span class="kpi-unit"> / 48</span>
+      </div>
+      <div><span class="kpi-delta up">▲ 95.8% uptime</span></div>
+      <div class="kpi-sparkline"><canvas id="sparkline2" height="32"></canvas></div>
+    </div>
+    <!-- Voltage -->
+    <div class="kpi-card" style="--card-color: #a78bfa; --card-bg: rgba(167,139,250,0.1);">
+      <div class="kpi-label">
+        <div class="kpi-icon"><i data-lucide="activity"></i></div>
+        Avg. Voltage
+      </div>
+      <div>
+        <span class="kpi-value" id="kpi-voltage">24.3</span>
+        <span class="kpi-unit"> V</span>
+      </div>
+      <div><span class="kpi-delta up">▲ +1.1 V</span></div>
+      <div class="kpi-sparkline"><canvas id="sparkline3" height="32"></canvas></div>
+    </div>
+    <!-- CO2 Saved -->
+    <div class="kpi-card" style="--card-color: #fb923c; --card-bg: rgba(251,146,60,0.1);">
+      <div class="kpi-label">
+        <div class="kpi-icon"><i data-lucide="leaf"></i></div>
+        CO₂ Avoided
+      </div>
+      <div>
+        <span class="kpi-value" id="kpi-co2">182</span>
+        <span class="kpi-unit"> kg</span>
+      </div>
+      <div><span class="kpi-delta up">▲ Today +6 kg</span></div>
+      <div class="kpi-sparkline"><canvas id="sparkline4" height="32"></canvas></div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW -->
+  <div class="chart-grid">
+    <!-- Power Timeline -->
+    <div class="chart-card" style="grid-row: span 1;">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Power Generation — 24h <span id="live-ticker" style="color:var(--color-primary); font-family:monospace; margin-left:10px;">0.00 kW</span></div>
+          <div class="chart-sub">Aggregated output from all zones (kW)</div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#22d3ee"></span>Footpath</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#a78bfa"></span>Road</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#4ade80"></span>Station</div>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap" style="height:160px;">
+        <canvas id="powerChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Donut — Zone Distribution -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Zone Distribution</div>
+          <div class="chart-sub">Energy by area</div>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap" style="height:160px;">
+        <canvas id="donutChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Frequency Bar -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Footfall Rate</div>
+          <div class="chart-sub">Steps/min per zone</div>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap" style="height:160px;">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- SENSOR TABLE + MAP + SIDE PANELS -->
+  <div style="display:grid; grid-template-columns:1fr 260px; gap:var(--space-3);">
+
+    <!-- Sensor Table -->
+    <div class="sensor-table">
+      <div class="sensor-table-header">
+        <div>
+          <div class="chart-title">Sensor Network</div>
+          <div class="chart-sub">Live readings — all active nodes</div>
+        </div>
+        <div style="display:flex;gap:var(--space-2);">
+          <button class="btn-ghost" style="font-size:0.65rem;padding:3px 10px;">Filter</button>
+          <button class="btn-ghost" style="font-size:0.65rem;padding:3px 10px;">Sort</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table aria-label="Sensor readings">
+          <thead>
+            <tr>
+              <th>Node ID</th>
+              <th>Location</th>
+              <th>Voltage (V)</th>
+              <th>Current (mA)</th>
+              <th>Power (mW)</th>
+              <th>Temp (°C)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="sensor-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+
+      <!-- City Map -->
+      <div class="map-card">
+        <div class="chart-header" style="margin-bottom:var(--space-2);">
+          <div class="chart-title">Zone Map</div>
+          <span style="font-size:var(--text-xs);color:var(--color-primary);">Marrakesh Pilot</span>
+        </div>
+        <div class="city-map">
+          <div class="map-grid"></div>
+          <!-- Zones -->
+          <div class="map-zone" style="left:8%;top:15%;width:28%;height:22%;background:rgba(34,211,238,0.25);border:1px solid rgba(34,211,238,0.4)">Djemaa</div>
+          <div class="map-zone" style="left:42%;top:8%;width:24%;height:30%;background:rgba(167,139,250,0.2);border:1px solid rgba(167,139,250,0.4)">Medina</div>
+          <div class="map-zone" style="left:70%;top:18%;width:26%;height:25%;background:rgba(74,222,128,0.2);border:1px solid rgba(74,222,128,0.4)">Gueliz</div>
+          <div class="map-zone" style="left:10%;top:52%;width:30%;height:28%;background:rgba(251,191,36,0.2);border:1px solid rgba(251,191,36,0.4)">Hivernage</div>
+          <div class="map-zone" style="left:48%;top:55%;width:22%;height:25%;background:rgba(251,146,60,0.2);border:1px solid rgba(251,146,60,0.4)">Menara</div>
+          <!-- Nodes -->
+          <div class="map-node" style="left:20%;top:24%;"></div>
+          <div class="map-node" style="left:53%;top:21%;"></div>
+          <div class="map-node" style="left:80%;top:29%;"></div>
+          <div class="map-node" style="left:24%;top:64%;"></div>
+          <div class="map-node" style="left:57%;top:65%;"></div>
+        </div>
+        <div class="zone-list">
+          <div class="zone-row">
+            <span class="zone-name">Djemaa el Fna</span>
+            <div class="zone-bar-track"><div class="zone-bar-fill" style="width:88%;background:#22d3ee;"></div></div>
+            <span class="zone-watt">1.24 kW</span>
+          </div>
+          <div class="zone-row">
+            <span class="zone-name">Medina</span>
+            <div class="zone-bar-track"><div class="zone-bar-fill" style="width:72%;background:#a78bfa;"></div></div>
+            <span class="zone-watt">0.98 kW</span>
+          </div>
+          <div class="zone-row">
+            <span class="zone-name">Gueliz</span>
+            <div class="zone-bar-track"><div class="zone-bar-fill" style="width:55%;background:#4ade80;"></div></div>
+            <span class="zone-watt">0.74 kW</span>
+          </div>
+          <div class="zone-row">
+            <span class="zone-name">Hivernage</span>
+            <div class="zone-bar-track"><div class="zone-bar-fill" style="width:40%;background:#fbbf24;"></div></div>
+            <span class="zone-watt">0.52 kW</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM GRID -->
+  <div class="bottom-grid">
+    
+    <!-- Real-time Activity -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">Live Activity Log</div>
+        <div class="header-badge" style="font-size:0.5rem; padding: 2px 8px;">AUTO-GEN</div>
+      </div>
+      <div class="activity-feed" id="activity-log">
+        <div class="activity-item">
+          <div class="activity-icon"><i data-lucide="info"></i></div>
+          <div class="activity-msg">System initialized. Monitoring 48 nodes...</div>
+          <div class="activity-time">JUST NOW</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Voltage Gauge -->
+    <div class="chart-card">
+      <div class="gauge-wrap">
+        <div class="gauge-label">Phase A · Grid Voltage</div>
+        <div style="position:relative; margin: var(--space-4) 0;">
+          <svg class="gauge-svg" viewBox="0 0 100 50">
+            <path d="M10 45 A 40 40 0 0 1 90 45" fill="none" stroke="var(--color-divider)" stroke-width="8" stroke-linecap="round"/>
+            <path id="gauge-fill" d="M10 45 A 40 40 0 0 1 90 45" fill="none" stroke="url(#gauge-gradient)" stroke-width="8" stroke-dasharray="125.6" stroke-dashoffset="30" stroke-linecap="round" style="transition: stroke-dashoffset 1s ease;"/>
+            <defs>
+              <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--color-primary)" />
+                <stop offset="100%" stop-color="var(--color-success)" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="gauge-value-text" id="gauge-val">24.3</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <div class="mini-stat-val">50.0</div>
+            <div class="mini-stat-label">Freq (Hz)</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val">0.98</div>
+            <div class="mini-stat-label">Power Factor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">Priority Alerts</div>
+        <span style="font-size:var(--text-xs);color:var(--color-text-faint);">Last 1h</span>
+      </div>
+      <div class="alert-list" id="alert-list">
+        <div class="alert-item ok">
+          <div class="alert-icon"><i data-lucide="check-circle"></i></div>
+          <div class="alert-text"><strong>Network Stable</strong><span>All nodes reporting normal.</span></div>
+          <span class="alert-ts">NOW</span>
+        </div>
+        <div class="alert-item warn">
+          <div class="alert-icon"><i data-lucide="alert-triangle"></i></div>
+          <div class="alert-text"><strong>Node P-07 low output</strong><span>Check Menara Ave connection.</span></div>
+          <span class="alert-ts">14m</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  </div><!-- /overview-view -->
+
+  <!-- SENSORS VIEW -->
+  <div id="sensors-view" class="view-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Sensor <span>Network</span></h1>
+        <p class="page-subtitle">Real-time health monitoring for all 48 harvesting nodes</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary"><i data-lucide="plus" style="width:12px;height:12px;"></i> Add Node</button>
+      </div>
+    </div>
+    <div class="sensor-grid" id="node-grid">
+      <!-- Generated via JS -->
+    </div>
+  </div>
+
+  <!-- ANALYTICS VIEW -->
+  <div id="analytics-view" class="view-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Advanced <span>Analytics</span></h1>
+        <p class="page-subtitle">Deep insights into energy generation and efficiency trends</p>
+      </div>
+    </div>
+    <div class="chart-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Cumulative Generation (Monthly)</div></div>
+        <div class="chart-canvas-wrap" style="height:300px;"><canvas id="analyticsChart1"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Efficiency Radar</div></div>
+        <div class="chart-canvas-wrap" style="height:300px;"><canvas id="analyticsChart2"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS VIEW -->
+  <div id="settings-view" class="view-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">System <span>Configuration</span></h1>
+        <p class="page-subtitle">Manage thresholds, alerts, and node properties</p>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- ZONES VIEW -->
+  <div id="zones-view" class="view-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">City <span>Zones</span> Command</h1>
+        <p class="page-subtitle">Interactive geographic deployment and environmental sync</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost">View Heatmap</button>
+        <button class="btn-primary">Optimize Grid</button>
+      </div>
+    </div>
+    
+    <div style="display:grid; grid-template-columns: 1fr 320px; gap:var(--space-4); height: calc(100vh - 200px);">
+      <!-- Interactive Map Area -->
+      <div class="chart-card" style="position:relative; padding:0; overflow:hidden; border-color:var(--color-primary-glow);">
+        <div class="city-map" style="height:100%; border:none; background: radial-gradient(circle at center, #0f172a, #020617);">
+          <div class="map-grid" style="background-size: 50px 50px; opacity: 0.2;"></div>
+          <div class="map-scan"></div>
+          
+          <!-- Animated HUD Elements -->
+          <svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
+            <circle cx="50%" cy="50%" r="20%" fill="none" stroke="var(--color-primary)" stroke-width="1" stroke-dasharray="10 20" opacity="0.1">
+              <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="20s" repeatCount="indefinite" />
+            </circle>
+          </svg>
+
+          <!-- Zone Hotspots -->
+          <div class="map-zone" style="left:15%;top:15%;width:20%;height:20%;background:rgba(34,211,238,0.1);border:1px solid var(--color-primary);">
+            <div style="position:absolute; top:-25px; left:0; color:var(--color-primary); font-size:0.6rem; font-weight:800;">ZONE_ALPHA // 98%</div>
+          </div>
+          <div class="map-zone" style="left:55%;top:10%;width:30%;height:30%;background:rgba(167,139,250,0.1);border:1px solid var(--color-purple);">
+            <div style="position:absolute; top:-25px; left:0; color:var(--color-purple); font-size:0.6rem; font-weight:800;">ZONE_BETA // 84%</div>
+          </div>
+          <div class="map-zone" style="left:20%;top:55%;width:25%;height:35%;background:rgba(74,222,128,0.1);border:1px solid var(--color-success);">
+            <div style="position:absolute; bottom:-25px; left:0; color:var(--color-success); font-size:0.6rem; font-weight:800;">ZONE_GAMMA // 72%</div>
+          </div>
+          
+          <!-- Moving Node Pulses -->
+          <div class="map-node" style="left:25%; top:25%; background:var(--color-primary); box-shadow: 0 0 15px var(--color-primary);"></div>
+          <div class="map-node" style="left:70%; top:25%; background:var(--color-purple); box-shadow: 0 0 15px var(--color-purple);"></div>
+          <div class="map-node" style="left:35%; top:75%; background:var(--color-success); box-shadow: 0 0 15px var(--color-success);"></div>
+        </div>
+      </div>
+
+      <!-- Zone Detail Sidebar -->
+      <div style="display:flex; flex-direction:column; gap:var(--space-4); overflow-y:auto;">
+        <div class="chart-card">
+          <div class="chart-title">Zone Statistics</div>
+          <div style="margin-top:var(--space-4); display:flex; flex-direction:column; gap:var(--space-4);">
+             <div class="mini-stat" style="text-align:left;">
+               <div class="mini-stat-label">Ambient Temp</div>
+               <div class="mini-stat-val">32.4°C</div>
+             </div>
+             <div class="mini-stat" style="text-align:left;">
+               <div class="mini-stat-label">Footfall Load</div>
+               <div class="mini-stat-val">High (88%)</div>
+             </div>
+             <div class="mini-stat" style="text-align:left;">
+               <div class="mini-stat-label">Est. 24h Yield</div>
+               <div class="mini-stat-val">12.4 kWh</div>
+             </div>
+          </div>
+        </div>
+        
+        <div class="chart-card">
+          <div class="chart-title">Active Alerts</div>
+          <div class="alert-list" style="margin-top:var(--space-2);">
+            <div class="alert-item warn" style="padding:var(--space-2)">
+              <div class="alert-text"><strong>P-07 High Temp</strong><span>Check cooling duct.</span></div>
+            </div>
+            <div class="alert-item info" style="padding:var(--space-2)">
+              <div class="alert-text"><strong>Maintenance Sch.</strong><span>Zone Beta - Wed.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEED VIEW -->
+  <div id="feed-view" class="view-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Real-time <span>Telemetry</span> Stream</h1>
+        <p class="page-subtitle">High-fidelity data packets from Marrakesh Pilot Mesh</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" onclick="document.getElementById('terminal-feed').innerHTML = ''">Clear Console</button>
+        <button class="btn-primary">Pause Stream</button>
+      </div>
+    </div>
+    
+    <div style="display:grid; grid-template-columns: 1fr 300px; gap:var(--space-4); height: calc(100vh - 200px);">
+      <!-- Terminal Console -->
+      <div class="chart-card" style="background: #020617; border: 1px solid var(--color-primary-glow); display: flex; flex-direction: column; padding: 0; position:relative;">
+        <div style="padding:var(--space-2) var(--space-4); border-bottom: 1px solid var(--color-border); display:flex; justify-content:space-between; background: rgba(255,255,255,0.02);">
+          <div style="font-family:var(--font-mono); font-size:0.65rem; color:var(--color-primary); font-weight:800;">BUFFER://RX_LINK_01 [SECURE]</div>
+          <div style="font-family:var(--font-mono); font-size:0.65rem; color:var(--color-text-faint);">FREQ: 1.0Hz</div>
+        </div>
+        <div id="terminal-feed" style="flex:1; padding:var(--space-4); font-family:var(--font-mono); font-size:0.7rem; color:var(--color-success); overflow-y:auto; line-height:1.4;">
+          <div style="color:var(--color-text-muted)">[BOOT] Marrakesh Pilot Hub initialized...</div>
+          <div style="color:var(--color-text-muted)">[BOOT] 48/48 nodes authenticated via SHA-256...</div>
+          <div style="color:var(--color-primary)">[LINK] Stream established. Receiving...</div>
+        </div>
+      </div>
+
+      <!-- Feed Analytics Sidebar -->
+      <div style="display:flex; flex-direction:column; gap:var(--space-4);">
+        <div class="chart-card">
+          <div class="chart-title">Packet Frequency</div>
+          <div class="chart-canvas-wrap" style="height:120px; margin-top:var(--space-4);">
+            <canvas id="feedFreqChart"></canvas>
+          </div>
+        </div>
+        
+        <div class="chart-card">
+          <div class="chart-title">Network Topology</div>
+          <div style="height:180px; position:relative; margin-top:var(--space-4); display:flex; align-items:center; justify-content:center;">
+             <svg width="150" height="150" viewBox="0 0 100 100">
+               <circle cx="50" cy="50" r="5" fill="var(--color-primary)" />
+               <circle cx="50" cy="50" r="30" fill="none" stroke="var(--color-border)" stroke-dasharray="2 4" />
+               <circle cx="20" cy="30" r="3" fill="var(--color-success)" />
+               <circle cx="80" cy="40" r="3" fill="var(--color-success)" />
+               <circle cx="40" cy="80" r="3" fill="var(--color-success)" />
+               <line x1="50" y1="50" x2="20" y2="30" stroke="var(--color-primary)" stroke-width="0.5" opacity="0.3" />
+               <line x1="50" y1="50" x2="80" y2="40" stroke="var(--color-primary)" stroke-width="0.5" opacity="0.3" />
+               <line x1="50" y1="50" x2="40" y2="80" stroke="var(--color-primary)" stroke-width="0.5" opacity="0.3" />
+             </svg>
+             <div style="position:absolute; bottom:0; width:100%; text-align:center; font-size:0.6rem; color:var(--color-text-muted);">ACTIVE MESH NODES: 48</div>
+          </div>
+        </div>
+
+        <div class="kpi-card" style="--card-color: var(--color-success); --card-bg: var(--color-success-bg);">
+          <div class="kpi-label">Stream Latency</div>
+          <div class="kpi-value">12 <span class="kpi-unit">ms</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERATION VIEW -->
+  <div id="generation-view" class="view-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Energy <span>Harvesting</span></h1>
+        <p class="page-subtitle">Comparative analysis of piezo-source efficiency</p>
+      </div>
+    </div>
+    <div class="chart-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="kpi-card" style="--card-color: #22d3ee; --card-bg: rgba(34,211,238,0.1);">
+        <div class="kpi-label">Footpath Avg</div>
+        <div class="kpi-value">12.4 <span class="kpi-unit">Wh/m²</span></div>
+      </div>
+      <div class="kpi-card" style="--card-color: #a78bfa; --card-bg: rgba(167,139,250,0.1);">
+        <div class="kpi-label">Road Avg</div>
+        <div class="kpi-value">28.1 <span class="kpi-unit">Wh/m²</span></div>
+      </div>
+      <div class="kpi-card" style="--card-color: #4ade80; --card-bg: rgba(74,222,128,0.1);">
+        <div class="kpi-label">Station Avg</div>
+        <div class="kpi-value">44.2 <span class="kpi-unit">Wh/m²</span></div>
+      </div>
+    </div>
+    <div class="chart-card" style="height:350px;">
+       <div class="chart-header"><div class="chart-title">Source Efficiency Comparison</div></div>
+       <div class="chart-canvas-wrap" style="height:280px;"><canvas id="generationChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- STORAGE VIEW -->
+  <div id="storage-view" class="view-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Energy <span>Storage</span></h1>
+        <p class="page-subtitle">Battery bank health and capacity monitoring</p>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:var(--space-4);">
+      <div class="chart-card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-4);">
+        <div style="width:100px; height:200px; border:4px solid var(--color-border); border-radius:10px; position:relative; padding:4px;">
+          <div id="battery-fill" style="position:absolute; bottom:4px; left:4px; right:4px; top:30%; background:linear-gradient(to top, var(--color-success), var(--color-primary)); border-radius:4px; transition:top 1s ease;"></div>
+          <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); width:30px; height:8px; background:var(--color-border); border-radius:2px 2px 0 0;"></div>
+        </div>
+        <div class="kpi-value">72%</div>
+        <div class="kpi-label">Main Battery Bank</div>
+      </div>
+      <div class="chart-card" style="grid-column: span 2;">
+        <div class="chart-header"><div class="chart-title">Charge/Discharge Cycles</div></div>
+        <div class="chart-canvas-wrap" style="height:250px;"><canvas id="storageChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID VIEW -->
+  <div id="grid-view" class="view-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Grid <span>Status</span></h1>
+        <p class="page-subtitle">Synchronization and network stability metrics</p>
+      </div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Phase Balance (A/B/C)</div></div>
+        <div class="chart-canvas-wrap" style="height:250px;"><canvas id="gridChart"></canvas></div>
+      </div>
+      <div class="chart-card span-2">
+        <div class="kpi-label">Grid Sync Status</div>
+        <div style="display:flex; align-items:center; gap:var(--space-8); margin-top:var(--space-6);">
+          <div style="text-align:center;">
+             <div style="width:64px; height:64px; border-radius:50%; border:4px solid var(--color-success); display:flex; align-items:center; justify-content:center; color:var(--color-success); margin-bottom:8px;">
+               <i data-lucide="check" style="width:32px;height:32px;"></i>
+             </div>
+             <div class="kpi-label">Phase Sync</div>
+          </div>
+          <div style="text-align:center;">
+             <div style="width:64px; height:64px; border-radius:50%; border:4px solid var(--color-success); display:flex; align-items:center; justify-content:center; color:var(--color-success); margin-bottom:8px;">
+               <i data-lucide="check" style="width:32px;height:32px;"></i>
+             </div>
+             <div class="kpi-label">Freq Stability</div>
+          </div>
+          <div style="text-align:center;">
+             <div style="width:64px; height:64px; border-radius:50%; border:4px solid var(--color-success); display:flex; align-items:center; justify-content:center; color:var(--color-success); margin-bottom:8px;">
+               <i data-lucide="check" style="width:32px;height:32px;"></i>
+             </div>
+             <div class="kpi-label">Power Factor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPORT VIEW -->
+  <div id="export-view" class="view-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Data <span>Export</span></h1>
+        <p class="page-subtitle">Generate and download historical reporting data</p>
+      </div>
+    </div>
+    <div class="settings-group" style="max-width: 800px;">
+      <div class="settings-row">
+        <div class="settings-info">
+          <div class="settings-label">Date Range</div>
+          <div class="settings-desc">Select the period for data extraction</div>
+        </div>
+        <select class="btn-ghost" style="padding: 5px 15px;">
+          <option>Last 24 Hours</option>
+          <option>Last 7 Days</option>
+          <option>Last 30 Days</option>
+          <option>Custom Range...</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div class="settings-info">
+          <div class="settings-label">Report Format</div>
+          <div class="settings-desc">Choose your preferred file type</div>
+        </div>
+        <div style="display:flex; gap:var(--space-2);">
+          <button class="btn-ghost active">CSV</button>
+          <button class="btn-ghost">PDF</button>
+          <button class="btn-ghost">JSON</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-info">
+          <div class="settings-label">Include Raw Telemetry</div>
+          <div class="settings-desc">Include every recorded packet (increases file size)</div>
+        </div>
+        <label class="toggle"><input type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div style="margin-top:var(--space-8); display:flex; justify-content:flex-end;">
+        <button class="btn-primary" style="padding: var(--space-4) var(--space-8); font-size:1rem;">Generate Report</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ===== DATA PROVIDER (MOCK BACKEND) =====
+class DataSimulator {
+  constructor() {
+    this.subscribers = [];
+    this.isPaused = false;
+  }
+  subscribe(callback) { this.subscribers.push(callback); }
+  start() {
+    setInterval(() => {
+      if (this.isPaused) return;
+      const data = {
+        footpath: 0.8 + (Math.random() - 0.5) * 0.1,
+        road: 0.6 + (Math.random() - 0.5) * 0.1,
+        station: 0.4 + (Math.random() - 0.5) * 0.05,
+        voltage: 23.5 + Math.random() * 1.5,
+        temp: 30 + Math.random() * 5,
+        timestamp: new Date().getTime(),
+        packet: {
+          id: `0x${Math.floor(Math.random()*16777215).toString(16).toUpperCase()}`,
+          node: `P-${Math.floor(Math.random()*48)}`,
+          val: (Math.random() * 100).toFixed(2),
+          ts: new Date().toLocaleTimeString()
+        }
+      };
+      this.subscribers.forEach(cb => cb(data));
+    }, 100); 
+  }
+}
+const sensorStream = new DataSimulator();
+
+// ===== STATE & DATA =====
+const state = {
+  view: 'overview',
+  tick: 0,
+  lastPower: 3.74,
+  lastVolt: 24.3,
+  lastCo2: 182,
+  history: {
+    footpath: Array(60).fill(0).map(() => rnd(0.5, 1.5)),
+    road: Array(60).fill(0).map(() => rnd(0.3, 1.2)),
+    station: Array(60).fill(0).map(() => rnd(0.2, 1.0)),
+    labels: Array(60).fill('').map((_, i) => i === 59 ? 'Now' : i % 10 === 0 ? `-${60 - i}s` : '')
+  }
+};
+
+// ===== THEME TOGGLE =====
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = 'dark';
+  r.setAttribute('data-theme', d);
+  if(t) t.addEventListener('click', ()=>{
+    d = d==='dark'?'light':'dark';
+    r.setAttribute('data-theme', d);
+    t.setAttribute('aria-label','Switch to '+(d==='dark'?'light':'dark')+' mode');
+    t.innerHTML = d==='dark'
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+    updateAllCharts();
+  });
+})();
+
+// ===== NAVIGATION =====
+function navigateTo(viewName) {
+  state.view = viewName;
+  
+  // Update view visibility
+  document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById(`${viewName}-view`);
+  if (target) target.classList.add('active');
+
+  // Update nav UI
+  document.querySelectorAll('.nav-tab, .sidebar-item').forEach(el => {
+    const text = el.textContent.trim().toLowerCase();
+    if (text.includes(viewName)) el.classList.add('active');
+    else el.classList.remove('active');
+  });
+
+  // Special init for views
+  if (viewName === 'sensors') renderNodeGrid();
+  if (viewName === 'analytics') initAnalyticsCharts();
+  if (viewName === 'generation') initGenerationCharts();
+  if (viewName === 'storage') initStorageCharts();
+  if (viewName === 'grid') initGridCharts();
+  if (viewName === 'feed') initFeedCharts();
+}
+
+// Global Nav Listeners
+document.querySelectorAll('.nav-tab, .sidebar-item').forEach(el => {
+  el.addEventListener('click', () => {
+    const text = el.textContent.trim().toLowerCase();
+    if (text.includes('overview') || text.includes('dashboard')) navigateTo('overview');
+    else if (text.includes('sensor')) navigateTo('sensors');
+    else if (text.includes('analytics')) navigateTo('analytics');
+    else if (text.includes('settings') || text.includes('config')) navigateTo('settings');
+    else if (text.includes('zones')) navigateTo('zones');
+    else if (text.includes('feed')) navigateTo('feed');
+    else if (text.includes('generation')) navigateTo('generation');
+    else if (text.includes('storage')) navigateTo('storage');
+    else if (text.includes('grid')) navigateTo('grid');
+    else if (text.includes('export')) navigateTo('export');
+  });
+});
+
+// ===== TIME =====
+function updateTime(){
+  const now = new Date();
+  document.getElementById('time-display').textContent =
+    now.toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+updateTime(); setInterval(updateTime, 1000);
+
+// ===== UTILS =====
+function rnd(a,b){return (Math.random()*(b-a)+a);}
+function rndInt(a,b){return Math.floor(Math.random()*(b-a+1)+a);}
+function smooth(arr){ return arr.map((v,i,a)=>i===0?v:(v+a[i-1])/2); }
+
+function animateValue(id, start, end, duration, decimals = 2) {
+  const obj = document.getElementById(id);
+  if (!obj) return;
+  const range = end - start;
+  let startTime = null;
+
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    const current = start + range * progress;
+    obj.textContent = current.toFixed(decimals);
+    if (progress < 1) window.requestAnimationFrame(step);
+  }
+  window.requestAnimationFrame(step);
+}
+
+function addActivityLog(msg, type = 'info') {
+  const log = document.getElementById('activity-log');
+  if (!log) return;
+  const icons = { info: 'info', alert: 'zap', success: 'check-circle' };
+  const item = document.createElement('div');
+  item.className = 'activity-item';
+  item.innerHTML = `
+    <div class="activity-icon"><i data-lucide="${icons[type] || 'info'}"></i></div>
+    <div class="activity-msg">${msg}</div>
+    <div class="activity-time">${new Date().toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'})}</div>
+  `;
+  log.prepend(item);
+  if (log.children.length > 5) log.removeChild(log.lastChild);
+  lucide.createIcons();
+}
+
+// ===== CHARTS =====
+let powerChart, donutChart, barChart, analyticsChart1, analyticsChart2;
+let sparks = [];
+
+function getChartDefaults(){
+  const isDark = document.documentElement.getAttribute('data-theme')==='dark';
+  return {
+    textColor: isDark?'#7a8fa8':'#4a5568',
+    gridColor: isDark?'rgba(38,51,69,0.8)':'rgba(203,213,224,0.5)',
+  };
+}
+
+function initSparks() {
+  const configs = [
+    {id:'sparkline1', color:'#22d3ee'}, {id:'sparkline2', color:'#4ade80'},
+    {id:'sparkline3', color:'#a78bfa'}, {id:'sparkline4', color:'#fb923c'}
+  ];
+  sparks = configs.map(c => {
+    const ctx = document.getElementById(c.id).getContext('2d');
+    const data = Array(15).fill(0).map(() => rnd(10, 20));
+    return new Chart(ctx, {
+      type:'line',
+      data:{ labels:data.map((_,i)=>i), datasets:[{data,borderColor:c.color,borderWidth:1.5,fill:true,backgroundColor:`${c.color}18`,pointRadius:0,tension:0.4}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}
+    });
+  });
+}
+
+function buildPowerChart(){
+  const {textColor, gridColor} = getChartDefaults();
+  const ctx = document.getElementById('powerChart').getContext('2d');
+  if(powerChart) powerChart.destroy();
+  powerChart = new Chart(ctx, {
+    type:'line',
+    data:{
+      labels: state.history.labels,
+      datasets:[
+        {label:'Footpath',data:state.history.footpath,borderColor:'#22d3ee',backgroundColor:'rgba(34,211,238,0.1)',borderWidth:2,fill:true,tension:0.4,pointRadius:0},
+        {label:'Road',data:state.history.road,borderColor:'#a78bfa',backgroundColor:'rgba(167,139,250,0.05)',borderWidth:2,fill:true,tension:0.4,pointRadius:0},
+        {label:'Station',data:state.history.station,borderColor:'#4ade80',backgroundColor:'rgba(74,222,128,0.05)',borderWidth:2,fill:true,tension:0.4,pointRadius:0},
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      animation: { duration: 0 },
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{enabled: false}},
+      scales:{
+        x:{grid:{display:false},ticks:{color:textColor,font:{size:9},maxTicksLimit:6}},
+        y:{grid:{color:gridColor},ticks:{color:textColor,font:{size:9},callback:v=>`${v.toFixed(1)}kW`},min:0}
+      }
+    }
+  });
+}
+
+function buildStaticCharts(){
+  const {textColor, gridColor} = getChartDefaults();
+  
+  // Donut
+  const donutCtx = document.getElementById('donutChart').getContext('2d');
+  if(donutChart) donutChart.destroy();
+  donutChart = new Chart(donutCtx,{
+    type:'doughnut',
+    data:{
+      labels:['Djemaa','Medina','Gueliz','Hivernage','Menara'],
+      datasets:[{data:[33,26,20,14,7],backgroundColor:['#22d3ee','#a78bfa','#4ade80','#fbbf24','#fb923c'],borderWidth:0}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{position:'right',labels:{color:textColor,font:{size:10},boxWidth:8,padding:8}}}}
+  });
+
+  // Bar
+  const barCtx = document.getElementById('barChart').getContext('2d');
+  if(barChart) barChart.destroy();
+  barChart = new Chart(barCtx,{
+    type:'bar',
+    data:{
+      labels:['Z1','Z2','Z3','Z4','Z5'],
+      datasets:[{data:[142,98,76,55,31],backgroundColor:['rgba(34,211,238,0.7)','rgba(167,139,250,0.7)','rgba(74,222,128,0.7)','rgba(251,191,36,0.7)','rgba(251,146,60,0.7)'],borderRadius:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,scales:{x:{ticks:{color:textColor}},y:{ticks:{color:textColor},grid:{color:gridColor}}},plugins:{legend:{display:false}}}
+  });
+}
+
+function initAnalyticsCharts() {
+  const {textColor, gridColor} = getChartDefaults();
+  
+  const ctx1 = document.getElementById('analyticsChart1').getContext('2d');
+  if(analyticsChart1) analyticsChart1.destroy();
+  analyticsChart1 = new Chart(ctx1, {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      datasets: [{ label: 'kWh', data: [1200, 1900, 3000, 5000, 6200, 8100], borderColor: '#22d3ee', backgroundColor: 'rgba(34,211,238,0.1)', fill: true, tension: 0.4 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { color: textColor } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } }
+  });
+
+  const ctx2 = document.getElementById('analyticsChart2').getContext('2d');
+  if(analyticsChart2) analyticsChart2.destroy();
+  analyticsChart2 = new Chart(ctx2, {
+    type: 'radar',
+    data: {
+      labels: ['Reliability', 'Efficiency', 'Durability', 'Output', 'Stability', 'Response'],
+      datasets: [{ label: 'Current Performance', data: [85, 92, 78, 88, 95, 90], borderColor: '#a78bfa', backgroundColor: 'rgba(167,139,250,0.2)', borderWidth: 2 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { r: { angleLines: { color: gridColor }, grid: { color: gridColor }, pointLabels: { color: textColor }, ticks: { display: false } } } }
+  });
+}
+
+function initGenerationCharts() {
+  const {textColor, gridColor} = getChartDefaults();
+  const ctx = document.getElementById('generationChart').getContext('2d');
+  if(generationChart) generationChart.destroy();
+  generationChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      datasets: [
+        { label: 'Footpath', data: [45, 52, 48, 61, 55, 67, 71], backgroundColor: '#22d3ee' },
+        { label: 'Road', data: [32, 38, 41, 35, 48, 52, 59], backgroundColor: '#a78bfa' },
+        { label: 'Station', data: [21, 25, 22, 28, 31, 35, 38], backgroundColor: '#4ade80' }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, ticks: { color: textColor } }, y: { stacked: true, ticks: { color: textColor }, grid: { color: gridColor } } } }
+  });
+}
+
+function initStorageCharts() {
+  const {textColor, gridColor} = getChartDefaults();
+  const ctx = document.getElementById('storageChart').getContext('2d');
+  if(storageChart) storageChart.destroy();
+  storageChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: Array(24).fill(0).map((_, i) => `${i}:00`),
+      datasets: [{ label: 'Charge Level (%)', data: [65, 62, 58, 55, 52, 50, 55, 60, 68, 75, 82, 88, 92, 95, 94, 90, 85, 80, 75, 70, 68, 70, 72, 75], borderColor: '#22d3ee', tension: 0.4, fill: true, backgroundColor: 'rgba(34,211,238,0.1)' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { color: textColor, maxTicksLimit: 8 } }, y: { ticks: { color: textColor }, grid: { color: gridColor }, min: 0, max: 100 } } }
+  });
+}
+
+function initGridCharts() {
+  const {textColor, gridColor} = getChartDefaults();
+  const ctx = document.getElementById('gridChart').getContext('2d');
+  if(gridChart) gridChart.destroy();
+  gridChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: Array(10).fill(0).map((_, i) => `-${10-i}s`),
+      datasets: [
+        { label: 'Phase A', data: [240, 241, 239, 240, 242, 241, 240, 239, 240, 241], borderColor: '#22d3ee', tension: 0.2, pointRadius: 0 },
+        { label: 'Phase B', data: [238, 239, 240, 241, 240, 239, 238, 237, 238, 239], borderColor: '#a78bfa', tension: 0.2, pointRadius: 0 },
+        { label: 'Phase C', data: [242, 240, 241, 243, 242, 241, 240, 241, 242, 240], borderColor: '#4ade80', tension: 0.2, pointRadius: 0 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { color: textColor } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } }
+  });
+}
+
+let feedFreqChart;
+function initFeedCharts() {
+  const {textColor, gridColor} = getChartDefaults();
+  const ctx = document.getElementById('feedFreqChart').getContext('2d');
+  if(feedFreqChart) feedFreqChart.destroy();
+  feedFreqChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: Array(20).fill(''),
+      datasets: [{ data: Array(20).fill(0).map(() => rnd(5, 15)), borderColor: '#10b981', borderWidth: 2, pointRadius: 0, tension: 0.4, fill: true, backgroundColor: 'rgba(16,185,129,0.1)' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, animation: { duration: 0 }, scales: { x: { display: false }, y: { display: false, min: 0, max: 20 } }, plugins: { legend: { display: false } } }
+  });
+}
+
+function updateAllCharts() {
+  buildPowerChart(); buildStaticCharts();
+  if (state.view === 'analytics') initAnalyticsCharts();
+  if (state.view === 'generation') initGenerationCharts();
+  if (state.view === 'storage') initStorageCharts();
+  if (state.view === 'grid') initGridCharts();
+}
+
+// ===== VIEWS POPULATION =====
+function renderNodeGrid() {
+  const grid = document.getElementById('node-grid');
+  if (!grid) return;
+  grid.innerHTML = Array(48).fill(0).map((_, i) => {
+    const id = `P-${String(i+1).padStart(2,'0')}`;
+    const health = Math.random() > 0.95 ? 'warn' : 'good';
+    const status = health === 'good' ? 'Active' : 'Maint. Req.';
+    const pwr = rnd(50, 250).toFixed(0);
+    const volt = rnd(12, 28).toFixed(1);
+    return `
+      <div class="node-card">
+        <div class="node-card-header">
+          <div class="node-id">${id}</div>
+          <div class="node-health ${health}"></div>
+        </div>
+        <div style="font-size:0.6rem; color:var(--color-text-faint); margin-bottom:8px;">${status}</div>
+        <div class="node-stat-row"><span>Power</span><span class="node-stat-val">${pwr} mW</span></div>
+        <div class="node-stat-row"><span>Voltage</span><span class="node-stat-val">${volt} V</span></div>
+        <div class="node-stat-row"><span>Uptime</span><span class="node-stat-val">99.9%</span></div>
+      </div>
+    `;
+  }).join('');
+}
+
+const sensorData = [
+  {id:'P-01',loc:'Djemaa Sq. N',v:25.1,i:82,status:'online'},
+  {id:'P-02',loc:'Djemaa Sq. S',v:24.7,i:79,status:'online'},
+  {id:'P-03',loc:'Medina Gate',v:23.9,i:68,status:'online'},
+  {id:'P-04',loc:'Souk Semmarine',v:22.1,i:61,status:'online'},
+  {id:'P-05',loc:'Gueliz Blvd.',v:24.5,i:74,status:'online'},
+  {id:'P-06',loc:'Hivernage Rd.',v:19.4,i:43,status:'online'},
+  {id:'P-07',loc:'Menara Ave.',v:14.2,i:29,status:'warning'},
+  {id:'P-08',loc:'Train Station',v:26.3,i:91,status:'online'},
+];
+
+function renderSensorTable(data){
+  const tbody = document.getElementById('sensor-tbody');
+  if(!tbody) return;
+  tbody.innerHTML = data.map(r => {
+    const pwr = (r.v * r.i).toFixed(0);
+    const temp = (28 + rnd(0, 14)).toFixed(1);
+    const statusClass = {online:'status-online',warning:'status-warning',offline:'status-offline'}[r.status];
+    const statusLabel = {online:'● Online',warning:'⚠ Low Output',offline:'✕ Offline'}[r.status];
+    return `<tr>
+      <td class="td-mono" style="color:var(--color-primary)">${r.id}</td>
+      <td>${r.loc}</td>
+      <td class="td-mono">${r.v.toFixed(1)}</td>
+      <td class="td-mono">${r.i}</td>
+      <td class="td-mono">${pwr}</td>
+      <td class="td-mono">${temp}</td>
+      <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ===== SIMULATION LOOP (CONSUMER) =====
+function loop() {
+  state.tick++;
+  
+  // 1. HIGH-FREQUENCY UPDATES (100ms)
+  const syncMod = 100;
+  const sensorMod = 50;
+  const currentSyncTick = state.tick % syncMod;
+  
+  const syncBar = document.getElementById('sync-bar');
+  if (syncBar) syncBar.style.width = `${(currentSyncTick / syncMod) * 100}%`;
+
+  if (currentSyncTick === 0) triggerSystemSync();
+  if (state.tick % sensorMod === 0 && state.view === 'sensors') renderNodeGrid();
+
+  if (powerChart) {
+    powerChart.update('none');
+    const total = (state.history.footpath[59] + state.history.road[59] + state.history.station[59]).toFixed(2);
+    const ticker = document.getElementById('live-ticker');
+    if(ticker) ticker.textContent = `${total} kW`;
+  }
+
+  if (state.view === 'feed' && state.tick % 5 === 0) {
+    updateTelemetryFeed();
+  }
+
+  // 2. LOW-FREQUENCY UPDATES (1s)
+  if (state.tick % 10 === 0) {
+    const totalPower = +(state.history.footpath[59] + state.history.road[59] + state.history.station[59]).toFixed(2);
+    const currentVolt = state.lastData?.voltage || 24.3;
+    const currentTemp = state.lastData?.temp || 32.4;
+    
+    updateVoltageGauge(currentVolt);
+    
+    if (state.view === 'overview') {
+      animateValue('kpi-power', state.lastPower, totalPower, 800);
+      animateValue('kpi-voltage', state.lastVolt, currentVolt, 800, 1);
+      animateValue('kpi-co2', state.lastCo2, state.lastCo2 + 1, 800, 0);
+      
+      state.lastPower = totalPower;
+      state.lastVolt = currentVolt;
+      state.lastCo2 += 1;
+
+      sparks.forEach(s => {
+        s.data.datasets[0].data.shift();
+        s.data.datasets[0].data.push(rnd(10, 20));
+        s.update('none');
+      });
+
+      updateZoneBars(totalPower);
+    }
+
+    if (state.view === 'zones') {
+      updateZoneStats(currentTemp, totalPower);
+    }
+  }
+
+  // 3. CONTINUOUS UPDATES (Visual continuity for secondary charts & animations)
+  if (state.tick % 5 === 0) {
+    if (donutChart) {
+      donutChart.data.datasets[0].data = donutChart.data.datasets[0].data.map(v => Math.max(5, v + rnd(-0.2, 0.2)));
+      donutChart.update('none');
+    }
+    if (barChart) {
+      barChart.data.datasets[0].data = barChart.data.datasets[0].data.map(v => Math.max(10, v + rnd(-0.5, 0.5)));
+      barChart.update('none');
+    }
+  }
+
+  // View Specific Secondary Logic (Animations/High-Freq Charts)
+  if (state.view === 'storage') {
+    const batteryFill = document.getElementById('battery-fill');
+    if (batteryFill) {
+      const level = 60 + Math.sin(state.tick / 10) * 10;
+      batteryFill.style.top = `${100 - level}%`;
+      batteryFill.parentElement.nextElementSibling.textContent = `${level.toFixed(0)}%`;
+    }
+    if (storageChart) {
+      storageChart.data.datasets[0].data.shift();
+      storageChart.data.datasets[0].data.push(70 + rnd(-5, 5));
+      storageChart.update('none');
+    }
+  }
+
+  if (state.view === 'generation' && generationChart) {
+    generationChart.data.datasets.forEach(ds => {
+      ds.data = ds.data.map(v => Math.max(5, v + rnd(-1, 1)));
+    });
+    generationChart.update('none');
+  }
+
+  if (state.view === 'grid' && gridChart) {
+    gridChart.data.datasets.forEach(ds => {
+      ds.data.shift();
+      ds.data.push(240 + rnd(-2, 2));
+    });
+    gridChart.update('none');
+  }
+
+  requestAnimationFrame(() => {
+    setTimeout(loop, 100);
+  });
+}
+
+// Helper: Update Voltage Gauge
+function updateVoltageGauge(val) {
+  const gaugeFill = document.getElementById('gauge-fill');
+  if (gaugeFill) {
+    const offset = 125.6 - (val / 30) * 125.6;
+    gaugeFill.style.strokeDashoffset = Math.max(0, offset);
+  }
+  const gVal = document.getElementById('gauge-val');
+  if (gVal) gVal.textContent = val.toFixed(1);
+}
+
+// Helper: Update Telemetry Feed Console
+function updateTelemetryFeed() {
+  const feed = document.getElementById('terminal-feed');
+  if (!feed || !state.lastData?.packet) return;
+  
+  const p = state.lastData.packet;
+  const line = document.createElement('div');
+  line.innerHTML = `<span style="color:var(--color-text-faint)">[${p.ts}]</span> <span style="color:var(--color-primary)">${p.id}</span> -> <span style="color:var(--color-success)">${p.node}</span> : <span class="td-mono">${p.val}mW</span>`;
+  feed.appendChild(line);
+  feed.scrollTop = feed.scrollHeight;
+  
+  // Limit buffer
+  if (feed.children.length > 50) feed.removeChild(feed.firstChild);
+
+  // Update Freq Chart
+  if (feedFreqChart) {
+    feedFreqChart.data.datasets[0].data.shift();
+    feedFreqChart.data.datasets[0].data.push(rnd(40, 60));
+    feedFreqChart.update('none');
+  }
+}
+
+// Helper: Update Zone Stats (Zones View)
+function updateZoneStats(temp, power) {
+  const stats = document.querySelectorAll('#zones-view .mini-stat-val');
+  if (stats.length >= 3) {
+    stats[0].textContent = `${temp}°C`;
+    stats[1].textContent = power > 3 ? 'CRITICAL' : 'HIGH (88%)';
+    stats[2].textContent = `${(power * 24).toFixed(1)} kWh`;
+  }
+}
+
+// Helper: Update Zone Bars (Overview Sidebar)
+function updateZoneBars(totalPower) {
+  const bars = document.querySelectorAll('.zone-bar-fill');
+  const values = document.querySelectorAll('.zone-watt');
+  bars.forEach((bar, i) => {
+    const drift = totalPower * (0.4 - i * 0.1);
+    bar.style.width = `${Math.min(100, 40 + drift * 20)}%`;
+    if (values[i]) values[i].textContent = `${drift.toFixed(2)} kW`;
+  });
+}
+
+function triggerSystemSync() {
+  addActivityLog("Global mesh synchronization complete.", "success");
+  
+  // Visual Flash on KPIs
+  document.querySelectorAll('.kpi-card').forEach(el => {
+    el.classList.add('sync-flash');
+    setTimeout(() => el.classList.remove('sync-flash'), 1000);
+  });
+
+  // Significant Data Change
+  if (state.view === 'overview') {
+    // Force a bigger jump in static-ish charts
+    buildStaticCharts(); 
+  }
+  
+  if (state.view === 'sensors') renderNodeGrid();
+  if (state.view === 'generation') initGenerationCharts();
+  if (state.view === 'storage') initStorageCharts();
+  if (state.view === 'grid') initGridCharts();
+  if (state.view === 'analytics') initAnalyticsCharts();
+
+  const badge = document.getElementById('sync-status');
+  if (badge) {
+    badge.textContent = "● SYNC OK";
+    badge.style.backgroundColor = "rgba(16,185,129,0.2)";
+    setTimeout(() => {
+      badge.textContent = "● SYSTEM LIVE";
+      badge.style.backgroundColor = "";
+    }, 2000);
+  }
+}
+
+// Subscribe to Live Data
+sensorStream.subscribe(data => {
+  state.lastData = data;
+  state.history.footpath.shift(); state.history.footpath.push(data.footpath);
+  state.history.road.shift(); state.history.road.push(data.road);
+  state.history.station.shift(); state.history.station.push(data.station);
+});
+
+// Initial Launch
+initSparks();
+buildPowerChart();
+buildStaticCharts();
+renderSensorTable(sensorData);
+lucide.createIcons();
+sensorStream.start();
+loop();
+
+</script>
+</body>
+</html>

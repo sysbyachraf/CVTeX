@@ -60,17 +60,19 @@
 \renewcommand{\makecvheader}{%
   \begingroup
     \ifdef{\@photodiameter}{%
-    \begin{minipage}[c]{\@photodiameter}
+    \begin{minipage}[c]{2.95cm}
+    \centering
     \if@normalphoto
-      \includegraphics[width=\linewidth]{\@photo}
+      \includegraphics[width=2.76cm]{\@photo}
     \else
       \begin{tikzpicture}
-        \clip (0,0) circle (0.5\linewidth);
-        \node at (0,-0.08\linewidth) {\includegraphics[width=1.05\linewidth]{\@photo}};
+        \clip (0,0) circle (1.38cm);
+        \node at (0,0) {\includegraphics[width=2.76cm]{\@photo}};
       \end{tikzpicture}
+      \par\vspace*{0.28cm}
     \fi%
-    \end{minipage}\hspace{1.2em}%
-    \begin{minipage}[c]{\dimexpr\linewidth-\@photodiameter-1.5em}}{}%
+    \end{minipage}\hspace{0.85em}%
+    \begin{minipage}[c]{\dimexpr\linewidth-2.95cm-1.15em}}{}%
     \raggedright\color{emphasis}%
     {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{1.5pt}
     {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{3pt}
@@ -109,7 +111,7 @@
 
 % Expériences (source : kb/experience.md) — l'ordre des puces change selon le profil
 \newcommand{\expcore}[2]{%
-  \cvevent{Stagiaire Bureau d’Études}{Core Engineering Solutions}{juil. - août 2026}{Berrchid, Casablanca}
+  \cvevent{Stagiaire Bureau d’Études}{Core Engineering Solutions}{juil. - août 2026}{Berrechid, Casablanca}
   \begin{cvitems}
     \item #1
     \item #2
@@ -123,14 +125,13 @@
   \end{cvitems}
 }
 
-% Activités (source : kb/awards.md)
+% Compétitions & Distinctions (source : kb/awards.md)
 \newcommand{\cvactivites}{%
-  \cvsection{ACTIVITÉS \& ENGAGEMENT}
+  \cvsection{COMPÉTITIONS \& DISTINCTIONS}
   \begin{cvitems}
     \item \textbf{Hack The Intelligence (AISEC 2026) - 1\textsuperscript{er} Prix :} Développement d’un prototype Smart Agriculture IoT.
     \item \textbf{Vision AI Competition (EMSI 2026) - 2\textsuperscript{ème} Prix :} Système de traduction en langue des signes (ASL).
-    \item \textbf{Congrès COCIA’26 - Présentation Scientifique :} Prototype d’éclairage public piézoélectrique SmartStruct.
-    \item \textbf{Engagement Associatif \& Bénévolat (2025) :} Soutien scolaire et encadrement pédagogique d’enfants orphelins.
+    \item \textbf{Hackathon COCIA’26 (EST Casablanca) :} Présentation du prototype d’éclairage public piézoélectrique SmartStruct.
   \end{cvitems}
 }
 
@@ -138,3 +139,4 @@
   \cvsection{LANGUES}
   \textbf{Arabe :} Langue maternelle~\hfill \textbf{Français :} DELF B2~\hfill \textbf{Anglais :} Professionnel
 }
+

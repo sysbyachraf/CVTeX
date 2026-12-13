@@ -3,54 +3,54 @@
 \documentclass[10pt,a4paper]{../altacv}
 \input{../cv_style.tex}
 \hypersetup{pdftitle={CV -- Achraf Izelmadene -- Maintenance Industrielle, Prédictive \& Fiabilité},
-  pdfkeywords={maintenance industrielle, maintenance prédictive, préventive, corrective, CND, fiabilité, Industrie 4.0, stage PFE}}
+  pdfkeywords={maintenance industrielle, maintenance prédictive, AMDEC, REX, GMAO, préventive, corrective, CND, fiabilité, Industrie 4.0, stage PFE}}
 
 \begin{document}
 \cvidentite
 \tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents}
-\target{À la recherche d’un stage de fin d’études (PFE) de 6 mois dès février 2027 en maintenance industrielle, fiabilité ou maintenance prédictive.}
-\apropos{Élève ingénieur en génie électrique, sensibilisé à la maintenance préventive et corrective en unité de production et spécialisé en maintenance prédictive par Machine Learning. Je souhaite contribuer à la fiabilité des équipements et à la performance des lignes de production.}
+\target{À la recherche d’un stage de fin d’études (PFE) de 4 à 6 mois dès février 2027 en maintenance industrielle, méthodes, fiabilité ou maintenance prédictive.}
+\apropos{Élève ingénieur en Génie Électrique et Systèmes Intelligents (GESI). Fort de mon expérience pratique en milieu industriel, je souhaite optimiser la disponibilité opérationnelle des équipements via l'application de démarches AMDEC/REX, la maintenance préventive/corrective et la maintenance prédictive par Machine Learning.}
 \makecvheader
 
 \cvformation
-{Production \& Maintenance (préventive \& prédictive), Lean Management, Management \& Contrôle qualité, Hygiène, Sécurité \& Environnement (HSE), Supervision industrielle \& Digital Twin, Smart capteurs \& actionneurs, Électronique de puissance, Réseaux électriques, Gestion de projet...}
+{Production \& Maintenance (préventive \& prédictive), AMDEC, Lean Management, Management \& Contrôle qualité, Hygiène, Sécurité \& Environnement (HSE), Supervision industrielle \& Digital Twin, Smart capteurs \& actionneurs, Électronique de puissance, Réseaux électriques, Gestion de projet...}
 {Asservissements linéaires, Automatismes et capteurs, Traitement du signal, Électronique analogique...}
 
 \cvsection{EXPÉRIENCE}
-\expmenara
-{Maintenance préventive et corrective sur lignes de production, suivi des indicateurs d’équipements.}
-{Participation à la migration d’un automate vers Siemens S7 (TIA Portal) et mise à jour de la documentation technique.}
-\vspace{2pt}
 \expcore
-{Dimensionnement complet d’un poste de livraison HTA/BT et bilan de puissance pour une zone industrielle.}
-{Étude d’intégration PV en autoconsommation, schémas unifilaires et notes de calcul (AutoCAD, Caneco BT, PVsyst).}
+{Dimensionnement d’un poste HTA/BT de \textbf{1600 kVA} (2$\times$800~kVA) et bilan de charge de \textbf{1139 kVA} (Caneco BT).}
+{Centrale solaire PV de \textbf{531 kWc} en toiture pour autoconsommation totale avec productible de \textbf{980 MWh/an} (PVsyst).}
+\vspace{2pt}
+\expmenara
+{Migration d’un automate industriel vers Siemens S7 (TIA Portal), développement Ladder/Grafcet et suivi de production.}
+{Assistance aux interventions de maintenance préventive et corrective sur lignes automatisées et diagnostic capteurs.}
 
 \cvsection{PROJETS}
-\cvprojet{Maintenance Prédictive 4.0 par AutoML (TPOT vs. Auto-WEKA)}
+\cvprojet{Maintenance Prédictive 4.0 par Machine Learning \& IoT}
 \begin{cvitems}
-  \item Détection anticipée de défaillances sur données IoT (vibrations, température, pression) fortement déséquilibrées.
-  \item Benchmark génétique vs. bayésien (F1-score, Recall), complété par une étude CND par analyse d’huile industrielle.
+  \item Détection précoce d'anomalies sur capteurs IoT industriels (vibrations, T°, courant) par AutoML (TPOT, Auto-WEKA).
+  \item Fusion de données avec analyses d'huile CND (ISO 3104, TAN) et suivi des indicateurs d'usure et de criticité.
 \end{cvitems}
 \vspace{2pt}
-\cvprojet{Détection d’anomalies Smartgrid (Clustering)}
+\cvprojet{Contrôle Qualité par Vision Industrielle (Caméras GigE \& YOLOv8)}
 \begin{cvitems}
-  \item Comparaison de KMeans, DBSCAN et GMM sur des données IoT de réseaux électriques (Silhouette, Precision, Recall).
-  \item Développement d’un dashboard interactif de visualisation des clusters pour le monitoring d’anomalies.
+  \item Architecture d’inspection optique automatisée de défauts sur ligne industrielle (caméras GigE, YOLOv8).
+  \item Cahier des charges fonctionnel, analyse des risques, cadences de production et rentabilité financière (ROI).
 \end{cvitems}
 \vspace{2pt}
-\cvprojet{Contrôle Qualité Intelligent de Pare-Brises Automobiles (Vision industrielle)}
+\cvprojet{Détection d’anomalies Smartgrid (Clustering \& Séries Temporelles)}
 \begin{cvitems}
-  \item Étude complète d’un système d’inspection automatisée des défauts (cahier des charges, analyse des risques, budget).
-  \item Architecture caméras industrielles GigE + YOLOv8 et dimensionnement financier du projet (VAN, ROI).
+  \item Benchmark multi-algorithmes (KMeans, DBSCAN, GMM) sur données IoT électriques (Silhouette, Recall).
+  \item Dashboard interactif pour la visualisation des anomalies et la prévention des défaillances réseau.
 \end{cvitems}
 
 \cvsection{COMPÉTENCES}
 {\small
 \begin{tabular}{@{}ll@{}}
-\textbf{Maintenance Industrielle :} & Prédictive (AutoML), Préventive \& corrective, CND (analyse d’huile), Indicateurs \\[1.5pt]
-\textbf{Automatisme \& Équipements :} & TIA Portal, Ladder, Grafcet, SCADA / HMI, Modbus RTU, Caneco BT \\[1.5pt]
-\textbf{Data \& Supervision :} & Power BI, Excel, Python (Pandas), AutoML (TPOT), Capteurs industriels \\[1.5pt]
-\textbf{Qualités personnelles :} & Travail d’équipe, Rigueur \& assiduité, Sens de l’observation, Communication
+\textbf{Maintenance Industrielle :} & AMDEC, REX, GMAO, Prédictive (Machine Learning), Préventive/Corrective, CND huile, TRS, MTBF/MTTR \\[1.5pt]
+\textbf{Data, IA \& Supervision :} & Python (Pandas, Scikit-learn), AutoML (TPOT, Auto-WEKA), SCADA / HMI, TIA Portal, IoT \\[1.5pt]
+\textbf{Outils \& Électrotechnique :} & Caneco BT, AutoCAD, MATLAB / Simulink, Modbus RTU, Capteurs industriels, Excel avancé \\[1.5pt]
+\textbf{Qualités personnelles :} & Rigueur d'analyse, Esprit d'initiative, Travail d'équipe, Sens de l'observation
 \end{tabular}
 }
 

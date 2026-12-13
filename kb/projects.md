@@ -1,16 +1,20 @@
 # Projects
-//the stars means how I can talk and explain the projects technicaly also how i feel the prject is relevent [1-5]
-## Maintenance Predictive 4.0 par AutoML [4 stars]
 
-- Role: Ingénieur Électrique & Maintenance
-- Timeline: 2024-2025
-- Domain: [Maintenance Prédictive, Machine Learning, AutoML, Industrie 4.0]
-- Tools used: [Python, TPOT, AutoWEKA, Pandas, Scikit-learn]
-- Description: Évaluation et benchmark de frameworks AutoML (TPOT par algorithmes génétiques vs AutoWEKA par optimisation bayésienne) sur des données IoT (vibrations, température, pression). L'objectif est la détection anticipée de défaillances (données très déséquilibrées), complétée par une étude des techniques de Contrôle Non Destructif (CND) par analyse d'huile.
+//the stars means how I can talk and explain the projects technicaly also how i feel the prject is relevent [1-5]
+
+## Maintenance Prédictive 4.0 par Machine Learning & IoT [4 stars]
+
+- Role: Ingénieur Électrique & Maintenance / ML Engineer
+- Timeline: 2025-2026
+- Domain: [Maintenance Prédictive, Machine Learning, AutoML, Industrie 4.0, CND, IoT, Traitement de Signal]
+- Tools used: [Python, TPOT, Auto-WEKA, Streamlit, Pandas, Scikit-learn, Seaborn, Java]
+- Description: Conception et déploiement d'une solution de détection précoce des défaillances critiques basée sur des architectures AutoML (TPOT par algorithmes génétiques vs Auto-WEKA par optimisation bayésienne) appliquées à des séries temporelles multi-capteurs IoT industriels (vibrations, température, courant, acoustique). Traitement avancé du signal et extraction de composantes fréquentielles IMF via décomposition modale empirique (EMD) pour éliminer les fuites de données structurelles (*data leakage*). Modélisation complétée par un diagnostic CND par analyse physico-chimique d'huile (viscosité ISO 3104, TAN, teneur en eau) et monitoring temps réel des indicateurs de santé machine (Health Score, RUL).
 - Key achievements:
-  - Benchmark algorithmique avancé (génétique vs bayésien) avec optimisation spécifique pour les classes déséquilibrées (F1-score, Recall)
-  - Génération de pipelines de Machine Learning automatisés (Feature Engineering, Sélection de modèles, Hyperparamètres)
-  - Modélisation combinant approche Data-Driven (IoT) et expertise métier (CND / analyse d'huile industrielle)
+  - Détection et résolution d'un data leakage structurel sur signaux capteurs bruts par décomposition modale empirique (EMD/IMF), garantissant une robustesse prédictive en conditions réelles
+  - Benchmark algorithmique rigoureux en validation croisée Leave-One-Group-Out (LOGO) sur machines industrielles non vues, confirmant la supériorité de l'optimisation bayésienne face aux algorithmes génétiques
+  - Modélisation CND multi-paramétrique par analyse d'huile industrielle : viscosité cinématique (ISO 3104 à 40°C et 100°C), indice d'acidité (TAN), ferrographie particulaire et teneur en eau (<0,1% Karl Fischer)
+  - Conception d'une interface de monitoring temps réel sous Streamlit surveillant les indicateurs clés de maintenance : Health Score composite (0-100%), Remaining Useful Life (RUL), probabilité de panne et journal d'alarmes horodaté
+  - Contribution directe aux objectifs d'excellence opérationnelle : anticipation des pannes critiques, diminution drastique des arrêts non planifiés et allongement de la durée de vie des équipements
 
 ## Simulation d'un Bras Robotique Joueur d'Échecs [3 stars]
 
@@ -103,7 +107,7 @@
 - Description: Conception d'un système hybride de récupération d'énergie (Energy Harvesting) visant à réduire de 40% la facture énergétique des communes. Le système convertit l'énergie cinétique urbaine (piétons, véhicules) en électricité pour l'éclairage public via des dalles piézoélectriques connectées (IoT).
 - Key achievements:
   - Réalisation d'un prototype fonctionnel (PoC) validant le concept de conversion piézoélectrique urbaine
-  - Sélection et présentation du projet lors du congrès scientifique COCIA'26 (EST Casablanca)
+  - Présentation du prototype lors du hackathon du congrès COCIA'26 (EST Casablanca)
 
 ## FindSpot : Gestion Intelligente de Parking (Conception) [1 stars]  
 

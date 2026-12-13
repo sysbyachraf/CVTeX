@@ -1,39 +1,27 @@
 # Guide d'Optimisation de la Lettre de Motivation
 
-Ce document regroupe les conseils et bonnes pratiques pour optimiser et adapter votre lettre de motivation (LM) en réponse à une offre d'emploi.
+Ce document regroupe les conseils, bonnes pratiques et règles personnelles pour rédiger et optimiser chaque lettre de motivation (LM).
 
 ---
 
-## 1. L'Objectif de la Lettre de Motivation
+## 1. Règles d'Or de Rédaction & Formatage
 
-La lettre de motivation doit être centrée sur le poste auquel vous postulez. 
-Dans une réponse à annonce, la stratégie est **réactive** et le besoin est déjà finalisé (formulé sous la forme d'une offre). L'enjeu consiste autant que possible à entrer dans une démarche de **résolution du « problème »** suggéré par l'entreprise dans son annonce.
+1. **Affichage direct de la lettre générée** : Toujours générer et compiler le PDF directement, puis afficher le texte intégral de la lettre générée ainsi que son rendu visuel pour validation par l'utilisateur.
+2. **Aucun bullet point (zéro liste à puces)** : Une lettre de motivation se rédige exclusivement en **paragraphes fluides et bien articulés**, jamais avec des puces.
+3. **Concision et sobriété (2 projets maximum)** : Une bonne lettre doit rester aérée et rapide à lire. Ne jamais citer plus de **2 projets** dans la lettre ; sélectionner uniquement les deux arguments les plus parlants et garder un objet court et direct.
+4. **Formulations naturelles (pas d'abréviations « 5e »)** :
+   - Écrire **« Actuellement en dernière année du cycle d'ingénieur... »** (ou « 5ème année »), jamais « 5e ».
+   - Préférer les formulations en toutes lettres (« premier prix ») pour un style fluide et compatible ATS.
 
 ---
 
 ## 2. La Structure VOUS - MOI - NOUS
 
-La structure classique et la plus efficace pour structurer votre discours suit ces trois étapes :
+### 1) Introduction & VOUS (L'entreprise)
+*   Présenter clairement la candidature (stage PFE de 6 mois dès février 2027, dernière année du cycle d'ingénieur en Génie Électrique et Systèmes Intelligents à l'EMSI) et le lien direct avec les activités de l'entreprise.
 
-### 1) VOUS (L'entreprise)
-*   **Objectif** : Faire comprendre à votre interlocuteur que vous avez bien cerné ses besoins.
-*   **Question à répondre** : *Quels sont vos besoins ?*
-*   **Méthode** : Effectuez des recherches en amont sur la société (secteur d'activité, actualités, enjeux, concurrents) via la presse, le web ou votre réseau, et montrez au recruteur que vous comprenez ses problématiques.
+### 2) MOI (Expériences & Réalisations ciblées)
+*   1 à 2 paragraphes fluides reliant les expériences en entreprise (*Core Engineering Solutions*, *Menara Prefa*) et 1 ou 2 projets phares directement aux besoins de l'offre.
 
-### 2) MOI (Le candidat)
-*   **Objectif** : Présenter comment votre profil répond au besoin.
-*   **Question à répondre** : *Comment puis-je répondre à vos besoins ?*
-*   **Méthode** : Argumentez sur vos compétences et vos capacités. Sélectionnez dans votre parcours les **réalisations probantes** les plus adaptées au cas particulier de l'offre. Adaptez votre discours pour mettre en avant certains aspects de votre profil plutôt que d'autres en fonction de la mission.
-
-### 3) NOUS (La rencontre)
-*   **Objectif** : Provoquer l'entretien de recrutement que vous sollicitez.
-*   **Méthode** : Ne pas seulement "espérer" ou être passif, mais susciter l'échange de manière proactive.
-*   *Exemple : « Très intéressé(e) par ce poste, je souhaite vous démontrer ma motivation lors d'un prochain entretien. »*
-
----
-
-## 3. Conseils Additionnels Importants
-
-*   **Signature (Griffe)** : Scannez votre signature manuscrite (évitez de scanner une signature officielle utilisée pour des documents bancaires ou légaux afin de limiter les risques d'usurpation d'identité) et positionnez-la de façon propre en bas de la lettre. C'est un petit détail visuel professionnel qui fait la différence.
-*   **Le principe de l'adéquation** : **1 offre = 1 CV + 1 Lettre de motivation**. Il faut obligatoirement adapter son vocabulaire et son discours à celui de l'offre. 
-    > *« Quand on parle le même langage, on se comprend. »*
+### 3) NOUS (Conclusion & Entretien)
+*   Conclure de manière proactive en proposant un échange lors d'un entretien.

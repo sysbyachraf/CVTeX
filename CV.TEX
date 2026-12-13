@@ -1,0 +1,233 @@
+% !TEX TS-program = pdflatex
+% AGENT INSTRUCTION: ALWAYS check the `kb/` folder (like kb/skills.md or kb/README.MD) for 
+% skills, projects, and domain vocabulary whenever tailoring this CV.
+
+
+\documentclass[9pt,oneside,a4paper]{article} 
+
+\usepackage[most]{tcolorbox}
+\usepackage{geometry}
+\geometry{a4paper, left=0.1cm, right=0.1cm, bottom=0.1cm, top=0.1cm}
+\usepackage{graphicx}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{qrcode}
+\usepackage{ragged2e}
+\usepackage[french]{babel}
+\usepackage[none]{hyphenat}  
+\usepackage{lipsum}
+\usepackage{wrapfig}
+\usepackage{floatflt}
+\usepackage{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet} 
+% Force bullet style in itemize
+\usepackage{tgtermes}       % (for serif Times style)
+%\usepackage{tgheros}        % (for sans-serif/Helvetica-like)
+\renewcommand{\familydefault}{\sfdefault}
+%\renewcommand{\familydefault}{\sfdefault}  % Use sans-serif throughout
+\definecolor{sidebar}{HTML}{597A8B}
+\definecolor{accent}{HTML}{204B61}
+\definecolor{textgray}{HTML}{333333}
+
+\pagestyle{empty}
+
+\begin{document}
+%\normalsize
+\tcbset{colframe=white,colback=white,arc=0mm}
+% ============ LEFT SIDEBAR ============
+\begin{minipage}[t]{5.5cm}
+\vspace{0pt}
+\begin{tcolorbox}[
+  grow to left by=0.3cm,
+  colback=sidebar!95!black, 
+  colframe=sidebar!95!black,
+  boxsep=0pt,
+  top=5pt,
+  left=0.5cm,
+  right=0.5cm,
+  bottom=0.1cm,
+  arc=0.5mm, 
+  valign=top,
+  height=\textheight - 0.9 cm
+]
+\begin{center}
+  \vspace{0.3cm}
+\begin{tcolorbox}[arc=10mm,enhanced, frame hidden, sharp corners=south, rounded corners=all, boxsep=0pt, left=0pt, right=0pt, top=0.1pt, bottom=0pt, width=4cm, height=4cm, clip upper]
+  \includegraphics[width=4cm,height=4cm]{figures/image.jpeg}
+\end{tcolorbox}
+\end{center}  
+
+\color{white}
+\vspace*{1cm}
+
+% CONTACT
+{\bfseries\footnotesize CONTACT}\\[-1pt]
+\rule{5cm}{0.35pt}\\[3pt]
+{\scriptsize
+\faPhone~ +212 704-737958\\
+\faEnvelope~ \href{mailto:walidahkouk70@gmail.com}{walidahkouk70@gmail.com}\\
+\faMapMarker*~ Marrakech, Maroc\\
+\faLinkedin~ \href{https://www.linkedin.com/in/walid-ahkouk}{in/walid-ahkouk}\\
+\faGithub~ \href{https://github.com/Walid-Ahkouk}{github.com/Walid-Ahkouk}\\[5pt]
+}
+
+% COMPÉTENCES
+{\bfseries\footnotesize COMPÉTENCES}\\[-5pt]
+\rule{5cm}{0.35pt}\\[-3pt]
+
+{\scriptsize\textbf{\underline{Techniques } }}\\[-5pt]
+{\scriptsize
+\begin{itemize}[leftmargin=0.4cm, label=\textbullet]
+    \item \textbf{Langages de programmation :} Python, Java, PHP, JavaScript, DART, Kotlin
+    \item \textbf{Front-End :} React.js, Angular, HTML5, CSS3, TailwindCSS
+    \item \textbf{Back-End :} Spring Boot, Django, RESTful APIs
+    \item \textbf{Bases de données :} PostgreSQL, MySQL, MongoDB, SQLite
+    \item \textbf{Outils DevOps :} Git/GitHub, CI/CD, Docker Compose, Postman
+    \item \textbf{IA, ML & Data Science :} TensorFlow, Keras, Scikit-Learn, KNIME, Power BI, Pandas, NumPy, OpenCV, Big Data (Hadoop/Spark)
+
+\end{itemize}
+\vspace{4pt}
+}
+{\scriptsize\textbf{\underline{Transversales }}}\\[-5pt]
+{\scriptsize
+\begin{itemize}[leftmargin=0.4cm, label=\textbullet]
+    \item Résolution de problèmes et pensée analytique
+    \item Esprit d'équipe et collaboration agile
+    \item Adaptabilité et apprentissage continu
+    \item Communication technique claire
+\end{itemize}
+}
+
+ %CERTIFICATS
+% CERTIFICATS
+{\bfseries\footnotesize CERTIFICATS}\\[-5pt]
+\rule{5cm}{0.35pt}\\[1pt]
+{\scriptsize
+\textbf{Coursera}\\
+2025 – Introduction to Machine Learning (Duke University)\\
+2025 – Introduction to Containers with Docker, Kubernetes & OpenShift (IBM)\\
+2024 – React Basics (Meta)\\
+2024 – Introduction to Java and Object-Oriented Programming (University of Pennsylvania)\\
+}
+
+% LANGUES
+{\bfseries\footnotesize LANGUES}\\[-5pt]
+\rule{5cm}{0.35pt}\\[1pt]
+{\scriptsize
+Arabe : maternelle\\
+Français : courant\\
+Anglais : intermédiaire\\[5pt]
+}
+
+%
+
+% CENTRES D'INTÉRÊT
+{\bfseries\footnotesize CENTRES D'INTÉRÊT}\\[-1pt]
+\rule{5cm}{0.35pt}\\[3pt]
+{\scriptsize
+Technologie et innovation, intelligence artificielle\\[5pt]
+}
+
+\end{tcolorbox}
+\end{minipage}%
+% ============ RIGHT COLUMN ============
+\begin{minipage}[t]{12.5cm}
+\vspace{0pt}
+
+% ============ HEADER BOX (Name, Title, Description + QR)
+% ============ HEADER BOX (Name, Title, Description)
+\begin{tcolorbox}[grow to right by=2.25cm, colframe=white, colback=white, left=0.5cm, right=0.3cm, top=-0.1cm]
+
+  {\fontsize{24}{26}\selectfont\textbf{\color{accent}AHKOUK Walid}}\\[3pt]
+  {\large \textbf{FUTUR INGÉNIEUR FULL-STACK}}\\[7pt]
+  {\footnotesize Étudiant en cinquième année d’ingénierie informatique et réseaux, je recherche un stage
+de fin d’études (PFE) à partir du février 2026, d’une durée de 4 à 6 mois, dans les
+domaines de l’intelligence artificielle et du développement Full-Stack.}
+\end{tcolorbox}
+\color{textgray}
+\vspace{-2em}
+% MAIN CONTENT BOX
+\begin{tcolorbox}[grow to right by=2.2cm, colframe=white, colback=white, left=0.7cm, right=0.3cm, top=0pt, bottom=-0.3cm]
+  \setstretch{1.15}  % Global line spacing - adjusts everything automatically
+  %%%
+
+ {\Large\color{accent}\textbf{FORMATIONS ACADÉMIQUES}}\\[-10pt]
+\rule{\linewidth}{0.5pt}
+\vspace{0.3cm}
+\small
+ {\small\textbf{Diplôme d’ingénieur en Informatique et Réseaux (5IIR)}}\\  [-10pt]
+{\scriptsize École Marocaine des Sciences de l’Ingénieur (EMSI), Marrakech} \hfill {\scriptsize\textit{2024 -- 2026}}\\
+\textbf{Cours pertinents :} Java EE, DevOps, Sécurité des systèmes d’information, Big Data, Programmation mobile, Microservices, ERP, Machine Learning, Deep Learning.\\[-1em]
+
+ {\small \textbf{Licence fondamentale en Sciences Mathématiques, Informatique et Applications}}\\ [-5pt]
+{\scriptsize Faculté Polydisciplinaire, Ouarzazate} \hfill {\scriptsize\textit{2020 -- 2024}}\\
+\textbf{Cours pertinents :} Algorithmique, Programmation en C, Programmation web, UML, SGBD/SGBDR, Recherche opérationnelle, Compilation. \\[-1em]
+
+ {\small \textbf{Baccalauréat Sciences Physiques (PC)}}\\ [-5pt]
+{\scriptsize Lycée Mohammed VI, Ouarzazate} \hfill {\scriptsize\textit{2020}}
+ \vspace{0.2cm}
+ 
+%%%%
+  % EXPÉRIENCES PROFESSIONNELLES
+{\Large\color{accent}\textbf{EXPÉRIENCES PROFESSIONNELLES}}\\[-10pt]
+\rule{\linewidth}{0.5pt}
+\vspace{0.3cm}
+ {\small \textbf{Stage Développement Full Stack – Webpick}}\\[-10pt]
+\textit{Webpick, Marrakech-Safi (Présentiel)} \hfill \textit{01/07/2025 -- 31/08/2025}
+\begin{itemize}[leftmargin=0.4cm, left=5pt, topsep=0pt, itemsep=2pt, parsep=0pt]
+\small
+  \item[$\bullet$] Développement d’une plateforme de gestion collaborative d’apprentissage (\textbf{CLP}) avec \textbf{Django}, \textbf{Django Ninja}, \textbf{dj-rest-auth}, \textbf{React}, \textbf{Mantine}, \textbf{PostgreSQL}, \textbf{Redis} et \textbf{Docker}.
+  \item[$\bullet$] Mise en place d’une authentification \textbf{JWT} et d’un système de rôles (\textit{Administrateur}, \textit{Enseignant}, \textit{Étudiant}) pour un contrôle d’accès précis.
+  \item[$\bullet$] Conception et implémentation d’\textbf{API RESTful} pour la gestion des modules, ressources, fichiers et statistiques.
+  \item[$\bullet$] \textbf{Conteneurisation complète} de l’application via \textbf{Docker Compose}, intégrant les services backend, frontend, base de données et cache pour un déploiement reproductible et évolutif.
+  \item[$\bullet$] Intégration de \textbf{LiveKit} pour les sessions et visioconférences en temps réel.
+  \item[$\bullet$] Développement d’un module de \textbf{messagerie instantanée en temps réel} via \textbf{WebSocket} (\textit{Django Channels + Redis}).
+  \item[$\bullet$] Réalisation de diagrammes \textbf{UML} (cas d’utilisation, classes, architecture) pour documenter la structure du système.
+\end{itemize}
+%\vspace{0.1cm}
+ {\small\textbf{Stage Développement Web – Association Cœurs de Compassion}}\\[1pt]
+\textit{Ouarzazate, Drâa-Tafilalet (Hybride)} \hfill \textit{01/03/2024 -- 31/05/2024}
+\begin{itemize}[leftmargin=0.4cm, left=5pt, topsep=0pt, itemsep=2pt, parsep=0pt]
+\small
+  \item[$\bullet$] Conception et réalisation d’un site web en PHP en suivant le modèle MVC, avec HTML et CSS pour la représentation digitale de l’association.
+  \item[$\bullet$] Intégration des publications d’activités et d’actualités via des interfaces dynamiques développées en PHP/HTML/CSS.
+  \item[$\bullet$] Mise en place de fonctionnalités de dons et adhésions en ligne, avec l’API PayPal pour la gestion sécurisée des paiements.
+  \item[$\bullet$] Hébergement, configuration et maintenance du site web.
+\end{itemize}
+
+\vspace{0.1cm}
+
+
+  % PROJETS
+  {\Large\color{accent}\textbf{PROJETS ACADÉMIQUES}}\\[-10pt]
+  \rule{\linewidth}{0.5pt}
+   \vspace{0.3cm}
+  {\small \textbf{SmartDoctor -- Application de Téléconsultation Médicale} }\hfill {\small 2025} %Conception et Développement d'une \\
+\\[-10pt] \small
+Projet académique réalisé dans le cadre du module Ingénierie Informatique et Réseaux, visant la modélisation et l'implémentation d'un système complet de gestion médicale.
+
+\begin{itemize}[left=8pt, topsep=-5pt, itemsep=0pt, parsep=0pt]
+  \item[$\bullet$] Analyse UML (cas d'utilisation, classes, séquences) et conception d'une architecture multi-couche JEE assurant la gestion des rendez-vous, téléconsultations, dossiers médicaux et paiements sécurisés.
+  \item[$\bullet$] Déploiement d'une API Spring Boot connectée à une base PostgreSQL, intégrée à une application mobile React Native pour patients et médecins.
+\end{itemize}
+
+{\small \textbf{Technologies :} Java EE, Spring Boot, Spring Security, Hibernate, PostgreSQL, React Native, Firebase}
+
+\vspace{-0.1cm}
+
+{\small\textbf{Tuber-Ensemble --Intelligence artificielle pour le diagnostic médical   }} \hfill {\small 2025}
+
+Étude et développement d'un système de détection de la tuberculose à partir de radiographies pulmonaires, présenté dans un papier de recherche scientifique (TUBER-ENSEMBLE: An Ensemble of Deep CNNs for Tuberculosis Detection from Chest X-rays).
+
+\begin{itemize}[left=8pt, topsep=-5pt, itemsep=0pt, parsep=0pt]
+  \item[$\bullet$] Basé sur un ensemble de réseaux de neurones convolutionnels (ResNet50, DenseNet121, InceptionV3) avec stratégie d'ensemble (soft voting), prétraitement et augmentation d'un dataset de 4 200 images.
+  \item[$\bullet$] Résultats obtenus : accuracy 98.45 \%, F1-score 97 \%.
+\end{itemize}
+{\small \textbf{Technologies :} Python, TensorFlow, Keras, NumPy, Google Colab}
+\end{tcolorbox}
+\end{minipage}
+\end{document}

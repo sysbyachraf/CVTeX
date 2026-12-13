@@ -18,7 +18,11 @@
   ### Semestre 8
   - Industrie du futur et Projet d'innovation (3D exp)
   - Robotique industrielle
-  - Production et Maintenance
+  - Production et Maintenance (AMDEC, TRS, MTBF/MTTR)
+  - Lean Management et Amélioration Continue (5S, Kaizen, PDCA, Six Sigma, VSM)
+  - Management et Contrôle Qualité (ISO 9001, 8D, Ishikawa, Pareto, MSP/SPC)
+  - Hygiène, Sécurité et Environnement (HSE)
+  - Simulation des flux industriels
   - Supervision industrielle et Jumeau Numérique (Digital Twin)
   - Réseaux Électriques et Sécurité
   - Gestion de Projet et Entreprenariat

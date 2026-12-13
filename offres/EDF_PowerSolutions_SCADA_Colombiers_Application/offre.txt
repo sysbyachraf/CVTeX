@@ -1,0 +1,19 @@
+Dans le cadre de l'industrialisation de ses environnements centralisés d'acquisition de données et de contrôle commande, EDF power solutions recherche pour sa direction AOS un :
+
+Ingénieur Automatisme SCADA (H/F) en stage
+Début : Janvier 2027
+Localisation : Colombiers (34)
+
+Missions :
+- Conception, avec l'appui d'un ingénieur, de l'architecture de l'environnement de test et définition des équipements à intégrer (Automates, SCADA, contrôle-commande centralisé).
+- Création et déploiements des équipements industriels réels et de simulateurs.
+- Déploiement et configuration des logiciels d'acquisition de données et contrôle commande en interaction avec les équipements industriels.
+- Travail en environnement Windows et Linux avec et sans interface graphique.
+
+Profil recherché :
+- BAC+5 (Master 2, école d'ingénieur) Automatisme et Informatique Industrielle ou équivalent.
+- Protocoles industriels : OPC, Modbus, IEC 104...
+- Notions réseaux informatiques / Linux.
+- Qualités : Curiosité, capacité d'adaptation et d'abstraction, autonomie, compétences rédactionnelles.
+- Bureautique : GIT / Suite Office / JIRA / Confluence.
+- Langues : Anglais (niveau B2/C1).

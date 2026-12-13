@@ -1,0 +1,98 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.6cm,right=1.6cm,top=2.0cm,bottom=1.8cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Couleurs sobres et professionnelles ──────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{4pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{8pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI)}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212 699 098 736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Maroc (Mobilité internationale)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Permis B%
+}
+
+\makecvheader
+
+% ── Destinataire ─────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{À l'attention de l'Équipe Recrutement \& de la Direction AOS}} \\[2pt]
+  \textbf{EDF power solutions -- Site de Colombiers (34)} \\[6pt]
+  Fait à Marrakech, le 21 novembre 2026
+\end{flushright}
+\vspace{6pt}
+
+% ── Objet ────────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Objet :}} Candidature au Stage de Fin d'Études (PFE) : Ingénieur Automatisme SCADA 
+\vspace{8pt}
+
+% ── Corps de la lettre ───────────────────────────────────────────────────────
+\noindent Madame, Monsieur,
+
+\vspace{6pt}
+
+Actuellement en dernière année de cycle d'ingénieur en Génie Électrique et Systèmes Intelligents à l'École Marocaine des Sciences de l'Ingénieur (EMSI), complété par une Licence en Automatique à la Faculté des Sciences Semlalia, je vous adresse ma candidature pour le stage d'Ingénieur Automatisme SCADA au sein de la direction AOS d'EDF power solutions à Colombiers dès début 2027. Votre projet d'industrialisation des environnements de test pour le contrôle-commande centralisé et l'acquisition de données des sites de production rejoint pleinement ma double spécialisation en génie électrique et informatique industrielle.
+
+\vspace{6pt}
+
+Mes expériences en entreprise m'ont apporté une connaissance concrète des actifs de production énergétique ainsi que des automates industriels réels. Au sein du bureau d'études \textit{Core Engineering Solutions}, j'ai dimensionné un poste HTA/BT de 1600~kVA et conçu l'intégration d'une centrale solaire photovoltaïque de 531~kWc en autoconsommation (PVsyst, Caneco BT, AutoCAD), me familiarisant avec les contraintes d'exploitation et de protection des centrales électriques. En parallèle, lors de mon stage en unité de production chez \textit{Menara Prefa}, j'ai participé activement à la migration d'un automate vers Siemens S7 sous TIA Portal (Ladder, Grafcet) et au diagnostic des interfaces capteurs/actionneurs sur ligne automatisée.
+
+\vspace{6pt}
+
+Concernant la conception d'architectures hybrides combinant équipements réels et simulateurs, j'ai développé un banc d'essai Hardware-in-the-Loop (HIL) couplant une modélisation sous MATLAB/Simulink avec un pilotage matériel temps réel sur microcontrôleur. Habitué au développement sous Python et C/C++ ainsi qu'à la mise en place de dashboards de supervision temps réel (Streamlit, Power BI), je maîtrise la communication industrielle sur bus de terrain (Modbus RTU, LoRa) et suis prêt à m'investir rapidement sur la configuration de vos flux de téléconduite centralisée (OPC, IEC~104). À l'aise sous Windows comme en environnement Linux (ligne de commande et scripting), j'utilise régulièrement Git/GitHub pour le suivi de versions et LaTeX pour la rédaction de documentations techniques claires et rigoureuses.
+
+\vspace{6pt}
+
+Curieux, autonome et doté d'une solide capacité d'abstraction pour modéliser des architectures système complexes, je dispose également d'un niveau d'anglais certifié B2 (EFSET) facilitant le travail sur des environnements logiciels et normatifs internationaux. Rejoindre les équipes d'EDF power solutions à Colombiers représente pour moi l'opportunité de contribuer à la fiabilité de vos outils de supervision tout en m'inscrivant dans la dynamique de transition énergétique du groupe.
+
+\vspace{6pt}
+
+Disponible dès le début de l'année 2027, je serais ravi de m'entretenir avec vous afin de vous exposer plus en détail mes compétences et ma motivation.
+
+\vspace{6pt}
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+\vspace{14pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}

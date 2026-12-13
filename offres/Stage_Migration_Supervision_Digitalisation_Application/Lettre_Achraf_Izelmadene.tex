@@ -1,0 +1,99 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.6cm,right=1.6cm,top=2.0cm,bottom=1.8cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Couleurs sobres et professionnelles ──────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{4pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{8pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI)}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212 699 098 736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Maroc (Mobilité internationale)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Permis B%
+}
+
+\makecvheader
+
+% ── Destinataire ─────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{À l'attention du Responsable Maintenance}} \\[2pt]
+  \textbf{\& de l'Équipe Recrutement Automatismes \& Digitalisation} \\[6pt]
+  Fait à Marrakech, le 21 novembre 2026
+\end{flushright}
+\vspace{6pt}
+
+% ── Objet ────────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Objet :}} Candidature au Stage de Fin d'Études (PFE) -- Automatisme, Migration de Supervision \& Digitalisation de l'Usine
+
+\vspace{8pt}
+
+% ── Corps de la lettre ───────────────────────────────────────────────────────
+\noindent Madame, Monsieur,
+
+\vspace{6pt}
+
+Actuellement en dernière année de cycle d'ingénieur en Génie Électrique et Systèmes Intelligents à l'École Marocaine des Sciences de l'Ingénieur (EMSI), après une Licence en Automatique à la Faculté des Sciences Semlalia, je recherche un stage de fin d'études (PFE) de 4 à 6 mois à partir de février 2027. Votre offre, axée sur le suivi de projets de migration des systèmes de supervision et l'amélioration de la performance des équipements au sein de l'équipe automaticiens, correspond précisément à mon projet professionnel et à mes compétences techniques.
+
+\vspace{6pt}
+
+Mon immersion en unité de production chez \textit{Menara Prefa} m'a permis de me confronter directement aux réalités du terrain industriel. J'y ai participé activement à la migration d'un automate vers Siemens S7 sous TIA Portal, au développement de logiques de contrôle-commande en Ladder et Grafcet, au diagnostic des interfaces capteurs/actionneurs ainsi qu'à l'assistance aux opérations de maintenance préventive et corrective. En parallèle, mon passage en bureau d'études chez \textit{Core Engineering Solutions} a forgé ma rigueur dans l'analyse fonctionnelle, le dimensionnement électrique et l'élaboration de dossiers techniques conformes aux exigences d'exploitation.
+
+\vspace{6pt}
+
+Véritable passionné par les nouvelles technologies et la digitalisation industrielle (Industrie 4.0), j'ai développé des architectures de supervision et de suivi en temps réel intégrant automates, microcontrôleurs (ESP32, Arduino) et protocoles de communication industriels (Modbus RTU, LoRa). Lauréat du 1\textsuperscript{er} Prix du hackathon \textit{Hack The Intelligence} (AISEC 2026) pour un système de décision et de monitoring connecté, je suis également certifié \textit{Certified 3DEXPERIENCE Collaborative Industry Innovator} par Dassault Systèmes. Cette certification m'a doté d'une solide méthodologie pour structurer le travail collaboratif, coordonner les parties prenantes et assurer la traçabilité des projets techniques.
+
+\vspace{6pt}
+
+Curieux, réactif et doté d'un excellent sens relationnel, j'apprécie être au contact des installations sur le terrain pour identifier les dysfonctionnements et proposer des solutions fiables et pérennes. Intégrer votre équipe sous la responsabilité du Responsable Maintenance représente pour moi l'opportunité d'apporter ma double compétence en automatisme et informatique industrielle tout en veillant à la réussite opérationnelle de vos migrations de supervision.
+
+\vspace{6pt}
+
+Disponible dès février 2027 pour une durée de 4 à 6 mois, je me tiens à votre entière disposition pour un entretien afin de vous détailler la synergie entre mon profil et vos projets de digitalisation.
+
+\vspace{6pt}
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations les plus respectueuses.
+
+\vspace{14pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}

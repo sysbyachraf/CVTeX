@@ -1,0 +1,96 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.6cm,right=1.6cm,top=2.2cm,bottom=2.0cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Couleurs identiques au CV ────────────────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{5pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{10pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI)}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212699098736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Maroc (Mobilité internationale)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Permis B%
+}
+
+\makecvheader
+
+% ── Destinataire ─────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{À l'attention de l'Équipe Recrutement Ingénierie}} \\[2pt]
+  \textbf{Bureau d'Études en Automatisme \& Informatique Industrielle} \\[6pt]
+  Fait à Marrakech, le 2 novembre 2026
+\end{flushright}
+\vspace{8pt}
+
+% ── Objet ────────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Objet :}} Candidature à un Stage de Fin d'Études (PFE) -- Ingénierie en Automatisme \& Informatique Industrielle
+
+\vspace{10pt}
+
+% ── Corps de la lettre ───────────────────────────────────────────────────────
+\noindent Madame, Monsieur,
+
+\vspace{7pt}
+
+Actuellement en dernière année du cycle d'ingénieur en Génie Électrique et Systèmes Intelligents à l'EMSI, après l'obtention d'une Licence en Automatique à la FSSM, je vous adresse ma candidature pour un stage de fin d'études de 6 mois à compter de février 2027. Votre mission consacrée à la modernisation des outils de conception et à l'optimisation des méthodes de développement de systèmes de contrôle-commande au sein de votre bureau d'études résonne directement avec mon parcours, articulant maîtrise de l'automatisme industriel et compétences logicielles.
+
+\vspace{7pt}
+
+Mes expériences en entreprise m'ont permis d'appréhender le cycle de conception en bureau d'études tout comme les exigences de production continue. Lors de mon stage chez \textit{Menara Prefa}, j'ai participé activement à la migration d'un automate vers Siemens S7 sous TIA Portal et au suivi des équipements automatisés, consolidant ma compréhension des architectures de supervision, des langages Ladder et Grafcet ainsi que du diagnostic des interfaces capteurs/actionneurs. En parallèle, au sein de \textit{Core Engineering Solutions}, j'ai développé une grande rigueur dans le recueil des besoins métiers, l'analyse fonctionnelle et l'élaboration de dossiers techniques sous AutoCAD et Caneco BT.
+
+\vspace{7pt}
+
+Passionné par la convergence entre automatisme et informatique, j'ai réalisé plusieurs projets techniques alliant modélisation et programmation, notamment la conception d'une régulation temps réel Hardware-in-the-Loop sous MATLAB/Simulink et microcontrôleur, ainsi qu'un écosystème de contrôle distribué récompensé par un premier prix lors du concours \textit{Hack The Intelligence}. Maîtrisant Python, C/C++, la modélisation de systèmes et disposant d'un niveau d'anglais professionnel certifié pour échanger avec vos partenaires internationaux, je saurai m'intégrer rapidement au sein de vos équipes pour étudier les solutions du marché, formaliser un cahier des charges fonctionnel robuste et contribuer activement au développement de solutions innovantes.
+
+\vspace{7pt}
+
+Motivé, rigoureux et immédiatement disponible dès février 2027, je serais ravi d'échanger avec vous au cours d'un entretien afin de vous exposer mes motivations et l'adéquation de mon profil avec vos projets.
+
+\vspace{7pt}
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+\vspace{16pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}
+

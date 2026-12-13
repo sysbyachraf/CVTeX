@@ -5,10 +5,33 @@
 \hypersetup{pdftitle={CV -- Achraf Izelmadene -- Généraliste GESI},
   pdfkeywords={génie électrique, systèmes intelligents, IoT, automatisme, énergie, IA, stage PFE}}
 
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \begin{minipage}[c]{2.95cm}
+      \centering
+      \begin{tikzpicture}
+        \clip (0,0) circle (1.38cm);
+        \node at (0,0) {\includegraphics[width=2.76cm]{../../assets/photo_opt2_centered.png}};
+      \end{tikzpicture}
+      \par\vspace*{0.28cm}
+    \end{minipage}\hspace{0.85em}%
+    \begin{minipage}[c]{\dimexpr\linewidth-2.95cm-1.15em}%
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{1.5pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{3pt}
+    \ifdef{\@target}{{\small\textbf{\@target}\par}\vspace{2pt}}{}%
+    \ifdef{\@apropos}{{\small\color{emphasis}\@apropos\par}\vspace{3pt}}{}%
+    \vspace{2.5pt}%
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+    \end{minipage}\par
+  \endgroup\vspace{1pt}
+}
+\makeatother
 \begin{document}
 \cvidentite
 \tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents}
-\target{À la recherche d’un stage de fin d’études (PFE) de 6 mois dès février 2027 en génie électrique, automatisme ou systèmes intelligents.}
+\target{À la recherche d’un stage de fin d’études (PFE) de 4 à 6 mois dès février 2027 en génie électrique, automatisme ou systèmes intelligents.}
 \apropos{Double compétence en génie électrique (installations HTA/BT, électronique de puissance, automatismes) et en systèmes intelligents (systèmes embarqués, IoT, IA). Fort d’expériences en bureau d’études et en unité de production, je souhaite contribuer à des projets alliant énergie, industrie et innovation.}
 \makecvheader
 
@@ -47,7 +70,7 @@
 \cvsection{COMPÉTENCES}
 {\small
 \begin{tabular}{@{}ll@{}}
-\textbf{Installations \& Réseaux :} & Dimensionnement HTA/BT, Bilan de puissance, Caneco BT, AutoCAD, PVsyst, Excel \\[1.5pt]
+\textbf{Installations \& Réseaux :} & Dimensionnement HTA/BT, Bilan de puissance, Caneco BT, ETAP, AutoCAD, PVsyst, Excel \\[1.5pt]
 \textbf{Automatisme \& Contrôle :} & TIA Portal, Ladder, Grafcet, Modbus RTU, MATLAB / Simulink \\[1.5pt]
 \textbf{IoT, Data \& IA :} & Python (Pandas, Scikit-learn), Power BI, C/C++, ESP32, LoRa, Edge AI \\[1.5pt]
 \textbf{Qualités personnelles :} & Travail d’équipe, Rigueur \& assiduité, Esprit d’initiative, Communication

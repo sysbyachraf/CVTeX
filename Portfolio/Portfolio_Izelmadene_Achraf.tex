@@ -1,0 +1,446 @@
+% !TeX program = pdflatex
+% =====================================================================
+% Portfolio — Achraf Izelmadene
+% Style inspiré de PfaTex. Sources : kb/, PfaTex (stage Core Engineering),
+% rapport de stage Ménara Préfa.
+%
+% PHOTOS DES PROJETS : déposer les images dans img/projets/ avec le nom
+% indiqué dans chaque \begin{projet}{...}{...}{...}{NOM}{...}
+% (ex. img/projets/agriculture.jpg). Si le fichier existe, il remplace
+% automatiquement l'emplacement vide.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{portfolio_style}
+
+\begin{document}
+
+% =====================================================================
+% PAGE DE GARDE (même esprit que PfaTex/chapters/00-pagedegard-new.tex)
+% =====================================================================
+\thispagestyle{empty}
+\vspace*{-0.5cm}
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+  \vspace{0pt}
+  \includegraphics[height=1.5cm,keepaspectratio]{img/emsilogo.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \vspace{0pt}
+  \begin{flushright}
+    \begin{tikzpicture}
+      \clip (0,0) circle (1.4cm);
+      \node at (0,0) {\includegraphics[width=2.8cm]{../assets/imageee.png}};
+    \end{tikzpicture}
+  \end{flushright}
+\end{minipage}
+
+\vspace{1.2cm}
+
+\noindent
+\begin{minipage}[c]{0.20\textwidth}
+  \colorbox{emsiblue}{\textcolor{white}{\large\bfseries\strut\enspace GESI\enspace}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.78\textwidth}
+  \begin{flushright}
+    \textcolor{emsiblue}{\LARGE\bfseries GÉNIE ÉLECTRIQUE ET\\[0.15cm] SYSTÈMES INTELLIGENTS}
+  \end{flushright}
+\end{minipage}
+
+\vspace{1.6cm}
+
+\noindent
+\begin{tikzpicture}
+  \node[draw=emsiblue, line width=7.5pt, inner xsep=24pt, inner ysep=20pt, text width=\textwidth-56pt] {
+    \noindent\textcolor{emsigreen}{\fontsize{40}{44}\selectfont\bfseries PORTFOLIO}\\[0.4cm]
+    \textcolor{emsiblue}{\rule{\linewidth}{2pt}}\\[0.3cm]
+    {\Large\bfseries\itshape Stages \,·\, Projets académiques \,·\, Compétitions}\\[0.3cm]
+    \textcolor{emsiblue}{\rule{\linewidth}{2pt}}
+  };
+\end{tikzpicture}
+
+\vfill
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \textcolor{emsigreen}{\large\bfseries STAGES}\\[0.08cm]
+  \textcolor{emsiblue}{\rule{2.4cm}{2pt}}\par\vspace{8pt}
+  \textbf{Core Engineering Solutions} \hfill 2026\\
+  {\small\color{captiongray}Poste HTA/BT 1600 kVA et centrale PV 531 kWc}\par\vspace{6pt}
+  \textbf{Ménara Préfa} \hfill 2024\\
+  {\small\color{captiongray}Migration d'automate vers Siemens S7-1500}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+  \textcolor{emsigreen}{\large\bfseries DISTINCTIONS}\\[0.08cm]
+  \textcolor{emsiblue}{\rule{2.4cm}{2pt}}\par\vspace{8pt}
+  {\color{secondary}\faTrophy}~\textbf{1\textsuperscript{er} Prix} — Hack The Intelligence, AISEC 2026\par\vspace{5pt}
+  {\color{secondary}\faTrophy}~\textbf{2\textsuperscript{ème} Prix} — Vision AI Competition, EMSI 2026\par\vspace{5pt}
+  {\color{secondary}\faMicrophone}~\textbf{Smart Projet} — COCIA'2026, EST Casablanca
+\end{minipage}
+
+\vfill
+
+\noindent
+\begin{minipage}[t]{0.35\textwidth}
+  \textcolor{emsigreen}{\large\bfseries RÉALISÉ PAR :}\\[0.08cm]
+  \textcolor{emsiblue}{\rule{3.4cm}{2pt}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\textwidth}
+  {\large\textbf{IZELMADENE Achraf}}\\[0.15cm]
+  Élève ingénieur — EMSI Marrakech
+\end{minipage}
+
+\vspace{0.7cm}
+
+\noindent
+\begin{minipage}[t]{0.35\textwidth}
+  \textcolor{emsigreen}{\large\bfseries CONTACT :}\\[0.08cm]
+  \textcolor{emsiblue}{\rule{3.4cm}{2pt}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\textwidth}
+  \faEnvelope[regular]~achraf.izelmadene@gmail.com\\[0.15cm]
+  \faPhone~+212 699 098 736\\[0.15cm]
+  \faMapMarker*~Marrakech, Maroc
+\end{minipage}
+\vspace{0.6cm}
+
+% =====================================================================
+%                                STAGES
+% =====================================================================
+\clearpage
+\partie{Stages}
+
+% ─────────────────────────────────────────────────────────────────────
+%  STAGE 1 — CORE ENGINEERING SOLUTIONS
+% ─────────────────────────────────────────────────────────────────────
+\begin{minipage}[c]{0.76\linewidth}
+  \badge{Stage bureau d'études}\hspace{0.4em}{\small\color{captiongray}Juillet – Août 2026}\par\vspace{6pt}
+  {\raggedright\color{primary}\Large\bfseries Dimensionnement d'un poste de livraison HTA/BT et étude d'intégration d'une installation solaire en autoconsommation pour une zone industrielle\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.20\linewidth}
+  \centering\includegraphics[height=2.4cm]{img/core/logo.png}\par
+  {\scriptsize\bfseries\color{primary}CORE ENGINEERING\\SOLUTIONS}
+\end{minipage}
+
+\vspace{10pt}
+\begin{encadre}
+  \small
+  \info{\faBuilding}{Entreprise}{Core Engineering Solutions (bureau d'études en génie électrique)}\\[3pt]
+  \info{\faMapMarker*}{Lieu}{Zone Industrielle, Berrechid}
+  \hfill\info{\faCalendar}{Durée}{2 mois}\\[3pt]
+  \info{\faTools}{Outils}{\outils{AutoCAD, Caneco BT, PVsyst, Excel}}
+\end{encadre}
+
+\vspace{4pt}
+Une usine en projet devait être alimentée depuis le réseau public tout en réduisant sa facture d'énergie. Mon rôle : établir le bilan de puissance, dimensionner le poste HTA/BT et étudier une centrale solaire en toiture fonctionnant en autoconsommation totale, sans injection sur le réseau.
+
+\vspace{10pt}
+\begin{minipage}[t]{0.32\linewidth}\chiffre{1600 kVA}{2 transformateurs de 800 kVA}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\chiffre{531 kWc}{966 modules · 4 onduleurs}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\chiffre{980 MWh/an}{Production PVsyst · PR 86,5 \%}\end{minipage}
+
+\vspace{12pt}
+\cadre{img/core/synoptique_caneco.png}{7.4cm}{Synoptique de la distribution BT modélisé sous Caneco BT (2 sources, TD-A à TD-F, éclairage)}
+\vspace{6pt}
+\cadre[height fill]{img/core/cellules_hta.png}{1cm}{Cellules HTA du poste de livraison}
+
+% --- page 2 du stage 1 ---
+\clearpage
+\soustitre{Ce que j'ai réalisé}
+\begin{minipage}[t]{0.50\linewidth}
+  \vspace{0pt}\raggedright
+  \textbf{\color{primary}Poste HTA/BT}
+  \begin{itemize}
+    \item Bilan de puissance : 1139 kVA, avec 20 \% de réserve.
+    \item 2 transformateurs de 800 kVA : la charge critique (665 kVA) reste alimentée si l'un des deux tombe en panne (N-1).
+    \item Câbles, courants de court-circuit et sélectivité calculés sous Caneco BT.
+    \item Schémas unifilaires sous AutoCAD.
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+  \vspace{0pt}\raggedright
+  \textbf{\color{primary}Centrale photovoltaïque}
+  \begin{itemize}
+    \item 966 modules de 550 Wc sur 2500 m\textsuperscript{2} de toiture.
+    \item 4 onduleurs Huawei de 115 kW.
+    \item Simulation PVsyst : 980,5 MWh/an, soit 1846 kWh/kWc.
+    \item Autoconsommation totale (zéro injection).
+  \end{itemize}
+\end{minipage}
+
+\vspace{12pt}
+\cadre{img/core/integration_pv.jpg}{9.6cm}{Principe d'intégration de la centrale PV au réseau BT de l'usine}
+\vspace{6pt}
+\cadre[height fill]{img/core/production_pvsyst.png}{1cm}{Production normalisée mensuelle simulée sous PVsyst}
+
+% ─────────────────────────────────────────────────────────────────────
+%  STAGE 2 — MÉNARA PRÉFA
+% ─────────────────────────────────────────────────────────────────────
+\clearpage
+\begin{minipage}[c]{0.66\linewidth}
+  \badge{Stage en unité de production}\hspace{0.4em}{\small\color{captiongray}08/07/2024 – 07/08/2024}\par\vspace{6pt}
+  {\raggedright\color{primary}\Large\bfseries Modernisation d'un système de palettisation par migration d'automate (Telemecanique vers Siemens S7-1500)\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.30\linewidth}
+  \centering\includegraphics[width=\linewidth]{img/menara/logo.png}
+\end{minipage}
+
+\vspace{10pt}
+\begin{encadre}
+  \small
+  \info{\faBuilding}{Entreprise}{Ménara Préfa (Groupe Ménara), unité 7}\\[3pt]
+  \info{\faMapMarker*}{Lieu}{Marrakech}
+  \hfill\info{\faCalendar}{Durée}{1 mois}\\[3pt]
+  \info{\faTools}{Outils}{\outils{TIA Portal, Siemens S7-1500, GRAFCET, Ladder, HMI}}
+\end{encadre}
+
+\vspace{6pt}
+\begin{minipage}[t]{0.47\linewidth}
+  \vspace{0pt}\raggedright
+  La ligne de palettisation de l'unité 7 était pilotée par un automate Telemecanique Modicon TSX Premium, arrivé en fin de production. Pièces de rechange rares, support limité : chaque panne risquait de bloquer la production.
+
+  \vspace{6pt}
+  L'objectif était de préparer sa migration vers une plateforme Siemens S7-1500 moderne et sécurisée.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \vspace{0pt}
+  \cadre{img/menara/palettiseur.png}{6.2cm}{Le palettiseur de l'unité 7 (pince de serrage)}
+\end{minipage}
+
+\vspace{10pt}
+\begin{minipage}[t]{0.32\linewidth}\chiffre{TSX $\rightarrow$ S7-1500}{Migration de plateforme}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\chiffre{CPU 1518F}{Avec modules de sécurité F-DI / F-DQ}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\chiffre{100 \% simulé}{Programme et HMI validés sous TIA Portal}\end{minipage}
+
+\vspace{10pt}
+\cadre[height fill]{img/menara/unite7.png}{1cm}{Implantation de l'unité 7 : de la presse à la palettisation}
+
+% --- page 2 du stage 2 ---
+\clearpage
+\soustitre{Ce que j'ai réalisé}
+\begin{itemize}
+  \item \textbf{Analyse de l'existant :} capteurs, vérins hydrauliques, variateurs et automate TSX en place.
+  \item \textbf{Nouvelle architecture :} CPU 1518F-4 PN/DP, modules d'entrées/sorties et modules de sécurité (Fail-Safe).
+  \item \textbf{Modélisation GRAFCET} de la pince : arrêt d'urgence, sélecteur de mode, fonctionnement automatique, manuel et semi-automatique.
+  \item \textbf{Conversion GRAFCET $\rightarrow$ Ladder} et blocs de programme sous TIA Portal.
+  \item \textbf{Sécurité intégrée :} gestion des portes et des arrêts d'urgence.
+  \item \textbf{Interface HMI} pour les opérateurs : dépilage, alimentation presse, pince, chariot.
+\end{itemize}
+
+\vspace{10pt}
+\cadre{img/menara/hmi_depilage.png}{9.8cm}{Écran HMI « Dépilage » conçu sous TIA Portal}
+\vspace{6pt}
+\cadre[height fill]{img/menara/s7_1500.png}{1cm}{Automate Siemens SIMATIC S7-1500 avec ses modules d'entrées/sorties}
+
+% =====================================================================
+%                        PROJETS ACADÉMIQUES
+% =====================================================================
+\clearpage
+\partie{Projets académiques}
+
+\begin{carte}[height=0.452\textheight]{Precision Agriculture IoT}{1\textsuperscript{er} Prix — AISEC 2026}
+  {Hack The Intelligence, AISEC International Summit · 2025-2026}
+\corpsD{%
+  Un système d'irrigation intelligent : des nœuds capteurs (Arduino Nano) envoient leurs mesures par LoRa à une unité ESP32, qui décide quand arroser grâce à la logique floue.
+  \begin{itemize}
+    \item Prototype matériel complet, des capteurs à la décision.
+    \item Dashboard de suivi en temps réel.
+    \item Modèle TFLite sur smartphone qui détecte les maladies des feuilles.
+  \end{itemize}
+  \vspace{4pt}
+  \outils{Arduino Nano, ESP32, LoRa, TFLite, Python}
+}{\cadre{img/projets/agriculture.jpg}{\photoh}{Prototype du système d'irrigation}}
+\end{carte}
+\vspace{0.35cm}
+\begin{carte}[height fill]{Traduction ASL par vision}{2\textsuperscript{ème} Prix — EMSI 2026}
+  {Vision AI Competition, EMSI Marrakech · 2025-2026}
+\corpsG{%
+  Une caméra suit les mains de l'utilisateur et traduit la langue des signes américaine (ASL) en texte, en temps réel.
+  \begin{itemize}
+    \item Points de la main extraits avec MediaPipe.
+    \item Trois modèles qui votent ensemble : Transformer, GRU et CNN.
+    \item Modèle final de 0,7 Mo, 94 \% de précision.
+    \item Les utilisateurs peuvent ajouter leurs propres signes.
+  \end{itemize}
+  \vspace{4pt}
+  \outils{Python, MediaPipe, TensorFlow Lite}
+}{\cadre{img/projets/asl.jpg}{\photoh}{Démonstration en temps réel}}
+\end{carte}
+
+% ─────────────────────────────────────────────────────────────────────
+%  MAINTENANCE PRÉDICTIVE — page complète
+% ─────────────────────────────────────────────────────────────────────
+\clearpage
+\entete{Maintenance prédictive 4.0 : données IoT et analyse d'huile}{}
+  {Projet de gestion de maintenance, EMSI Marrakech · Avril 2026 · Équipe de 3}
+
+\begin{minipage}[t]{0.60\linewidth}
+  \vspace{0pt}\raggedright
+  Prédire les pannes de machines industrielles en croisant deux sources : les capteurs IoT (vibrations, température, courant, son) et l'analyse de l'huile de lubrification.
+  \begin{itemize}
+    \item Comparaison de deux outils AutoML : TPOT et Auto-WEKA.
+    \item Un score parfait (F1 = 1,00) cachait une fuite de données. Corrigée grâce à la décomposition EMD, le modèle donne un résultat réaliste.
+    \item Analyse d'huile : viscosité, acidité (TAN), teneur en eau, particules métalliques.
+    \item Tableau de bord : état de santé, probabilité de panne, durée de vie restante (RUL).
+  \end{itemize}
+  \vspace{2pt}
+  \outils{Python, TPOT, Auto-WEKA, Streamlit}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+  \vspace{0pt}
+  \chiffre{F1 : 1,00 $\rightarrow$ 0,58}{Fuite de données détectée et corrigée}\par\vspace{8pt}
+  \chiffre{Auto-WEKA}{Meilleur modèle sur signal pur}\par\vspace{8pt}
+  \chiffre{4 capteurs + huile}{Vibration, température, courant, son}
+\end{minipage}
+
+\vspace{12pt}
+\cadre{img/projets/maintenance_banc_huile.png}{8.6cm}{Banc d'essai : points de prélèvement d'huile pour l'analyse CND}
+\vspace{6pt}
+\cadre[height fill]{img/projets/maintenance_dashboard.png}{1cm}{Tableau de bord : Health Score, probabilité de panne, RUL et qualité d'huile}
+
+% ─────────────────────────────────────────────────────────────────────
+%  SMARTSTRUCT — page complète
+% ─────────────────────────────────────────────────────────────────────
+\clearpage
+\entete{SmartStruct : micro-réseau hybride cinétique et solaire}{}
+  {Session Smart Projet, COCIA'2026, EST Casablanca · Avril 2026 · Projet n°22, équipe de 3}
+
+\begin{minipage}[t]{0.42\linewidth}
+  \vspace{0pt}
+  \cadre{img/projets/smartstruct_poster.png}{10.6cm}{Poster présenté à COCIA'2026}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}
+  \vspace{0pt}\raggedright
+  L'éclairage public pèse 30 à 40 \% de l'énergie consommée par les communes. SmartStruct le rend autonome : des dalles piézoélectriques captent les pas et le passage des véhicules, et des panneaux solaires prennent le relais le jour.
+  \begin{itemize}
+    \item Prototype de dalle piézoélectrique et gestion par ESP32.
+    \item Capteurs IoT sans caméra, donc sans atteinte à la vie privée.
+    \item Étude économique : investissement, revenus, rentabilité.
+  \end{itemize}
+  \vspace{4pt}
+  \cadre{img/projets/smartstruct_attestation.png}{4.6cm}{Attestation de participation COCIA'2026}
+\end{minipage}
+
+\vspace{10pt}
+\begin{minipage}[t]{0.32\linewidth}\chiffre{55 000 MAD}{Investissement du site pilote}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\chiffre{< 2,5 ans}{Retour sur investissement}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\chiffre{127 \%}{ROI sur 5 ans}\end{minipage}
+
+\vspace{10pt}
+\cadre[height fill]{img/projets/smartstruct_dashboard.png}{1cm}{Tableau de bord de supervision du réseau de capteurs}
+
+% ─────────────────────────────────────────────────────────────────────
+%  GRADATEUR + BRAS ROBOTIQUE
+% ─────────────────────────────────────────────────────────────────────
+\clearpage
+\begin{carte}[height=0.49\textheight]{Commande d'un gradateur}{}
+  {Projet académique, EMSI Marrakech · 2025-2026}
+\corpsD{%
+  Régler la puissance d'un gradateur à thyristors en tournant un simple potentiomètre.
+  \begin{itemize}
+    \item Le potentiomètre est lu par l'Arduino et envoyé à Simulink (Hardware-in-the-Loop).
+    \item Le circuit de commande compare la consigne à une rampe pour fixer l'angle d'amorçage.
+    \item Mesure en direct de la tension efficace de sortie.
+  \end{itemize}
+  \vspace{4pt}
+  \outils{Arduino, MATLAB Simulink}
+}{%
+  \cadre{img/projets/gradateur_simulink.jpg}{\dimexpr(\tcbtextheight-1.75cm)/2\relax}{Modèle Simulink}\par\vspace{0.2cm}
+  \cadre{img/projets/gradateur_formes_onde.jpg}{\dimexpr(\tcbtextheight-1.75cm)/2\relax}{Tensions et courant sur charge RL}}
+\end{carte}
+\vspace{0.35cm}
+\begin{carte}[height fill]{Bras robotique joueur d'échecs}{}
+  {Projet de robotique industrielle, EMSI Marrakech · 2025-2026 · Binôme}
+\corpsG{%
+  Un bras à 4 axes qui déplace seul les pièces sur l'échiquier, de la conception CAO à la simulation physique.
+  \begin{itemize}
+    \item Modèle 3D complet sous SolidWorks, exporté en URDF vers PyBullet.
+    \item Cinématique inverse par la Jacobienne.
+    \item Trajectoire « en U » : lever, transporter, poser, sans toucher les autres pièces.
+    \item Commande prévue : Arduino Mega et 4 servomoteurs MG996R.
+  \end{itemize}
+  \vspace{2pt}
+  {\small\textbf{\color{primary}Résultats :} précision $<$ 2 mm, 64/64 cases atteintes, environ 3 s par coup.}\par\vspace{4pt}
+  \outils{SolidWorks, Python, PyBullet}
+}{%
+  \cadre{img/projets/bras_robot_cao.png}{\dimexpr(\tcbtextheight-1.75cm)/2\relax}{Modèle CAO sous SolidWorks}\par\vspace{0.2cm}
+  \cadre{img/projets/bras_robot.png}{\dimexpr(\tcbtextheight-1.75cm)/2\relax}{Simulation du coup sous PyBullet}}
+\end{carte}
+
+% ─────────────────────────────────────────────────────────────────────
+%  FINDSPOT + PARE-BRISES
+% ─────────────────────────────────────────────────────────────────────
+\clearpage
+\begin{carte}[height=0.49\textheight]{FindSpot}{}
+  {Compétition RallyIA Future Lab · Équipe pluridisciplinaire · 2025-2026}
+\corpsD{%
+  Trouver, réserver et rejoindre une place de parking libre : une application mobile reliée à des caméras IA, des barrières et un guidage LED.
+  \begin{itemize}
+    \item Conception de l'architecture matérielle : caméras, capteurs, barrières.
+    \item Lien entre le matériel, l'IA et l'application.
+    \item Travail en équipe avec des profils data, logiciel, IA et matériel.
+  \end{itemize}
+  \vspace{8pt}
+  \includegraphics[height=1.6cm]{img/projets/rallyia_logo.jpg}
+}{%
+  \cadre{img/projets/findspot.png}{\dimexpr(\tcbtextheight-1.75cm)/2\relax}{Présentation du projet}\par\vspace{0.2cm}
+  \cadre{img/projets/findspot_detection.jpg}{\dimexpr(\tcbtextheight-1.75cm)/2\relax}{Détection des places occupées par caméra}}
+\end{carte}
+\vspace{0.35cm}
+\begin{carte}[height fill]{Contrôle qualité de pare-brises}{}
+  {Projet de gestion de projet, EMSI Marrakech · 2025-2026}
+\corpsG{%
+  Planifier un poste d'inspection automatique des défauts sur des pare-brises automobiles.
+  \begin{itemize}
+    \item Business case et cahier des charges.
+    \item Analyse des risques, budget et rentabilité (VAN, ROI).
+    \item Caméras industrielles GigE et détection des défauts par YOLOv8.
+  \end{itemize}
+  \vspace{4pt}
+  \outils{YOLOv8, OpenCV, Python}
+}{\cadre{img/projets/parebrise.jpg}{\photoh}{Architecture du poste d'inspection}}
+\end{carte}
+
+% ─────────────────────────────────────────────────────────────────────
+%  SMARTGRID + VOITURE + AUDIO (3 cartes)
+% ─────────────────────────────────────────────────────────────────────
+\clearpage
+\begin{carte}[height=0.322\textheight]{Détection d'anomalies Smartgrid}{}
+  {Projet académique, EMSI Marrakech · 2025-2026}
+\corpsD{%
+  Repérer les comportements anormaux dans les données d'un réseau électrique intelligent.
+  \begin{itemize}
+    \item Comparaison de KMeans, DBSCAN et GMM.
+    \item Dashboard de visualisation des anomalies.
+  \end{itemize}
+  \vspace{2pt}
+  \outils{Python, Scikit-learn}
+}{\cadre{img/projets/smartgrid.jpg}{\photoh}{Visualisation des clusters}}
+\end{carte}
+\vspace{0.3cm}
+\begin{carte}[height=0.322\textheight]{Voiture télécommandée}{}
+  {Projet académique · 2023-2024}
+\corpsG{%
+  Une voiture pilotée par télécommande infrarouge, qui évite seule les obstacles.
+  \begin{itemize}
+    \item Moteurs par pont en H, direction par servomoteur.
+    \item Capteur ultrasonique contre les obstacles.
+  \end{itemize}
+  \vspace{2pt}
+  \outils{Arduino, Pont en H, Servomoteur}
+}{\cadre{img/projets/voiture.jpg}{\photoh}{La voiture assemblée}}
+\end{carte}
+\vspace{0.3cm}
+\begin{carte}[height fill]{Traitement du signal audio}{}
+  {Mini-projet, Licence SMP · 2023-2024}
+\corpsD{%
+  Comparer deux enregistrements audio pour savoir s'ils sont identiques.
+  \begin{itemize}
+    \item Spectres des signaux par transformée de Fourier.
+    \item Intercorrélation pour mesurer leur ressemblance.
+    \item Filtre passe-bande sur les fréquences utiles.
+  \end{itemize}
+  \vspace{2pt}
+  \outils{MATLAB}
+}{\cadre{img/projets/audio.png}{\photoh}{Signaux audio et leurs spectres de Fourier}}
+\end{carte}
+
+\end{document}

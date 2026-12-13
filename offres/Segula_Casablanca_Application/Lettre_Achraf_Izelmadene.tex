@@ -1,0 +1,96 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.6cm,right=1.6cm,top=2.2cm,bottom=2.0cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Couleurs identiques au CV ────────────────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{5pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{10pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI)}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212699098736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Maroc (Mobilité Casablanca)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Permis B%
+}
+
+\makecvheader
+
+% ── Destinataire ─────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{À l'attention de l'Équipe Recrutement Ingénierie}} \\[2pt]
+  \textbf{SEGULA Technologies Maroc} \\
+  Site de Casablanca \\[6pt]
+  Fait à Marrakech, le 1er novembre
+\end{flushright}
+\vspace{8pt}
+
+% ── Objet ────────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Objet :}} Candidature à un Stage de Fin d'Études (PFE)
+
+\vspace{10pt}
+
+% ── Corps de la lettre ───────────────────────────────────────────────────────
+\noindent Madame, Monsieur,
+
+\vspace{7pt}
+
+Actuellement en dernière année du cycle d'ingénieur en Génie Électrique et Systèmes Intelligents à l'EMSI, après l'obtention d'une Licence en Automatique à la FSSM, je vous adresse ma candidature pour un stage de fin d'études (PFE) de 6 mois à compter de février 2027 au sein de votre site de Casablanca. Rejoindre les équipes d'ingénierie de SEGULA Technologies sur vos projets dans l'automobile, l'énergie, l'aéronautique et le ferroviaire constitue une opportunité idéale pour mettre en pratique ma double compétence en génie électrique et systèmes intelligents.
+
+\vspace{7pt}
+
+Mes expériences en entreprise m'ont permis d'évoluer aussi bien en phase d'études qu'en environnement de production. Chez \textit{Core Engineering Solutions}, j'ai réalisé le dimensionnement d'un poste de livraison HTA/BT et l'étude d'intégration d'une installation photovoltaïque en autoconsommation sous AutoCAD, Caneco BT et PVsyst. En parallèle, mon stage chez \textit{Menara Prefa} m'a familiarisé avec les exigences du terrain industriel à travers la migration d'un automate vers Siemens S7 sous TIA Portal et le suivi de la maintenance.
+
+\vspace{7pt}
+
+Sur le volet des systèmes embarqués et du contrôle-commande, j'ai développé plusieurs réalisations alliant matériel et logiciel, notamment la conception d'un écosystème IoT autonome sous ESP32 et LoRa intégrant un modèle TensorFlow Lite (récompensé par le premier prix au \textit{Hack The Intelligence}), ainsi qu'une régulation de puissance en temps réel (\textit{Hardware-in-the-Loop}) sous MATLAB/Simulink et carte électronique. Certifié \textit{3DEXPERIENCE} (Dassault Systèmes) et maîtrisant Python, C/C++, SolidWorks et Git, je saurai m'intégrer rapidement au sein de vos équipes projets.
+
+\vspace{7pt}
+
+Rigoureux, curieux et immédiatement disponible sur Casablanca, je serais ravi d'échanger avec vous lors d'un entretien afin de vous présenter ma motivation et mes réalisations.
+
+\vspace{7pt}
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+\vspace{16pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}

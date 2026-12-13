@@ -7,7 +7,7 @@ Ce dossier regroupe les 12 profils cibles d'ingénierie GESI au **format 2 colon
 - **`cv_style.tex`** : Fichier de style unique centralisant la mise en page, l'en-tête (photo ronde + coordonnées), le filet vertical de séparation, les prix, les langues et les environnements de liste.
 - **`PlushCV.cls`** : Classe LaTeX PlushCV adaptée pour la résolution automatique des polices et des icônes.
 
-## Les 12 Profils Spécialisés
+## Les 15 Profils Spécialisés
 
 | N° | Dossier | Profil Cible | Projets & Compétences Phares |
 |---|---|---|---|
@@ -23,6 +23,10 @@ Ce dossier regroupe les 12 profils cibles d'ingénierie GESI au **format 2 colon
 | **10** | [`10_Automatique_Systemes_Asservis/`](10_Automatique_Systemes_Asservis/) | **Automatique, Systèmes Asservis & Régulation** (boucle fermée, PID, HIL) | Gradateur HIL Simulink (3★), Bras Robotique IK (3★), Véhicule Guidé (2★) |
 | **11** | [`11_Ingenierie_Systemes_Electriques/`](11_Ingenierie_Systemes_Electriques/) | **Ingénierie Systèmes Électriques & MBSE** (SysML, Cycle en V, HTA/BT) | FindSpot SysML (1★), SmartStruct COCIA'26 (2★), Gradateur HIL (3★) |
 | **12** | [`12_Embarque_EdgeAI_MachineLearning/`](12_Embarque_EdgeAI_MachineLearning/) | **Systèmes Embarqués, Edge AI & Machine Learning** (ESP32, TFLite, C++) | Agriculture IoT (5★), Traduction ASL TFLite (2★), AutoML Prédictif (4★) |
+| **13** | [`13_Amelioration_Continue_Qualite_Lean/`](13_Amelioration_Continue_Qualite_Lean/) | **Amélioration Continue, Lean Management & Qualité (ISO 9001)** (PDCA, 5S, Kaizen, AMDEC, TRS) | Contrôle Qualité Pare-Brises (2★), Maintenance Prédictive 4.0 par AutoML (4★), Détection d'anomalies Smartgrid (4★) |
+| **13b** | [`13_Automobile_Systemes_Embarques/`](13_Automobile_Systemes_Embarques/) | **Automobile & Systèmes Embarqués** (véhicule autonome, HIL, vision, contrôle-commande) | Contrôle Qualité YOLOv8 (2★), Voiture Autonome PWM (2★), Gradateur HIL (3★) |
+| **14** | [`14_Amelioration_Continue_Maintenance_TPM/`](14_Amelioration_Continue_Maintenance_TPM/) | **Amélioration Continue, Maintenance & Performance Industrielle (TPM / Lean)** (MTBF/MTTR, TRS/OEE, AMDEC, 5S) | Maintenance Prédictive 4.0 par AutoML (4★), Contrôle Qualité Pare-Brises (2★), Détection d'anomalies Smartgrid (4★) |
+| **15** | [`15_Automatisme_et_Supervision/`](15_Automatisme_et_Supervision/) | **Automatisme et Supervision** (SCADA/HMI, TIA Portal, Modbus RTU, suivi d'installations) | Precision Agriculture IoT Ecosystem (5★), Maintenance Prédictive 4.0 (4★), Gradateur HIL Simulink (3★) |
 
 ## Compilation
 
@@ -32,3 +36,4 @@ cd 1_Generaliste
 xelatex Izelmadene_Achraf_CV.tex
 ```
 Tous les modèles sont calibrés pour tenir sur **exactement 1 page A4**, 100\% en français et compatibles avec les parsers ATS (sans exposants problématiques).
+

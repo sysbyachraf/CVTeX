@@ -1,0 +1,196 @@
+% !TEX TS-program = pdflatex
+% CV DIMENSIONNEMENT HTA/BT & ÉLECTROTECHNIQUE — STYLE SIDEBAR FORUM
+\documentclass[9pt,oneside,a4paper]{article}
+
+\usepackage[most]{tcolorbox}
+\usepackage{geometry}
+\geometry{a4paper, left=0.1cm, right=0.1cm, bottom=0.1cm, top=0.1cm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{qrcode}
+\usepackage[french]{babel}
+\shorthandoff{:}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{sidebar}{HTML}{597A8B}
+\definecolor{accent}{HTML}{204B61}
+\definecolor{textgray}{HTML}{333333}
+
+\hypersetup{pdftitle={CV -- Achraf Izelmadene -- Dimensionnement HTA/BT \& Électrotechnique},pdfauthor={Achraf Izelmadene}}
+\pagestyle{empty}
+
+% Titre de section (côté droit)
+\newcommand{\sect}[1]{{\Large\color{accent}\textbf{#1}}\\[-9pt]\rule{\linewidth}{0.6pt}\vspace{0.22cm}}
+% Titre de rubrique (côté gauche)
+\newcommand{\sidesect}[1]{{\bfseries\small #1}\\[-4pt]\rule{4.6cm}{0.4pt}\\[4pt]}
+
+\begin{document}
+\shorthandoff{:}
+\tcbset{colframe=white,colback=white,arc=0mm}
+% ============ LEFT SIDEBAR ============
+\begin{minipage}[t]{5.5cm}
+\vspace{0pt}
+\begin{tcolorbox}[
+  grow to left by=0.3cm,
+  colback=sidebar!95!black,
+  colframe=sidebar!95!black,
+  boxsep=0pt, top=8pt, left=0.45cm, right=0.45cm, bottom=0.2cm,
+  arc=0.5mm, valign=top,
+  height=\textheight - 0.3cm
+]
+% Photo ronde avec fin liseré blanc
+\begin{center}
+\begin{tikzpicture}
+  \clip (0,0) circle (1.7cm);
+  \node at (0,0) {\includegraphics[width=3.45cm]{../../assets/photo_opt2_centered.png}};
+  \draw[white, line width=1.5pt] (0,0) circle (1.7cm);
+\end{tikzpicture}
+\end{center}
+\vspace{0.05cm}
+
+\color{white}\raggedright
+
+% CONTACT
+\sidesect{CONTACT}
+{\small
+\faPhone~ +212 699 098 736\\[3pt]
+\faEnvelope~ \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}\\[3pt]
+\faMapMarker*~ Marrakech, Maroc (Mobilité)\\[3pt]
+\faIdCard~ Permis B\\[6pt]
+}
+\begin{center}
+\colorbox{white}{\color{black}\qrcode[nolinks,height=2.05cm]{https://www.linkedin.com/in/achraf-izelmadene/}}\\[3pt]
+{\small\faLinkedin~ \href{https://www.linkedin.com/in/achraf-izelmadene/}{Scanner pour mon LinkedIn}}
+\end{center}
+\vspace{0.15cm}
+
+% COMPÉTENCES
+\sidesect{COMPÉTENCES}
+{\small
+\begin{itemize}[leftmargin=0.4cm, label=\textbullet, itemsep=2pt, topsep=0pt]
+    \item \textbf{Logiciels Élec. :} Caneco BT, ETAP, AutoCAD, PVsyst, Dialux EVO
+    \item \textbf{Réseaux \& Études :} HTA/BT, Bilans de puissance, Sélectivité, Schémas unifilaires
+    \item \textbf{Énergie \& Puissance :} Solaire PV, Autoconsommation, Variateurs, Gradateurs
+    \item \textbf{Automatisme :} TIA Portal (S7), Ladder, Grafcet, SCADA / HMI
+    \item \textbf{Simulation :} MATLAB / Simulink (HIL), ISIS Proteus
+    \item \textbf{Outils \& Code :} Excel avancé, Python, C/C++
+\end{itemize}
+}
+\vspace{0.2cm}
+
+\sidesect{QUALITÉS}
+{\small
+\begin{itemize}[leftmargin=0.4cm, label=\textbullet, itemsep=2pt, topsep=0pt]
+    \item Rigueur et sens des normes
+    \item Gestion de projet et autonomie
+    \item Esprit d'équipe et force de proposition
+\end{itemize}
+}
+\vspace{0.2cm}
+
+% PRIX
+\sidesect{PRIX}
+{\small
+\textbf{1er Prix :} Hack The Intelligence,\\AISEC 2026\\[4pt]
+\textbf{2ème Prix :} Vision AI Competition,\\EMSI 2026
+}
+\vspace{0.2cm}
+
+% LANGUES
+\sidesect{LANGUES}
+{\small
+Arabe : langue maternelle\\[3pt]
+Français : DELF B2\\[3pt]
+Anglais : Professionnel (B2)
+}
+
+\end{tcolorbox}
+\end{minipage}%
+% ============ RIGHT COLUMN ============
+\begin{minipage}[t]{12.5cm}
+\vspace{0pt}
+
+% ============ HEADER BOX
+\begin{tcolorbox}[grow to right by=2.25cm, colframe=white, colback=white, left=0.5cm, right=0.3cm, top=-0.1cm]
+
+  {\fontsize{26}{28}\selectfont\textbf{\color{accent}IZELMADENE Achraf}}\\[4pt]
+  {\normalsize \textbf{ÉLÈVE INGÉNIEUR EN GÉNIE ÉLECTRIQUE ET SYSTÈMES INTELLIGENTS}}\\[5pt]
+  {\small Double compétence en génie électrique (HTA/BT, schémas unifilaires, solaire PV, électronique de puissance) et automatismes, renforcée par une Licence en Automatique. Recherche un stage PFE de 4 à 6 mois dès février 2027 en bureau d'études.}
+\end{tcolorbox}
+\color{textgray}
+\vspace{-1.85em}
+% MAIN CONTENT BOX
+\begin{tcolorbox}[grow to right by=2.3cm, colframe=white, colback=white, left=0.5cm, right=0.2cm, top=0pt, bottom=-0.4cm]
+  \setstretch{1.14}
+
+\sect{FORMATION}
+{\normalsize\textbf{Cycle d'ingénieur en Génie Électrique et Systèmes Intelligents}}\\[1pt]
+{\small École Marocaine des Sciences de l'Ingénieur (EMSI), Marrakech} \hfill {\small\textit{2025 -- Présent}}\\[1pt]
+{\small\textbf{Modules clés :} Conception des installations HTA/BT, Réseaux électriques \& Sécurité, Convertisseurs de puissance, Entraînements électriques, Supervision industrielle, HSE, Gestion de projet.}\\[4pt]
+{\normalsize\textbf{Licence en Sciences de la Matière Physique, option Automatique}}\\[1pt]
+{\small Faculté des Sciences Semlalia, Marrakech} \hfill {\small\textit{2020 -- 2024}}\\[1pt]
+{\small\textbf{Modules clés :} Électrostatique, Électromagnétisme, Automatismes, Capteurs, Électronique.}
+\vspace{0.2cm}
+
+\sect{EXPÉRIENCES PROFESSIONNELLES}
+{\normalsize\textbf{Stagiaire Bureau d'Études}}\\[1pt]
+{\small\textit{Core Engineering Solutions, Berrechid}} \hfill {\small\textit{juil. -- août 2026}}
+\begin{itemize}[leftmargin=0.4cm, left=5pt, topsep=1pt, itemsep=1.5pt, parsep=0pt]
+  \item[$\bullet$] Poste HTA/BT de \textbf{1600 kVA} (2x800 kVA) et bilan de charge de \textbf{1139 kVA}.
+  \item[$\bullet$] Centrale solaire PV de \textbf{531 kWc} en autoconsommation (\textbf{980 MWh/an}, PR 86,5\%).
+  \item[$\bullet$] Schémas unifilaires, sélectivité des protections et notes de calcul (Caneco BT, AutoCAD).
+\end{itemize}
+\vspace{0.12cm}
+{\normalsize\textbf{Stagiaire en Unité de Production}}\\[1pt]
+{\small\textit{Menara Prefa, Marrakech}} \hfill {\small\textit{juil. 2024}}
+\begin{itemize}[leftmargin=0.4cm, left=5pt, topsep=1pt, itemsep=2pt, parsep=0pt]
+  \item[$\bullet$] Migration d'un automate industriel vers Siemens S7 (TIA Portal), Ladder et Grafcet.
+  \item[$\bullet$] Assistance aux interventions de maintenance préventive et corrective.
+  \item[$\bullet$] Diagnostic capteurs/actionneurs et mise à jour des schémas électriques.
+\end{itemize}
+\vspace{0.25cm}
+
+\sect{PROJETS ACADÉMIQUES}
+{\normalsize\textbf{Détection d'anomalies Smartgrid (Clustering)}}
+\begin{itemize}[left=8pt, topsep=1pt, itemsep=2pt, parsep=0pt]
+  \item[$\bullet$] Clustering (KMeans, DBSCAN, GMM) sur données IoT de réseaux électriques.
+  \item[$\bullet$] Dashboard interactif pour la visualisation des anomalies et la fiabilité de distribution.
+\end{itemize}
+\vspace{0.12cm}
+{\normalsize\textbf{Commande d'un Gradateur via Arduino et Simulink}}
+\begin{itemize}[left=8pt, topsep=1pt, itemsep=2pt, parsep=0pt]
+  \item[$\bullet$] Interfaçage Hardware-in-the-Loop (HIL) Simulink / carte Arduino en temps réel.
+  \item[$\bullet$] Régulation de puissance par pilotage numérique de l'angle d'amorçage.
+\end{itemize}
+\vspace{0.12cm}
+{\normalsize\textbf{SmartStruct : Éclairage Public Piézoélectrique}}
+\begin{itemize}[left=8pt, topsep=1pt, itemsep=2pt, parsep=0pt]
+  \item[$\bullet$] Dalles piézoélectriques convertissant l'énergie cinétique urbaine (éclairage public).
+  \item[$\bullet$] Prototype fonctionnel présenté au hackathon du congrès COCIA'26.
+\end{itemize}
+\vspace{0.25cm}
+
+\sect{CERTIFICATIONS}
+{\small
+\begin{itemize}[leftmargin=0.35cm, left=0pt, topsep=1pt, itemsep=1.5pt, parsep=0pt]
+  \item[$\bullet$] \textbf{Certified 3DEXPERIENCE Collaborative Industry Innovator - Associate}\\{\footnotesize Dassault Systèmes \hfill \textit{juin 2026}}
+  \item[$\bullet$] \textbf{Foundations of IoT Systems and Industrial Automation}\\{\footnotesize LearnQuest (Coursera) \hfill \textit{avr. 2026}}
+  \item[$\bullet$] \textbf{Machine Learning in Production}\\{\footnotesize DeepLearning.AI (Coursera) \hfill \textit{avr. 2026}}
+  \item[$\bullet$] \textbf{Sensors and Sensor Circuit Design}\\{\footnotesize University of Colorado Boulder (Coursera) \hfill \textit{nov. 2025}}
+  \item[$\bullet$] \textbf{MATLAB \& Simulink Onramp}\\{\footnotesize MathWorks \hfill \textit{mars 2024}}
+\end{itemize}
+}
+\end{tcolorbox}
+\end{minipage}
+\end{document}

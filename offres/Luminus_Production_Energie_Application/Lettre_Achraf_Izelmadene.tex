@@ -1,0 +1,95 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{altacv}
+
+\geometry{left=1.6cm,right=1.6cm,top=2.0cm,bottom=1.8cm,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ── Couleurs sobres et professionnelles ──────────────────────────────────────
+\definecolor{Navy}{HTML}{0A2540}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{555555}
+\colorlet{heading}{Navy}
+\colorlet{accent}{Navy}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\makeatletter
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \raggedright\color{emphasis}%
+    {\LARGE\bfseries\MakeUppercase{\@name}\par}\vspace{2pt}
+    {\normalsize\bfseries\color{accent}\@tagline\par}\vspace{4pt}
+    {\footnotesize\color{emphasis}\@personalinfo\par}
+  \endgroup\vspace{4pt}
+  {\color{heading}\rule{\linewidth}{1.2pt}}\par\vspace{8pt}
+}
+\makeatother
+
+\begin{document}
+
+\name{Izelmadene Achraf}
+\tagline{Élève Ingénieur en Génie Électrique et Systèmes Intelligents (GESI)}
+\personalinfo{%
+  \href{mailto:achraf.izelmadene@gmail.com}{achraf.izelmadene@gmail.com}%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  +212 699 098 736%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Marrakech, Maroc (Mobilité internationale)%
+  \hspace{0.9em}\textcolor{body!60}{|}\hspace{0.9em}%
+  Permis B%
+}
+
+\makecvheader
+
+% ── Destinataire ─────────────────────────────────────────────────────────────
+\begin{flushright}
+  {\color{emphasis}\textbf{À l'attention de l'Équipe Recrutement -- Département Production}} \\[2pt]
+  \textbf{Luminus} \\[6pt]
+  Fait à Marrakech, le 23 novembre 2026
+\end{flushright}
+\vspace{6pt}
+
+% ── Objet ────────────────────────────────────────────────────────────────────
+\noindent{\color{accent}\textbf{Objet :}} Candidature à un Stage de Fin d'Études (PFE) -- Département Production (Février 2027, 4 à 6 mois)
+
+\vspace{8pt}
+
+% ── Corps de la lettre ───────────────────────────────────────────────────────
+\noindent Madame, Monsieur,
+
+\vspace{6pt}
+
+Actuellement en dernière année de cycle d'ingénieur en Génie Électrique et Systèmes Intelligents à l'École Marocaine des Sciences de l'Ingénieur (EMSI), complété par une Licence en Automatique à la Faculté des Sciences Semlalia, je souhaite rejoindre le \textbf{Département Production de Luminus} pour mon stage de fin d'études d'une durée de \textbf{4 à 6 mois à partir de février 2027}. Mon domaine d'intérêt porte sur l'\textbf{ingénierie électrique, les énergies renouvelables, l'automatisation et la fiabilité des installations de production d'énergie} (Asset Management et maintenance prédictive).
+
+\vspace{6pt}
+
+Mon parcours m'a permis d'acquérir des bases solides directement applicables à vos centrales électriques et parcs d'énergie renouvelable. Lors de mon stage au sein du bureau d'études \textit{Core Engineering Solutions}, j'ai dimensionné un poste HTA/BT de 1600~kVA et mené l'étude d'intégration d'une centrale solaire photovoltaïque de 531~kWc en autoconsommation (980~MWh/an) sous PVsyst, Caneco BT et AutoCAD. En parallèle, mon immersion en unité de production chez \textit{Menara Prefa} m'a confronté aux réalités de terrain : j'y ai participé à la migration d'un automate vers Siemens S7 (TIA Portal, Ladder/Grafcet), au diagnostic des interfaces capteurs/actionneurs ainsi qu'à l'assistance aux interventions de maintenance préventive et corrective.
+
+\vspace{6pt}
+
+Passionné par l'innovation et la transition énergétique, je mets également les technologies numériques au service de la performance et de la disponibilité des actifs. J'ai ainsi conçu un projet de \textit{Maintenance Prédictive 4.0} exploitant l'AutoML (TPOT, Auto-WEKA) et l'analyse de signaux multi-capteurs pour estimer la durée de vie résiduelle (RUL) et le score de santé des équipements sous interface temps réel (Streamlit). J'ai également réalisé une étude de détection d'anomalies sur réseaux électriques \textit{Smartgrid} par apprentissage non supervisé et remporté le 1\textsuperscript{er} Prix du hackathon \textit{Hack The Intelligence} (AISEC 2026) pour un écosystème IoT de monitoring connecté.
+
+\vspace{6pt}
+
+Curieux, proactif et habitué à évoluer dans des environnements techniques exigeants, je dispose d'un niveau d'anglais certifié B2 (EFSET) et du DELF B2 en français, me permettant de collaborer aisément avec vos équipes pluridisciplinaires. Contribuer aux côtés de vos experts à une énergie plus fiable, abordable et durable correspond pleinement à mes valeurs et à mes ambitions professionnelles.
+
+\vspace{6pt}
+
+En vous remerciant de l'attention portée à ma candidature et en restant à votre entière disposition dès février 2027 pour tout échange ou projet adapté au sein du département Production, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+\vspace{14pt}
+
+\begin{flushright}
+  \large\color{emphasis}\textbf{Achraf Izelmadene}
+\end{flushright}
+
+\end{document}
